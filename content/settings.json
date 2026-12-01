@@ -13,24 +13,6 @@
       "en": "Secret gift boxes for Grandma & Grandpa, delivered in Tbilisi."
     }
   },
-  "colors": {
-    "plum": "#5B1F47",
-    "plumDeep": "#3D1230",
-    "ink": "#2B1624",
-    "cream": "#FFF4E6",
-    "white": "#FFFFFF",
-    "gold": "#E5A93A",
-    "rose": "#F5B5B8",
-    "sage": "#A8C8A0",
-    "lilac": "#DCCBF0",
-    "butter": "#FFE2A0",
-    "badge": "#D8473F",
-    "button": "#5B1F47",
-    "buttonText": "#FFF4E6"
-  },
-  "typography": {
-    "headings": "serif"
-  },
   "settings": {
     "defaultLanguage": "ka",
     "currency": "₾",

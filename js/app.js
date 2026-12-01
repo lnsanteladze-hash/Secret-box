@@ -37,7 +37,7 @@
   var U = function (k) { return D.site.ui[k]; };
   var PN = function (k) { return D.site.pageNames[k]; };
 
-  var FILES = ["settings", "labels", "products", "faq", "reviews", "occasions",
+  var FILES = ["settings", "design", "labels", "products", "faq", "reviews", "occasions",
     "pages/home", "pages/shop", "pages/box", "pages/about", "pages/occasions", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
   function load() {
     return Promise.all(FILES.map(function (f) {
@@ -45,15 +45,31 @@
     })).then(function (all) {
       var got = {}; FILES.forEach(function (f, i) { got[f] = all[i]; });
       D.site = {}; [got.settings, got.labels].forEach(function (part) { Object.keys(part).forEach(function (k) { D.site[k] = part[k]; }); });
+      D.design = got.design || {};
       D.products = arr(got.products.products); D.faq = arr(got.faq.groups); D.reviews = arr(got.reviews.reviews); D.occasions = arr(got.occasions.occasions);
       D.pages = {}; FILES.filter(function (f) { return f.indexOf("pages/") === 0; }).forEach(function (f) { D.pages[f.slice(6)] = got[f]; });
     });
   }
+  // Colours, fonts and replacement pictures from content/design.json (Settings → Design in the admin panel)
+  var cssUrl = function (src) { return 'url("' + String(src).replace(/["\\\n]/g, encodeURIComponent) + '")'; };
   function applySettings() {
-    var c = D.site.colors || {}, root = document.documentElement.style;
-    var map = { plum: "--plum", plumDeep: "--plum-deep", ink: "--ink", cream: "--cream", white: "--white", gold: "--gold", rose: "--rose", sage: "--sage", lilac: "--lilac", butter: "--butter", badge: "--badge", button: "--btn-bg", buttonText: "--btn-fg" };
-    Object.keys(map).forEach(function (k) { if (/^#[0-9a-f]{3,8}$/i.test(c[k] || "")) root.setProperty(map[k], c[k]); });
-    if ((D.site.typography || {}).headings === "sans") root.setProperty("--font-display", "var(--font-body)");
+    var G = D.design || {}, c = G.palette || {}, root = document.documentElement.style, hex = /^#[0-9a-f]{3,8}$/i;
+    var map = { plum: "--plum", plumDeep: "--plum-deep", ink: "--ink", cream: "--cream", white: "--white", gold: "--gold", rose: "--rose", sage: "--sage", lilac: "--lilac", butter: "--butter", badge: "--badge" };
+    Object.keys(map).forEach(function (k) { if (hex.test(c[k] || "")) root.setProperty(map[k], c[k]); });
+    var det = G.details || {};
+    Object.keys(det).forEach(function (group) {
+      var g = det[group] || {};
+      Object.keys(g).forEach(function (k) { if (hex.test(g[k] || "")) root.setProperty(k === "muted" ? "--muted" : "--k-" + k, g[k]); });
+    });
+    if ((G.typography || {}).headings === "sans") root.setProperty("--font-display", "var(--font-body)");
+    var im = G.images || {};
+    var bgImg = imgSrc(im.pageBackground);
+    if (bgImg) { root.setProperty("--k-pageImage", cssUrl(im.pageBackground)); root.setProperty("--k-pageImageSize", im.pageBackgroundSize === "cover" ? "cover" : "auto"); }
+    var fav = imgSrc(im.favicon); if (fav) { var l = $('link[rel="icon"]'); if (l) l.setAttribute("href", im.favicon); }
+    var logo = imgSrc(im.logo); if (logo) ART.logo = '<img class="logo-img" src="' + logo + '" alt="">';
+    var pics = function (o) { var out = {}; Object.keys(o || {}).forEach(function (k) { var v = imgSrc(o[k]); if (v) out[k] = v; }); return out; };
+    var icons = pics(im.icons); Object.keys(icons).forEach(function (k) { if (I[k] != null) I[k] = '<img class="ico-img" src="' + icons[k] + '" alt="">'; });
+    ART.setCustom({ box: pics(im.box), drawings: pics(im.drawings) });
   }
   function pickLang() {
     var saved = store.get("sgb-lang");
@@ -391,7 +407,7 @@
 
   B.statement = function (b, ctx) {
     var photo = imgSrc(b.image), tn = ctx.product ? ctx.product.tone : "rose";
-    return '<section class="statement-band" style="background:var(--' + (b.background === "plum" ? "plum" : "plum-deep") + ')">' + (photo ? '<img class="band-photo" src="' + photo + '" alt="" loading="lazy">' : "") +
+    return '<section class="statement-band' + (b.background === "plum" ? " on-plum" : "") + '">' + (photo ? '<img class="band-photo" src="' + photo + '" alt="" loading="lazy">' : "") +
       '<span class="float" data-par="0.1" style="left:6%;top:16%;--r:-12deg">' + sp("heart") + '</span><span class="float" data-par="-0.12" style="right:7%;bottom:14%;--r:12deg">' + sp("parcel", "", tn) + '</span><p class="reveal">' + br(b.text) + "</p></section>";
   };
 
@@ -407,7 +423,7 @@
   B.occasionCards = function (b) {
     return '<section class="section paper"><div class="wrap"><div class="occ-cards">' + D.occasions.map(function (o, i) {
       return '<a class="occ-card tone-' + tone(o.tone) + " reveal reveal-d" + (i % 3) + '" href="#shop">' + occArt(o) + '<span class="when">' + tx(o.when) + '</span><h2 class="h3">' + tx(o.name) + "</h2><p>" + tx(o.text) + "</p></a>";
-    }).join("") + (t(b.endTitle) ? '<a class="occ-card reveal" href="' + link(b.endLink || "#shop") + '" style="background:var(--plum);color:var(--cream);justify-content:center;align-content:center;text-align:center"><div style="width:120px;margin:0 auto">' + sp("bow") + '</div><h2 class="h3" style="color:var(--cream)">' + tx(b.endTitle) + "</h2></a>" : "") +
+    }).join("") + (t(b.endTitle) ? '<a class="occ-card reveal" href="' + link(b.endLink || "#shop") + '" style="background:var(--k-plumBg, var(--plum));color:var(--k-plumText, var(--cream));justify-content:center;align-content:center;text-align:center"><div style="width:120px;margin:0 auto">' + sp("bow") + '</div><h2 class="h3" style="color:var(--k-plumText, var(--cream))">' + tx(b.endTitle) + "</h2></a>" : "") +
       "</div></div></section>";
   };
 
@@ -424,8 +440,8 @@
   B.contactCards = function (b) {
     var C = D.site.contact;
     return '<section class="section paper" style="padding-bottom:40px"><div class="wrap"><div class="contact-cards" style="margin-top:0">' +
-      '<a class="contact-card reveal" style="background:var(--plum)" href="' + esc(wa()) + '" rel="noopener">' + I.wa + '<div><h2 class="h3">' + tx(b.whatsappTitle) + "</h2><p>" + esc(C.phone) + "<br>" + tx(b.whatsappText) + "</p></div></a>" +
-      '<div class="contact-card reveal reveal-d1" style="background:var(--plum-deep)">' + I.mail + '<div><h2 class="h3">' + esc(C.email) + "</h2><p>" + tx(b.emailText) + "<br>" + tx(C.hours) + "</p></div></div></div></div></section>";
+      '<a class="contact-card reveal" style="background:var(--k-plumBg, var(--plum))" href="' + esc(wa()) + '" rel="noopener">' + I.wa + '<div><h2 class="h3">' + tx(b.whatsappTitle) + "</h2><p>" + esc(C.phone) + "<br>" + tx(b.whatsappText) + "</p></div></a>" +
+      '<div class="contact-card reveal reveal-d1" style="background:var(--k-deepBg, var(--plum-deep))">' + I.mail + '<div><h2 class="h3">' + esc(C.email) + "</h2><p>" + tx(b.emailText) + "<br>" + tx(C.hours) + "</p></div></div></div></div></section>";
   };
 
   B.contactForm = function (b, ctx) {

@@ -75,8 +75,12 @@
     }
   };
   var NAMES = Object.keys(S);
+  // Pictures uploaded in the admin panel (Settings → Design) replace the drawings: { drawings: {heart: url}, box: {back, front, lid} }
+  var custom = { drawings: {}, box: {} };
+  function setCustom(c) { custom = { drawings: (c && c.drawings) || {}, box: (c && c.box) || {} }; }
 
   function sprite(name, cls, tone) {
+    if (custom.drawings[name]) return '<img class="sprite ' + (cls || "") + '" src="' + custom.drawings[name] + '" alt="" draggable="false">';
     var f = S[name] || S.parcel;
     return '<svg class="sprite ' + (cls || "") + '" viewBox="0 0 100 100" aria-hidden="true"' + (tone ? ' style="--tone:var(--' + tone + ')"' : "") + ">" + f() + "</svg>";
   }
@@ -84,18 +88,22 @@
   function place(name, x, y, size, rot, cls, tone) {
     var k = (size / 100).toFixed(3);
     // the outer <g> carries no transform, so animations can move it freely
-    return '<g class="' + (cls || "") + '"' + (tone ? ' style="--tone:var(--' + tone + ')"' : "") + '><g transform="translate(' + x + " " + y + ')"><g transform="rotate(' + (rot || 0) + ") scale(" + k + ') translate(-50 -50)">' + (S[name] || S.parcel)() + "</g></g></g>";
+    var body = custom.drawings[name] ? '<image href="' + custom.drawings[name] + '" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>' : (S[name] || S.parcel)();
+    return '<g class="' + (cls || "") + '"' + (tone ? ' style="--tone:var(--' + tone + ')"' : "") + '><g transform="translate(' + x + " " + y + ')"><g transform="rotate(' + (rot || 0) + ") scale(" + k + ') translate(-50 -50)">' + body + "</g></g></g>";
   }
 
   /* ---- The Secret Box, in parts ----------------------------------------------------------- */
   // base interior (the dark opening behind the gifts)
+  var boxImg = function (part) { return custom.box[part] ? '<image href="' + custom.box[part] + '" x="0" y="0" width="300" height="240" preserveAspectRatio="xMidYMid meet"/>' : ""; };
   function boxBack() {
+    if (custom.box.back) return boxImg("back");
     return '<ellipse class="c-shadow" cx="150" cy="226" rx="126" ry="12"/>' +
       '<path class="c-tone-dd" d="M40 72L66 46h168l26 26z"/>' +
       '<path class="c-tone-d" d="M66 46h168l-8 8H74z" opacity=".6"/>';
   }
   // base front face (in front of the gifts)
   function boxFront(label) {
+    if (custom.box.front) return boxImg("front");
     return '<rect class="c-tone" x="40" y="70" width="220" height="152" rx="9"/>' +
       '<rect class="c-tone-d" x="226" y="70" width="34" height="152" rx="9"/>' +
       '<rect class="c-tone-l" x="40" y="70" width="220" height="7" rx="3"/>' +
@@ -115,6 +123,7 @@
   }
   // the lid: top face, band, ribbon, bow — sits exactly on the base at translate(0,0)
   function lid() {
+    if (custom.box.lid) return boxImg("lid");
     return '<path class="c-tone-l" d="M30 70L60 38h180l30 32z"/>' +
       '<path class="c-gold" d="M138 70l6-32h12l6 32z"/>' +
       '<rect class="c-tone" x="26" y="66" width="248" height="36" rx="8"/>' +
@@ -178,5 +187,5 @@
     cross: '<svg class="cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" role="img" aria-label="✕"><path d="M7 7l10 10M17 7 7 17"/></svg>'
   };
 
-  window.ART = { sprite: sprite, place: place, names: NAMES, boxBack: boxBack, boxFront: boxFront, lid: lid, bowAt: bowAt, closedBox: closedBox, boxArt: boxArt, logo: logo, icons: I };
+  window.ART = { setCustom: setCustom, sprite: sprite, place: place, names: NAMES, boxBack: boxBack, boxFront: boxFront, lid: lid, bowAt: bowAt, closedBox: closedBox, boxArt: boxArt, logo: logo, icons: I };
 })();

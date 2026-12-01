@@ -12,11 +12,12 @@ Everything you see on the site comes from the `content/` folder, which the admin
 | `content/pages/custom.json` | extra pages you create (open at `yoursite/#page-<address>`) |
 | `content/products.json` | the boxes: name, price, old price, badge, photos, hints, "sold out" |
 | `content/occasions.json`, `reviews.json`, `faq.json` | occasions, customer reviews, questions & answers |
-| `content/settings.json` | colours, button colours, title font, menu, footer, contacts, delivery price, announcement bar |
+| `content/design.json` | every colour (main palette + 100 details), title font, logo, favicon, page background, box pictures, gift drawings, icons |
+| `content/settings.json` | menu, footer, contacts, delivery price, announcement bar |
 | `content/labels.json` | page names, button texts and other small texts |
 | `css/`, `js/` | design and animations (no need to touch) |
 
-## Before you go live, change in Settings → Colours, menu, contacts & delivery
+## Before you go live, change in Settings → Menu, contacts & delivery
 
 - `contact.whatsapp` — your WhatsApp number, digits only, with country code (e.g. `9955XXXXXXXX`)
 - `contact.phone`, `contact.email`, social links

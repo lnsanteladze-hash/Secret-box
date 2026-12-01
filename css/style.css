@@ -676,3 +676,119 @@ img.cover { width: 100%; height: 100%; object-fit: cover; display: block; }
   .featured-box { margin: 0 8px; }
   .occ-visual { aspect-ratio: 1.1; }
 }
+
+/* 11. Colour details ------------------------------------------------------------------------
+   Every colour below can be changed in the admin panel (Settings → Design: colours & pictures → Every detail).
+   Each one falls back to the main palette when left empty. The JS sets --k-<name> on the page root. */
+body { background: var(--k-pageBg, var(--cream)); color: var(--k-text, var(--ink)); }
+.bg-cream { background: var(--k-pageBg, var(--cream)); }
+.paper { background-color: var(--k-pageBg, var(--cream)); background-image: var(--k-pageImage, radial-gradient(var(--k-pageDots, color-mix(in srgb, var(--plum) 9%, transparent)) 1.3px, transparent 1.6px)); background-size: var(--k-pageImageSize, 22px 22px); }
+.bg-white, .reveal-band { background: var(--k-whiteBg, var(--white)); }
+.h0, .h2, .h3, .display, .card-title { color: var(--k-headings, inherit); }
+.bg-plum .h0, .bg-plum .h2, .bg-plum .h3, .bg-deep .h0, .bg-deep .h2, .bg-deep .h3, .hero .display, .page-banner .h0, .statement-band p, .ask-card .h2, .contact-card .h3, .mega-promo .h3, .cta-panel.bg-plum .h0, .cta-panel.bg-deep .h0 { color: var(--k-headingsOnDark, inherit); }
+.kicker { color: var(--k-kicker, var(--plum)); }
+.bg-plum .kicker, .bg-deep .kicker { color: var(--k-kickerDark, var(--gold)); }
+.text-link { text-decoration-color: var(--k-accent, var(--gold)); }
+em.hl, .hero h1 em, .who li a::after { color: var(--k-accent, var(--gold)); }
+
+.announce { background: var(--k-announceBg, var(--plum-deep)); color: var(--k-announceText, var(--cream)); }
+.announce-ticker i { color: var(--k-announceStar, var(--gold)); }
+
+.site-header, .site-header.is-solid { background: var(--k-headerBg, var(--cream)); }
+.overlay .site-header:not(.is-solid) { background: transparent; }
+.logo { color: var(--k-logo, var(--plum)); }
+.overlay .site-header:not(.is-solid) .logo { color: var(--k-logoOnDark, var(--cream)); }
+.main-nav { background: var(--k-navBg, var(--white)); }
+.nav-pill { color: var(--k-navText, var(--plum)); }
+.nav-item:hover .nav-pill, .nav-item:focus-within .nav-pill, .nav-pill.on { background: var(--k-navHover, var(--butter)); }
+.mega { background: var(--k-menuPanelBg, var(--white)); color: var(--k-menuPanelText, var(--ink)); }
+.mega-promo { background: var(--k-plumBg, var(--plum)); }
+.icon-chip { background: var(--k-iconBg, var(--white)); color: var(--k-iconText, var(--plum)); }
+.icon-chip:hover { background: var(--k-iconHover, var(--butter)); }
+.cart-count { background: var(--k-cartCountBg, var(--badge)); color: var(--k-cartCountText, #fff); }
+
+.btn { --b-bg: var(--k-buttonBg, var(--btn-bg, var(--plum))); --b-fg: var(--k-buttonText, var(--btn-fg, var(--cream))); --b-bd: var(--k-buttonBg, var(--btn-bg, var(--plum))); }
+.chip { background: var(--k-buttonBg, var(--btn-bg, var(--plum))); color: var(--k-buttonText, var(--btn-fg, var(--cream))); border-color: var(--k-buttonBg, var(--btn-bg, var(--plum))); }
+.btn--gold { --b-bg: var(--k-buttonGoldBg, var(--gold)); --b-fg: var(--k-buttonGoldText, var(--plum-deep)); --b-bd: var(--k-buttonGoldBg, var(--gold)); }
+.chip--gold { background: var(--k-buttonGoldBg, var(--gold)); color: var(--k-buttonGoldText, var(--plum-deep)); border-color: var(--k-buttonGoldBg, var(--gold)); }
+.btn--cream { --b-bg: var(--k-buttonCreamBg, var(--cream)); --b-fg: var(--k-buttonCreamText, var(--plum)); --b-bd: var(--k-buttonCreamBg, var(--cream)); }
+.chip--cream { background: var(--k-buttonCreamBg, var(--cream)); color: var(--k-buttonCreamText, var(--plum)); border-color: var(--k-buttonCreamBg, var(--cream)); }
+.btn--light { --b-bg: transparent; --b-fg: var(--k-buttonOutline, var(--plum)); --b-bd: var(--k-buttonOutline, var(--plum)); }
+.btn--wa { --b-bg: var(--k-whatsappBg, #1f9d55); --b-fg: var(--k-whatsappText, #fff); --b-bd: var(--k-whatsappBg, #1f9d55); }
+.chip--white, .checker-cell .chip { background: var(--k-chipLightBg, #fff); color: var(--k-chipLightText, var(--plum)); border-color: var(--k-chipLightBg, #fff); }
+.filters-row a, .legal-tabs a, .select { color: var(--k-buttonOutline, var(--plum)); border-color: var(--k-buttonOutline, var(--plum)); }
+.filters-row a.on, .filters-row a:hover, .legal-tabs a.on { background: var(--k-buttonBg, var(--plum)); color: var(--k-buttonText, var(--cream)); border-color: var(--k-buttonBg, var(--plum)); }
+
+.hero { background: var(--k-heroBg, var(--plum)); color: var(--k-heroText, var(--cream)); }
+.hero::before { background: radial-gradient(60% 70% at 72% 52%, color-mix(in srgb, var(--k-heroGlow, var(--rose)) 30%, transparent), transparent 70%), radial-gradient(40% 50% at 12% 20%, color-mix(in srgb, var(--k-heroGlow2, var(--gold)) 16%, transparent), transparent 70%); }
+.hero-sticker { background: var(--k-ringSticker, var(--gold)); }
+.hero-sticker .ring text { fill: var(--k-ringText, var(--plum-deep)); }
+.ribbon path[id] { stroke: var(--k-ribbon, var(--gold)) !important; }
+.ribbon text { fill: var(--k-ribbonText, var(--plum-deep)); }
+.ribbon path:not([id]) { fill: var(--k-pageBg, var(--cream)) !important; }
+
+.page-banner { background: var(--k-bannerBg, var(--plum)); color: var(--k-bannerText, var(--cream)); }
+.crumbs { background: var(--k-crumbsBg, var(--cream)); color: var(--k-crumbsText, var(--plum)); }
+.bg-plum, .ask-card, .social-dot .ico { background: var(--k-plumBg, var(--plum)); color: var(--k-plumText, var(--cream)); }
+.bg-deep, .statement-band { background: var(--k-deepBg, var(--plum-deep)); color: var(--k-deepText, var(--cream)); }
+.statement-band.on-plum { background: var(--k-plumBg, var(--plum)); color: var(--k-plumText, var(--cream)); }
+
+.card, .featured-box, .step-card, .cart-table, .summary, .form-card { background: var(--k-cardBg, var(--white)); }
+.bg-white .card { background: var(--k-cardOnWhiteBg, var(--cream)); }
+.price, .dots i.on { color: var(--k-price, var(--plum)); }
+.dots i.on { background: var(--k-price, var(--plum)); }
+.badge { background: var(--k-badgeBg, var(--badge)); color: var(--k-badgeText, #fff); }
+.badge--fav { background: var(--k-badgeFavBg, var(--plum)); }
+.tag, .hints li { background: var(--k-tagBg, var(--cream)); color: var(--k-tagText, var(--plum)); }
+
+.pick-band { background: var(--k-pickBandBg, var(--plum)); color: var(--k-pickBandText, var(--cream)); }
+.pick-band .ghosted { -webkit-text-stroke-color: var(--k-pickBandText, var(--cream)); }
+.pick-band i { color: var(--k-pickBandStar, var(--gold)); }
+.occ-band { background: var(--k-wordsBandBg, var(--white)); }
+.occ-band span { color: var(--k-wordsBandText, color-mix(in srgb, var(--plum) 55%, transparent)); }
+
+.sticker { color: var(--k-stickerText, var(--plum-deep)); }
+.sticker--a { background: var(--k-sticker1, var(--rose)); }
+.sticker--b, .sticker--d { background: var(--k-sticker2, var(--lilac)); }
+.sticker--c, .sticker--e { background: var(--k-sticker3, var(--butter)); }
+.boxfill-count { background: var(--k-counterBg, var(--butter)); }
+.boxfill-done { background: var(--k-readyBg, var(--rose)); }
+.switch { background: var(--k-switchBg, var(--white)); }
+
+.who li a { color: var(--k-whoInactive, var(--ghost)); }
+.who li.on a, .who li a:focus-visible { color: var(--k-whoActive, var(--plum)); }
+.reveal-text .w { color: var(--k-wordsDim, var(--ghost)); }
+.reveal-text .w.lit { color: var(--k-wordsLit, var(--plum)); }
+.occ-list .t, .occ-list .m { color: var(--k-whoInactive, var(--ghost)); }
+.occ-list li.on .t, .occ-list li.on .m, .occ-list a:hover .t, .occ-list a:hover .m { color: var(--k-whoActive, var(--plum)); }
+
+.quote-card blockquote { color: var(--k-reviewText, var(--plum-deep)); }
+.quote-card .stars { color: var(--k-stars, var(--plum)); }
+
+.usp, .usp.bg-plum { background: var(--k-uspBg, var(--k-plumBg, var(--plum))); color: var(--k-uspText, var(--k-plumText, var(--cream))); }
+.usp-item .chip { background: var(--k-uspIconBg, var(--gold)); color: var(--k-uspIconText, var(--plum-deep)); border-color: var(--k-uspIconBg, var(--gold)); }
+
+.acc { background: var(--k-accordionBg, var(--cream)); color: var(--k-accordionText, inherit); }
+.bg-cream .acc, .paper .acc { background: var(--k-accordionOnCreamBg, var(--white)); }
+.acc summary::after { color: var(--k-accordionIcon, var(--plum)); }
+
+.input { background: var(--k-inputBg, var(--white)); color: var(--k-inputText, inherit); border-color: var(--k-inputBorder, color-mix(in srgb, var(--plum) 30%, transparent)); }
+.input:focus { border-color: var(--k-inputFocus, var(--plum)); }
+.field-dark { background: rgba(255,244,230,.08); color: var(--k-deepText, var(--cream)); border-color: rgba(255,244,230,.3); }
+
+.drawer { background: var(--k-drawerBg, var(--cream)); }
+.toast { background: var(--k-toastBg, var(--plum)); color: var(--k-toastText, var(--cream)); }
+.qty { border-color: var(--k-buttonOutline, var(--plum)); background: var(--k-inputBg, var(--white)); }
+.qty button { color: var(--k-buttonOutline, var(--plum)); }
+
+.site-footer { background: var(--k-footerBg, var(--plum-deep)); color: var(--k-footerText, var(--cream)); }
+.site-footer .logo, .footer-giant { color: var(--k-footerText, var(--cream)); }
+.giant-links a:hover { color: var(--k-footerLinkHover, var(--gold)); }
+.footer-col .socials a { background: var(--k-footerSocialBg, var(--cream)); color: var(--k-footerSocialIcon, var(--plum)); }
+.footer-giant .logo-mark { color: var(--k-footerLogo, var(--rose)); }
+.loading { background: var(--k-loadingBg, var(--plum)); }
+
+/* pictures uploaded in the admin panel in place of drawings and icons */
+img.sprite { display: block; width: 100%; height: auto; object-fit: contain; }
+.ico-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.logo-mark img.logo-img { width: 100%; height: 100%; object-fit: contain; display: block; }

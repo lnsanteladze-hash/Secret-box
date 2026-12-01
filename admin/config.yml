@@ -145,6 +145,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Square photo, about 1200 × 1200 px (JPG).
         - name: kicker
           label: Small line above the title
           widget: object
@@ -325,7 +326,7 @@ collections:
             label: Photo
             widget: image
             choose_url: true
-          hint: Add as many as you like. Square photos look best.
+          hint: Add as many as you like. Square photos, about 1200 × 1200 px (JPG).
         - name: background
           label: Background
           widget: select
@@ -365,6 +366,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Wide photo, about 1920 × 1080 px. It is shown faded behind the sentence.
       - name: boxes
         label: ✦ Our boxes (product cards)
         widget: object
@@ -583,7 +585,7 @@ collections:
             label: Photo
             widget: image
             choose_url: true
-          hint: Your Instagram photos. Leave empty to show drawings.
+          hint: Your Instagram photos, square, about 600 × 600 px (shown in circles). Leave empty to show drawings.
       - name: usp
         label: ✦ Three promises (delivery, payment, card)
         widget: object
@@ -660,6 +662,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Square photo, about 1000 × 1000 px.
         - name: items
           label: Points
           widget: list
@@ -801,6 +804,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Square photo, about 1200 × 1200 px (JPG).
       - name: who
         label: Who is it for (big list with pop-up drawings)
         widget: object
@@ -913,6 +917,7 @@ collections:
             widget: image
             required: false
             choose_url: true
+            hint: Square photo, about 1000 × 1000 px.
           - name: title
             label: Title
             widget: object
@@ -1129,6 +1134,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Landscape photo, about 1200 × 1000 px.
       - name: aboutHero
         label: About page top
         widget: object
@@ -1168,6 +1174,7 @@ collections:
           widget: image
           required: false
           choose_url: true
+          hint: Portrait photo, about 900 × 1100 px.
       - name: story
         label: Story cards (stacking)
         widget: object
@@ -1247,6 +1254,7 @@ collections:
             widget: image
             choose_url: true
           max: 6
+          hint: Each about 600 × 700 px.
       - name: how
         label: How it works (steps)
         widget: object
@@ -2387,7 +2395,7 @@ collections:
           widget: image
           choose_url: true
         max: 3
-        hint: First photo is the main one. Leave empty to show the drawing.
+        hint: Square photos, about 1200 × 1200 px (JPG). The first is the main one. Leave empty to show the drawing.
       - name: art
         label: Drawings (when there are no photos)
         widget: select
@@ -2466,6 +2474,7 @@ collections:
         widget: image
         required: false
         choose_url: true
+        hint: Landscape photo, about 1200 × 860 px.
       - name: name
         label: Name
         widget: object
@@ -2558,6 +2567,7 @@ collections:
         widget: image
         required: false
         choose_url: true
+        hint: Square, about 200 × 200 px (shown in a circle).
       - name: placeholder
         label: This is a placeholder
         widget: boolean
@@ -2626,8 +2636,900 @@ collections:
   editor:
     preview: false
   files:
+  - name: design
+    label: 'Design: colours, fonts & pictures'
+    file: content/design.json
+    description: 'Picture sizes: product photos 1200×1200 · top-of-page photo 1200×1200 · title band photo 1200×1000 · photo+text 1200×1200 · gallery 1200×1200 · Instagram band 600×600 · occasions 1200×860 · reviews 200×200
+      · about photo 900×1100 · dark band background 1920×1080 · logo 256×256 · favicon 512×512 · gift drawings 400×400 transparent PNG · box parts 600×480 transparent PNG · icons 96×96 transparent PNG/SVG. JPG for photos,
+      PNG for anything with a see-through background.'
+    fields:
+    - name: palette
+      label: Main colours
+      widget: object
+      collapsed: false
+      fields:
+      - name: plum
+        label: Main colour (plum)
+        widget: color
+        required: false
+        allowInput: true
+      - name: plumDeep
+        label: Dark colour
+        widget: color
+        required: false
+        allowInput: true
+      - name: ink
+        label: Text colour
+        widget: color
+        required: false
+        allowInput: true
+      - name: cream
+        label: Background (cream)
+        widget: color
+        required: false
+        allowInput: true
+      - name: white
+        label: White
+        widget: color
+        required: false
+        allowInput: true
+      - name: gold
+        label: Ribbon / accent (gold)
+        widget: color
+        required: false
+        allowInput: true
+      - name: rose
+        label: Grandma colour (rose)
+        widget: color
+        required: false
+        allowInput: true
+      - name: sage
+        label: Grandpa colour (sage)
+        widget: color
+        required: false
+        allowInput: true
+      - name: lilac
+        label: Lilac
+        widget: color
+        required: false
+        allowInput: true
+      - name: butter
+        label: Butter yellow
+        widget: color
+        required: false
+        allowInput: true
+      - name: badge
+        label: Sale red
+        widget: color
+        required: false
+        allowInput: true
+      hint: These colours are used everywhere unless a detail below says otherwise.
+    - name: details
+      label: Every detail (optional)
+      widget: object
+      collapsed: true
+      fields:
+      - name: page
+        label: Page & text
+        widget: object
+        collapsed: true
+        fields:
+        - name: pageBg
+          label: Page background
+          widget: color
+          required: false
+          allowInput: true
+        - name: pageDots
+          label: Dots on the page background
+          widget: color
+          required: false
+          allowInput: true
+        - name: whiteBg
+          label: White sections
+          widget: color
+          required: false
+          allowInput: true
+        - name: text
+          label: Text
+          widget: color
+          required: false
+          allowInput: true
+        - name: muted
+          label: Grey (secondary) text
+          widget: color
+          required: false
+          allowInput: true
+        - name: headings
+          label: Titles
+          widget: color
+          required: false
+          allowInput: true
+        - name: headingsOnDark
+          label: Titles on dark bands
+          widget: color
+          required: false
+          allowInput: true
+        - name: kicker
+          label: Small lines above titles
+          widget: color
+          required: false
+          allowInput: true
+        - name: kickerDark
+          label: Small lines on dark bands
+          widget: color
+          required: false
+          allowInput: true
+        - name: accent
+          label: Accent (link underlines, arrows)
+          widget: color
+          required: false
+          allowInput: true
+      - name: announce
+        label: Top announcement bar
+        widget: object
+        collapsed: true
+        fields:
+        - name: announceBg
+          label: Background
+          widget: color
+          required: false
+          allowInput: true
+        - name: announceText
+          label: Text
+          widget: color
+          required: false
+          allowInput: true
+        - name: announceStar
+          label: Stars between messages
+          widget: color
+          required: false
+          allowInput: true
+      - name: header
+        label: Header & menu
+        widget: object
+        collapsed: true
+        fields:
+        - name: headerBg
+          label: Header background
+          widget: color
+          required: false
+          allowInput: true
+        - name: logo
+          label: Logo
+          widget: color
+          required: false
+          allowInput: true
+        - name: logoOnDark
+          label: Logo on dark tops
+          widget: color
+          required: false
+          allowInput: true
+        - name: navBg
+          label: Menu background
+          widget: color
+          required: false
+          allowInput: true
+        - name: navText
+          label: Menu text
+          widget: color
+          required: false
+          allowInput: true
+        - name: navHover
+          label: Menu item when pointed at
+          widget: color
+          required: false
+          allowInput: true
+        - name: menuPanelBg
+          label: Drop-down panel background
+          widget: color
+          required: false
+          allowInput: true
+        - name: menuPanelText
+          label: Drop-down panel text
+          widget: color
+          required: false
+          allowInput: true
+        - name: iconBg
+          label: Round icon buttons
+          widget: color
+          required: false
+          allowInput: true
+        - name: iconText
+          label: Round icon button icons
+          widget: color
+          required: false
+          allowInput: true
+        - name: iconHover
+          label: Round icon buttons when pointed at
+          widget: color
+          required: false
+          allowInput: true
+        - name: cartCountBg
+          label: Cart number bubble
+          widget: color
+          required: false
+          allowInput: true
+        - name: cartCountText
+          label: Cart number
+          widget: color
+          required: false
+          allowInput: true
+      - name: buttons
+        label: Buttons
+        widget: object
+        collapsed: true
+        fields:
+        - name: buttonBg
+          label: Main buttons
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonText
+          label: Main button text
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonGoldBg
+          label: Gold buttons
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonGoldText
+          label: Gold button text
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonCreamBg
+          label: Light buttons on dark tops
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonCreamText
+          label: Light button text
+          widget: color
+          required: false
+          allowInput: true
+        - name: buttonOutline
+          label: Outlined buttons, filters, quantity
+          widget: color
+          required: false
+          allowInput: true
+        - name: chipLightBg
+          label: Small round white buttons
+          widget: color
+          required: false
+          allowInput: true
+        - name: chipLightText
+          label: Small round white button icons
+          widget: color
+          required: false
+          allowInput: true
+        - name: whatsappBg
+          label: WhatsApp buttons
+          widget: color
+          required: false
+          allowInput: true
+        - name: whatsappText
+          label: WhatsApp button text
+          widget: color
+          required: false
+          allowInput: true
+      - name: hero
+        label: Top of the home page
+        widget: object
+        collapsed: true
+        fields:
+        - name: heroBg
+          label: Background
+          widget: color
+          required: false
+          allowInput: true
+        - name: heroText
+          label: Text
+          widget: color
+          required: false
+          allowInput: true
+        - name: heroGlow
+          label: Soft glow 1
+          widget: color
+          required: false
+          allowInput: true
+        - name: heroGlow2
+          label: Soft glow 2
+          widget: color
+          required: false
+          allowInput: true
+        - name: ringSticker
+          label: Round spinning sticker
+          widget: color
+          required: false
+          allowInput: true
+        - name: ringText
+          label: Sticker text
+          widget: color
+          required: false
+          allowInput: true
+        - name: ribbon
+          label: Curved ribbon
+          widget: color
+          required: false
+          allowInput: true
+        - name: ribbonText
+          label: Ribbon text
+          widget: color
+          required: false
+          allowInput: true
+      - name: bands
+        label: Title bands & dark bands
+        widget: object
+        collapsed: true
+        fields:
+        - name: bannerBg
+          label: Page title band
+          widget: color
+          required: false
+          allowInput: true
+        - name: bannerText
+          label: Page title band text
+          widget: color
+          required: false
+          allowInput: true
+        - name: crumbsBg
+          label: Breadcrumb pill
+          widget: color
+          required: false
+          allowInput: true
+        - name: crumbsText
+          label: Breadcrumb text
+          widget: color
+          required: false
+          allowInput: true
+        - name: plumBg
+          label: Plum bands
+          widget: color
+          required: false
+          allowInput: true
+        - name: plumText
+          label: Plum band text
+          widget: color
+          required: false
+          allowInput: true
+        - name: deepBg
+          label: Darkest bands (sentence, contact form)
+          widget: color
+          required: false
+          allowInput: true
+        - name: deepText
+          label: Darkest band text
+          widget: color
+          required: false
+          allowInput: true
+        - name: uspBg
+          label: Three promises band
+          widget: color
+          required: false
+          allowInput: true
+        - name: uspText
+          label: Three promises text
+          widget: color
+          required: false
+          allowInput: true
+        - name: uspIconBg
+          label: Three promises icon circles
+          widget: color
+          required: false
+          allowInput: true
+        - name: uspIconText
+          label: Three promises icons
+          widget: color
+          required: false
+          allowInput: true
+      - name: cards
+        label: Cards, prices & badges
+        widget: object
+        collapsed: true
+        fields:
+        - name: cardBg
+          label: Cards and boxes
+          widget: color
+          required: false
+          allowInput: true
+        - name: cardOnWhiteBg
+          label: Cards on white sections
+          widget: color
+          required: false
+          allowInput: true
+        - name: price
+          label: Prices
+          widget: color
+          required: false
+          allowInput: true
+        - name: badgeBg
+          label: Sale badge
+          widget: color
+          required: false
+          allowInput: true
+        - name: badgeText
+          label: Badge text
+          widget: color
+          required: false
+          allowInput: true
+        - name: badgeFavBg
+          label: '''Favourite'' badge'
+          widget: color
+          required: false
+          allowInput: true
+        - name: tagBg
+          label: Small pills and hints
+          widget: color
+          required: false
+          allowInput: true
+        - name: tagText
+          label: Small pill text
+          widget: color
+          required: false
+          allowInput: true
+      - name: motion
+        label: Moving bands & stickers
+        widget: object
+        collapsed: true
+        fields:
+        - name: pickBandBg
+          label: '''Today''s favourite'' band'
+          widget: color
+          required: false
+          allowInput: true
+        - name: pickBandText
+          label: Its text
+          widget: color
+          required: false
+          allowInput: true
+        - name: pickBandStar
+          label: Its stars
+          widget: color
+          required: false
+          allowInput: true
+        - name: wordsBandBg
+          label: Moving words band
+          widget: color
+          required: false
+          allowInput: true
+        - name: wordsBandText
+          label: Moving words
+          widget: color
+          required: false
+          allowInput: true
+        - name: sticker1
+          label: Round sticker 1
+          widget: color
+          required: false
+          allowInput: true
+        - name: sticker2
+          label: Round sticker 2
+          widget: color
+          required: false
+          allowInput: true
+        - name: sticker3
+          label: Round sticker 3
+          widget: color
+          required: false
+          allowInput: true
+        - name: stickerText
+          label: Sticker text
+          widget: color
+          required: false
+          allowInput: true
+        - name: counterBg
+          label: Box counter (0/7)
+          widget: color
+          required: false
+          allowInput: true
+        - name: readyBg
+          label: '''Ready!'' sticker'
+          widget: color
+          required: false
+          allowInput: true
+        - name: switchBg
+          label: Grandma/Grandpa switch
+          widget: color
+          required: false
+          allowInput: true
+      - name: highlights
+        label: Lists, words & reviews
+        widget: object
+        collapsed: true
+        fields:
+        - name: whoActive
+          label: Highlighted line in lists
+          widget: color
+          required: false
+          allowInput: true
+        - name: whoInactive
+          label: Faded lines in lists
+          widget: color
+          required: false
+          allowInput: true
+        - name: wordsLit
+          label: Sentence words, lit
+          widget: color
+          required: false
+          allowInput: true
+        - name: wordsDim
+          label: Sentence words, not yet lit
+          widget: color
+          required: false
+          allowInput: true
+        - name: reviewText
+          label: Review text
+          widget: color
+          required: false
+          allowInput: true
+        - name: stars
+          label: Review stars
+          widget: color
+          required: false
+          allowInput: true
+      - name: forms
+        label: Questions & forms
+        widget: object
+        collapsed: true
+        fields:
+        - name: accordionBg
+          label: Question panels
+          widget: color
+          required: false
+          allowInput: true
+        - name: accordionOnCreamBg
+          label: Question panels on cream
+          widget: color
+          required: false
+          allowInput: true
+        - name: accordionText
+          label: Question text
+          widget: color
+          required: false
+          allowInput: true
+        - name: accordionIcon
+          label: + sign
+          widget: color
+          required: false
+          allowInput: true
+        - name: inputBg
+          label: Form boxes
+          widget: color
+          required: false
+          allowInput: true
+        - name: inputText
+          label: Form text
+          widget: color
+          required: false
+          allowInput: true
+        - name: inputBorder
+          label: Form box border
+          widget: color
+          required: false
+          allowInput: true
+        - name: inputFocus
+          label: Form box border while typing
+          widget: color
+          required: false
+          allowInput: true
+      - name: popups
+        label: Cart drawer & messages
+        widget: object
+        collapsed: true
+        fields:
+        - name: drawerBg
+          label: Side drawers (cart, menu)
+          widget: color
+          required: false
+          allowInput: true
+        - name: toastBg
+          label: Small pop-up message
+          widget: color
+          required: false
+          allowInput: true
+        - name: toastText
+          label: Pop-up text
+          widget: color
+          required: false
+          allowInput: true
+      - name: footer
+        label: Footer & loading
+        widget: object
+        collapsed: true
+        fields:
+        - name: footerBg
+          label: Footer background
+          widget: color
+          required: false
+          allowInput: true
+        - name: footerText
+          label: Footer text
+          widget: color
+          required: false
+          allowInput: true
+        - name: footerLinkHover
+          label: Footer links when pointed at
+          widget: color
+          required: false
+          allowInput: true
+        - name: footerSocialBg
+          label: Social circles
+          widget: color
+          required: false
+          allowInput: true
+        - name: footerSocialIcon
+          label: Social icons
+          widget: color
+          required: false
+          allowInput: true
+        - name: footerLogo
+          label: Giant name icon
+          widget: color
+          required: false
+          allowInput: true
+        - name: loadingBg
+          label: Loading screen
+          widget: color
+          required: false
+          allowInput: true
+      hint: Leave a colour empty to use the main colours. Open a group to change one part of the site.
+    - name: typography
+      label: Fonts
+      widget: object
+      collapsed: true
+      fields:
+      - name: headings
+        label: Title style
+        widget: select
+        options:
+        - label: Soft serif (Fraunces)
+          value: serif
+        - label: Rounded sans (same as text)
+          value: sans
+        default: serif
+    - name: images
+      label: Logo, icons & drawings (optional pictures)
+      widget: object
+      collapsed: true
+      fields:
+      - name: logo
+        label: Logo
+        widget: image
+        required: false
+        choose_url: true
+        hint: Square, about 256 × 256 px, transparent PNG or SVG. Replaces the little gift-box logo.
+      - name: favicon
+        label: Browser tab icon
+        widget: image
+        required: false
+        choose_url: true
+        hint: Square PNG, 512 × 512 px.
+      - name: pageBackground
+        label: Page background picture
+        widget: image
+        required: false
+        choose_url: true
+        hint: A seamless pattern tile (e.g. 200 × 200 px) or a large photo (1920 × 1080 px).
+      - name: pageBackgroundSize
+        label: Background picture style
+        widget: select
+        options:
+        - label: Repeat as a pattern
+          value: tile
+        - label: Cover the whole area
+          value: cover
+        default: tile
+      - name: box
+        label: The big gift box (animated)
+        widget: object
+        collapsed: true
+        fields:
+        - name: back
+          label: Inside of the open box
+          widget: image
+          required: false
+          choose_url: true
+          hint: 600 × 480 px transparent PNG. All three pictures must use the same canvas, lined up as a closed box.
+        - name: front
+          label: Front of the box
+          widget: image
+          required: false
+          choose_url: true
+          hint: 600 × 480 px transparent PNG, same canvas as the others.
+        - name: lid
+          label: Lid
+          widget: image
+          required: false
+          choose_url: true
+          hint: 600 × 480 px transparent PNG, drawn where it sits on the closed box.
+      - name: drawings
+        label: Gift drawings (floating, falling, in cards)
+        widget: object
+        collapsed: true
+        fields:
+        - name: heart
+          label: Heart
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: star
+          label: Star
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: bow
+          label: Bow
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: candle
+          label: Candle
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: sock
+          label: Sock
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: mug
+          label: Mug
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: glasses
+          label: Glasses
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: yarn
+          label: Ball of yarn
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: parcel
+          label: Mystery parcel (?)
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+      - name: icons
+        label: Icons
+        widget: object
+        collapsed: true
+        fields:
+        - name: truck
+          label: Delivery truck
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: cash
+          label: Cash
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: card
+          label: Card / envelope
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: box
+          label: Gift box
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: heart
+          label: Heart
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: mail
+          label: Email
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: phone
+          label: Phone
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: pin
+          label: Map pin
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: wa
+          label: WhatsApp
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: ig
+          label: Instagram
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: tt
+          label: TikTok
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: fb
+          label: Facebook
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: globe
+          label: Language globe
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: bag
+          label: Cart bag
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: menu
+          label: Menu (3 lines)
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: close
+          label: Close (×)
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: arrow
+          label: Arrow ↗
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: left
+          label: Arrow left
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: right
+          label: Arrow right
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: chev
+          label: Small down arrow
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
   - name: settings
-    label: Colours, menu, contacts & delivery
+    label: Menu, contacts & delivery
     file: content/settings.json
     fields:
     - name: brand
@@ -2675,64 +3577,6 @@ collections:
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
-    - name: colors
-      label: Colours
-      widget: object
-      collapsed: true
-      fields:
-      - name: plum
-        label: Main colour (plum)
-        widget: color
-      - name: plumDeep
-        label: Dark colour (footer, dark bands)
-        widget: color
-      - name: ink
-        label: Text colour
-        widget: color
-      - name: cream
-        label: Background (cream)
-        widget: color
-      - name: white
-        label: White
-        widget: color
-      - name: gold
-        label: Ribbon / accent (gold)
-        widget: color
-      - name: rose
-        label: Grandma colour (rose)
-        widget: color
-      - name: sage
-        label: Grandpa colour (sage)
-        widget: color
-      - name: lilac
-        label: Lilac
-        widget: color
-      - name: butter
-        label: Butter yellow
-        widget: color
-      - name: badge
-        label: Sale badge
-        widget: color
-      - name: button
-        label: Buttons
-        widget: color
-      - name: buttonText
-        label: Button text
-        widget: color
-    - name: typography
-      label: Fonts
-      widget: object
-      collapsed: true
-      fields:
-      - name: headings
-        label: Title style
-        widget: select
-        options:
-        - label: Soft serif (Fraunces)
-          value: serif
-        - label: Rounded sans (same as text)
-          value: sans
-        default: serif
     - name: settings
       label: Shop settings
       widget: object
