@@ -1,0 +1,118 @@
+{
+  "cart": {
+    "title": {
+      "ka": "შენი კალათა",
+      "en": "Your cart"
+    },
+    "emptyTitle": {
+      "ka": "კალათა\nცარიელია",
+      "en": "Your cart\nis empty"
+    },
+    "emptyText": {
+      "ka": "ჯერ აქ არაფერია. მოდი, გამოვასწოროთ.",
+      "en": "Nothing in here yet. Let's fix that."
+    },
+    "keepShopping": {
+      "ka": "კიდევ ყუთები",
+      "en": "Keep shopping"
+    }
+  },
+  "order": {
+    "title": {
+      "ka": "შეკვეთა",
+      "en": "Your order"
+    },
+    "lead": {
+      "ka": "შეავსე ფორმა და შეკვეთა პირდაპირ ჩვენთან მოვა. გადახდა მიტანისას.",
+      "en": "Fill in the form and your order comes straight to us. Pay on delivery."
+    },
+    "recipient": {
+      "ka": "ვის მივუტანოთ?",
+      "en": "Who is it for?"
+    },
+    "recipientName": {
+      "ka": "მიმღების სახელი (მაგ.: ნინო ბებო)",
+      "en": "Recipient's name (e.g. Grandma Nino)"
+    },
+    "address": {
+      "ka": "მისამართი თბილისში",
+      "en": "Address in Tbilisi"
+    },
+    "date": {
+      "ka": "მიტანის სასურველი დღე",
+      "en": "Preferred delivery day"
+    },
+    "you": {
+      "ka": "შენი კონტაქტი",
+      "en": "Your details"
+    },
+    "name": {
+      "ka": "შენი სახელი",
+      "en": "Your name"
+    },
+    "phone": {
+      "ka": "ტელეფონი ან WhatsApp",
+      "en": "Phone or WhatsApp"
+    },
+    "email": {
+      "ka": "ელფოსტა (არასავალდებულო)",
+      "en": "Email (optional)"
+    },
+    "card": {
+      "ka": "ბარათის ტექსტი",
+      "en": "Card message"
+    },
+    "cardPlaceholder": {
+      "ka": "მაგ.: გილოცავ, ბებო! ძალიან მიყვარხარ.",
+      "en": "e.g. Happy birthday, Grandma! Love you lots."
+    },
+    "payment": {
+      "ka": "გადახდა",
+      "en": "Payment"
+    },
+    "cash": {
+      "ka": "ნაღდი ფულით, მიტანისას",
+      "en": "Cash on delivery"
+    },
+    "summary": {
+      "ka": "შენი შეკვეთა",
+      "en": "Your order"
+    },
+    "submit": {
+      "ka": "შეკვეთის გაგზავნა",
+      "en": "Send order"
+    },
+    "sending": {
+      "ka": "იგზავნება…",
+      "en": "Sending…"
+    },
+    "emptyNote": {
+      "ka": "კალათა ცარიელია. ჯერ ყუთი აირჩიე.",
+      "en": "Your cart is empty. Choose a box first."
+    },
+    "successTitle": {
+      "ka": "მადლობა!\nშეკვეთა მივიღეთ.",
+      "en": "Thank you!\nWe've got your order."
+    },
+    "successText": {
+      "ka": "მალე დაგიკავშირდებით დასადასტურებლად. სწრაფი პასუხისთვის შეკვეთა WhatsApp-ზეც გამოგვიგზავნე.",
+      "en": "We'll be in touch soon to confirm. For a faster reply, send it to us on WhatsApp too."
+    },
+    "failTitle": {
+      "ka": "ცოტაც და\nმზად არის",
+      "en": "Almost\nthere"
+    },
+    "failText": {
+      "ka": "შეკვეთა აქედან ვერ გაიგზავნა. გამოგვიგზავნე WhatsApp-ით, ერთი დაჭერით. ტექსტი უკვე მზად არის.",
+      "en": "We couldn't send your order from here. Send it on WhatsApp with one tap. The message is already written for you."
+    },
+    "whatsapp": {
+      "ka": "გაგზავნა WhatsApp-ით",
+      "en": "Send on WhatsApp"
+    },
+    "waIntro": {
+      "ka": "გამარჯობა! მინდა შეკვეთის გაკეთება:",
+      "en": "Hello! I'd like to place an order:"
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "filters": {
+    "all": {
+      "ka": "ყველა",
+      "en": "All"
+    },
+    "grandma": {
+      "ka": "ბებიასთვის",
+      "en": "For Grandma"
+    },
+    "grandpa": {
+      "ka": "ბაბუასთვის",
+      "en": "For Grandpa"
+    },
+    "pair": {
+      "ka": "ორივესთვის",
+      "en": "For both"
+    }
+  },
+  "count": {
+    "ka": "{n} ყუთი",
+    "en": "{n} boxes"
+  },
+  "sort": {
+    "featured": {
+      "ka": "რეკომენდებული",
+      "en": "Recommended"
+    },
+    "low": {
+      "ka": "ფასი: დაბლიდან",
+      "en": "Price, low to high"
+    },
+    "high": {
+      "ka": "ფასი: მაღლიდან",
+      "en": "Price, high to low"
+    }
+  },
+  "sections": [
+    {
+      "type": "pageBanner",
+      "title": {
+        "ka": "ყველა ყუთი",
+        "en": "All boxes"
+      },
+      "lead": {
+        "ka": "სამი ყუთი, უამრავი საიდუმლო. აირჩიე, ვის გაახარებ დღეს.",
+        "en": "Three boxes, plenty of secrets. Choose who you'll make happy today."
+      },
+      "art": [
+        "star",
+        "heart",
+        "parcel"
+      ],
+      "image": "",
+      "hidden": false
+    },
+    {
+      "type": "productGrid",
+      "showNote": true,
+      "hidden": false
+    },
+    {
+      "type": "how",
+      "title": {
+        "ka": "როგორ\nმუშაობს",
+        "en": "How it\nworks"
+      },
+      "steps": [
+        {
+          "icon": "box",
+          "title": {
+            "ka": "აირჩიე ყუთი",
+            "en": "Choose a box"
+          },
+          "text": {
+            "ka": "ბებიასთვის, ბაბუასთვის ან ორივესთვის ერთად.",
+            "en": "For Grandma, for Grandpa, or for both together."
+          }
+        },
+        {
+          "icon": "card",
+          "title": {
+            "ka": "დაწერე მისალოცი",
+            "en": "Write your message"
+          },
+          "text": {
+            "ka": "დაგვიტოვე მისამართი, თარიღი და რამდენიმე თბილი სიტყვა.",
+            "en": "Leave the address, the date and a few warm words."
+          }
+        },
+        {
+          "icon": "truck",
+          "title": {
+            "ka": "ჩვენ მივიტანთ",
+            "en": "We deliver"
+          },
+          "text": {
+            "ka": "ყუთს კარამდე მივიტანთ. გადახდა მიტანისას.",
+            "en": "We bring the box to their door. Pay on delivery."
+          }
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "type": "usp",
+      "hidden": false
+    }
+  ]
+}

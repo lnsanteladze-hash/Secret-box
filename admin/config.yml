@@ -1,0 +1,3603 @@
+# Admin panel settings (Decap CMS). Edit content through /admin, not here.
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: Update {{slug}} from the admin panel
+    uploadMedia: Upload {{path}}
+local_backend: true
+site_url: /
+display_url: /
+logo_url: /admin/logo.svg
+media_folder: images/uploads
+public_folder: /images/uploads
+publish_mode: simple
+collections:
+- name: pages
+  label: Pages
+  editor:
+    preview: false
+  files:
+  - name: home
+    label: Home page
+    file: content/pages/home.json
+    fields:
+    - &id006
+      name: sections
+      label: Sections
+      widget: list
+      types:
+      - name: text
+        label: ✦ Text (title, paragraph, button)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - &id001
+          name: hidden
+          label: Hide this section
+          widget: boolean
+          required: false
+          default: false
+          hint: Hidden sections stay saved, so you can show them again later.
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: text
+          label: Paragraph
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: button
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: label
+            label: Button text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        - name: background
+          label: Background
+          widget: select
+          options: &id002
+          - label: Cream (dotted)
+            value: cream
+          - label: White
+            value: white
+          - label: Plum (dark)
+            value: plum
+          - label: Deep plum (darkest)
+            value: deep
+          - label: Rose
+            value: rose
+          - label: Sage
+            value: sage
+          - label: Lilac
+            value: lilac
+          - label: Butter yellow
+            value: butter
+          - label: Gold
+            value: gold
+          default: cream
+        - name: align
+          label: Alignment
+          widget: select
+          options:
+          - center
+          - left
+          default: center
+      - name: imageText
+        label: ✦ Photo + text side by side
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: image
+          label: Photo (optional)
+          widget: image
+          required: false
+          choose_url: true
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: text
+          label: Paragraph
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: button
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: label
+            label: Button text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        - name: imageSide
+          label: Photo on the
+          widget: select
+          options:
+          - left
+          - right
+          default: left
+        - name: background
+          label: Background
+          widget: select
+          options: *id002
+          default: white
+        - name: tone
+          label: Colour behind the drawing (when no photo)
+          widget: select
+          options: &id003
+          - rose
+          - sage
+          - lilac
+          - butter
+          - gold
+          - cream
+          default: rose
+      - name: cta
+        label: ✦ Big coloured panel with a button
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: text
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: button
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: label
+            label: Button text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        - name: background
+          label: Background
+          widget: select
+          options: *id002
+          default: plum
+      - name: gallery
+        label: ✦ Photo gallery
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: images
+          label: Photos
+          widget: list
+          required: false
+          field:
+            name: image
+            label: Photo
+            widget: image
+            choose_url: true
+          hint: Add as many as you like. Square photos look best.
+        - name: background
+          label: Background
+          widget: select
+          options: *id002
+          default: cream
+      - name: statement
+        label: ✦ Big sentence on a dark band
+        widget: object
+        summary: '{{fields.text.ka}}'
+        fields:
+        - *id001
+        - name: text
+          label: Sentence
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: background
+          label: Background
+          widget: select
+          options:
+          - label: Deep plum
+            value: deep
+          - label: Plum
+            value: plum
+          default: deep
+        - name: image
+          label: Background photo (optional)
+          widget: image
+          required: false
+          choose_url: true
+      - name: boxes
+        label: ✦ Our boxes (product cards)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: button
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: label
+            label: Button text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        - name: show
+          label: Which boxes
+          widget: select
+          options:
+          - all
+          - grandma
+          - grandpa
+          - pair
+          default: all
+      - name: featured
+        label: ✦ Featured box (gallery + add to cart)
+        widget: object
+        summary: '{{fields.product}}'
+        fields:
+        - *id001
+        - name: product
+          label: Box code
+          widget: string
+          required: false
+          hint: grandma, grandpa or pair (the code set in Shop → Boxes & prices).
+        - name: band
+          label: Moving band text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: band2
+          label: Moving band text (outlined)
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+      - name: reviews
+        label: ✦ Customer reviews
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: The reviews themselves are in Shop → Customer reviews. A new line in the box = a new line on the site.
+      - name: occasions
+        label: ✦ Occasions list (hover)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: The occasions are in Shop → Occasions. A new line in the box = a new line on the site.
+      - name: marquee
+        label: ✦ Moving words band
+        widget: object
+        summary: Moving words band
+        fields:
+        - *id001
+        - name: items
+          label: Words
+          widget: list
+          summary: '{{fields.ka}}'
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+          hint: Leave empty to show the occasion names.
+      - name: social
+        label: ✦ Instagram & TikTok band
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: photos
+          label: Photos (optional)
+          widget: list
+          required: false
+          field:
+            name: image
+            label: Photo
+            widget: image
+            choose_url: true
+          hint: Your Instagram photos. Leave empty to show drawings.
+      - name: usp
+        label: ✦ Three promises (delivery, payment, card)
+        widget: object
+        summary: Three promises — edit them in Settings
+        fields:
+        - *id001
+      - name: faqShort
+        label: ✦ One group of questions
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: group
+          label: Which group (1 = first)
+          widget: number
+          value_type: float
+          min: 0
+      - name: related
+        label: ✦ Other boxes
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+      - name: why
+        label: ✦ Why us (picture + list)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: image
+          label: Photo (optional)
+          widget: image
+          required: false
+          choose_url: true
+        - name: items
+          label: Points
+          widget: list
+          collapsed: true
+          fields:
+          - name: icon
+            label: Icon
+            widget: select
+            options: &id005
+            - truck
+            - cash
+            - card
+            - box
+            - heart
+            - mail
+            - phone
+            - pin
+            default: heart
+          - name: title
+            label: Title
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+          - name: text
+            label: Text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: text
+              required: false
+            - name: en
+              label: English
+              widget: text
+              required: false
+            hint: A new line in the box = a new line on the site.
+          summary: '{{fields.title.ka}}'
+      - name: hero
+        label: Top of the home page (box + floating gifts)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: lead
+          label: Text under the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: button
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: label
+            label: Button text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+            hint: Leave empty to hide the button.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        - name: ring
+          label: Text on the round spinning sticker
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: ribbon
+          label: Text on the curved ribbon
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+          hint: Leave empty to hide the ribbon.
+        - name: boxColour
+          label: Box colour
+          widget: select
+          options: *id003
+          default: rose
+        - name: image
+          label: Photo instead of the drawn box (optional)
+          widget: image
+          required: false
+          choose_url: true
+      - name: who
+        label: Who is it for (big list with pop-up drawings)
+        widget: object
+        summary: '{{fields.kicker.ka}}'
+        fields:
+        - *id001
+        - name: kicker
+          label: Small line above
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: items
+          label: Lines
+          widget: list
+          collapsed: true
+          fields:
+          - name: label
+            label: Text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          - name: art
+            label: Drawings that pop up (up to 3)
+            widget: select
+            options: &id004
+            - heart
+            - star
+            - bow
+            - candle
+            - sock
+            - mug
+            - glasses
+            - yarn
+            - parcel
+            multiple: true
+            hint: Shown when there is no photo.
+          summary: '{{fields.label.ka}}'
+      - name: intro
+        label: Feature cards (coloured squares)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: lead
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: cards
+          label: Cards
+          widget: list
+          collapsed: true
+          fields:
+          - name: tone
+            label: Colour
+            widget: select
+            options: *id003
+            default: rose
+          - name: art
+            label: Little drawing
+            widget: select
+            options: *id004
+            default: heart
+          - name: image
+            label: Photo instead of the drawing (optional)
+            widget: image
+            required: false
+            choose_url: true
+          - name: title
+            label: Title
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+          - name: text
+            label: Text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: text
+              required: false
+            - name: en
+              label: English
+              widget: text
+              required: false
+            hint: A new line in the box = a new line on the site.
+          - name: link
+            label: Link
+            widget: string
+            required: false
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          summary: '{{fields.title.ka}}'
+      - name: pour
+        label: Sentence + gifts falling into the box
+        widget: object
+        summary: '{{fields.text.ka}}'
+        fields:
+        - *id001
+        - name: text
+          label: Sentence (lights up word by word)
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: stickers
+          label: Round stickers (up to 3)
+          widget: list
+          summary: '{{fields.ka}}'
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          max: 3
+        - name: boxColour
+          label: Box colour
+          widget: select
+          options: *id003
+          default: rose
+      - name: pack
+        label: Let's pack the box (animated)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: kicker
+          label: Small line above the title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: grandma
+          label: Grandma button
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: grandpa
+          label: Grandpa button
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: done
+          label: '''Ready!'' sticker'
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: stickers
+          label: Round stickers (up to 2)
+          widget: list
+          summary: '{{fields.ka}}'
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          max: 2
+        - name: link
+          label: Link text under the box
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+      - name: pageBanner
+        label: Page title band (plum)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: lead
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: art
+          label: Drawings (up to 3)
+          widget: select
+          options: *id004
+          multiple: true
+          hint: Shown when there is no photo.
+        - name: image
+          label: Photo instead of drawings (optional)
+          widget: image
+          required: false
+          choose_url: true
+      - name: aboutHero
+        label: About page top
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+          hint: '{pill} is where the small heart picture sits.'
+        - name: lead
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: image
+          label: Photo (optional)
+          widget: image
+          required: false
+          choose_url: true
+      - name: story
+        label: Story cards (stacking)
+        widget: object
+        summary: Story cards
+        fields:
+        - *id001
+        - name: cards
+          label: Cards
+          widget: list
+          collapsed: true
+          fields:
+          - name: tone
+            label: Colour
+            widget: select
+            options: *id003
+            default: rose
+          - name: art
+            label: Little drawing
+            widget: select
+            options: *id004
+            default: heart
+          - name: title
+            label: Title
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+          - name: text
+            label: Text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: text
+              required: false
+            - name: en
+              label: English
+              widget: text
+              required: false
+            hint: A new line in the box = a new line on the site.
+          summary: '{{fields.title.ka}}'
+      - name: showcase
+        label: Title with scattered pictures
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: images
+          label: Photos (up to 6, optional)
+          widget: list
+          required: false
+          field:
+            name: image
+            label: Photo
+            widget: image
+            choose_url: true
+          max: 6
+      - name: how
+        label: How it works (steps)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: steps
+          label: Steps
+          widget: list
+          collapsed: true
+          fields:
+          - name: icon
+            label: Icon
+            widget: select
+            options: *id005
+            default: heart
+          - name: title
+            label: Title
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: string
+              required: false
+            - name: en
+              label: English
+              widget: string
+              required: false
+          - name: text
+            label: Text
+            widget: object
+            collapsed: false
+            fields:
+            - name: ka
+              label: ქართული
+              widget: text
+              required: false
+            - name: en
+              label: English
+              widget: text
+              required: false
+            hint: A new line in the box = a new line on the site.
+          summary: '{{fields.title.ka}}'
+      - name: productGrid
+        label: Boxes list with filters (Boxes page)
+        widget: object
+        summary: Boxes list with filters
+        fields:
+        - *id001
+        - name: showNote
+          label: Show the 'placeholder prices' note
+          widget: boolean
+          required: false
+          default: true
+      - name: occasionCards
+        label: Occasion cards (Occasions page)
+        widget: object
+        summary: Occasion cards
+        fields:
+        - *id001
+        - name: endTitle
+          label: Last card text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+          hint: Leave empty to hide the last card.
+        - name: endLink
+          label: Last card link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+      - name: faqList
+        label: All questions + 'ask us' card (FAQ page)
+        widget: object
+        summary: All questions
+        fields:
+        - *id001
+        - name: askTitle
+          label: Card title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: askText
+          label: Card text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: askButton
+          label: Card button
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+      - name: contactCards
+        label: WhatsApp + email cards (Contact page)
+        widget: object
+        summary: WhatsApp + email cards
+        fields:
+        - *id001
+        - name: whatsappTitle
+          label: WhatsApp card title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: whatsappText
+          label: WhatsApp card text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: emailText
+          label: Email card text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+      - name: contactForm
+        label: Message form (Contact page)
+        widget: object
+        summary: '{{fields.title.ka}}'
+        fields:
+        - *id001
+        - name: title
+          label: Title
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: lead
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        - name: name
+          label: Name box
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: reply
+          label: Phone/email box
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: message
+          label: Message box
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: send
+          label: Button
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: sent
+          label: Text after sending
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: failed
+          label: Text if sending fails
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+      collapsed: true
+      hint: Add sections with the button, drag them to change the order, open one to edit it, or switch on 'Hide this section'. Sections marked ✦ work on any page.
+  - name: shop
+    label: Boxes page
+    file: content/pages/shop.json
+    fields:
+    - name: filters
+      label: Filter buttons
+      widget: object
+      collapsed: true
+      fields:
+      - name: all
+        label: All
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: grandma
+        label: Grandma
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: grandpa
+        label: Grandpa
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: pair
+        label: Pair
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: count
+      label: Count text
+      widget: object
+      collapsed: false
+      fields:
+      - name: ka
+        label: ქართული
+        widget: string
+        required: false
+      - name: en
+        label: English
+        widget: string
+        required: false
+      hint: '{n} = number of boxes.'
+    - name: sort
+      label: Sort menu
+      widget: object
+      collapsed: true
+      fields:
+      - name: featured
+        label: Featured
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: low
+        label: Low
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: high
+        label: High
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - *id006
+  - name: box
+    label: Single box page
+    file: content/pages/box.json
+    fields:
+    - name: hintsTitle
+      label: Title above the hints
+      widget: object
+      collapsed: false
+      fields:
+      - name: ka
+        label: ქართული
+        widget: string
+        required: false
+      - name: en
+        label: English
+        widget: string
+        required: false
+    - name: cardNote
+      label: Note about the card message
+      widget: object
+      collapsed: false
+      fields:
+      - name: ka
+        label: ქართული
+        widget: string
+        required: false
+      - name: en
+        label: English
+        widget: string
+        required: false
+    - name: acc
+      label: Fold-out panels
+      widget: list
+      collapsed: true
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: useBoxInside
+        label: Show the box's own 'What's inside' text
+        widget: boolean
+        required: false
+        default: false
+      - name: text
+        label: Text (when not using the box's text)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+      summary: '{{fields.title.ka}}'
+    - *id006
+    description: The top of each box page comes from Shop → Boxes & prices. Below it are these sections.
+  - name: about
+    label: About page
+    file: content/pages/about.json
+    fields:
+    - *id006
+  - name: occasions
+    label: Occasions page
+    file: content/pages/occasions.json
+    fields:
+    - *id006
+  - name: faq
+    label: FAQ page
+    file: content/pages/faq.json
+    fields:
+    - *id006
+  - name: contact
+    label: Contact page
+    file: content/pages/contact.json
+    fields:
+    - *id006
+  - name: custom
+    label: Extra pages
+    file: content/pages/custom.json
+    description: Make new pages. Each page opens at yoursite/#page-<address>. Add it to the menu in Settings.
+    fields:
+    - name: pages
+      label: Pages
+      widget: list
+      collapsed: true
+      fields:
+      - name: slug
+        label: Address
+        widget: string
+        required: true
+        hint: Letters, numbers and hyphens only, e.g. gift-ideas → yoursite/#page-gift-ideas
+      - name: title
+        label: Page name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - *id006
+      summary: '{{fields.slug}}'
+  - name: order
+    label: Cart & order form
+    file: content/pages/order.json
+    fields:
+    - name: cart
+      label: Cart
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: emptyTitle
+        label: Empty title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: emptyText
+        label: Empty text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: keepShopping
+        label: Keep shopping
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: order
+      label: Order
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: lead
+        label: Lead
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: recipient
+        label: Recipient
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: recipientName
+        label: Recipient name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: address
+        label: Address
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: date
+        label: Date
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: you
+        label: You
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: name
+        label: Name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: phone
+        label: Phone
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: email
+        label: Email
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: card
+        label: Card
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: cardPlaceholder
+        label: Card placeholder
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: payment
+        label: Payment
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: cash
+        label: Cash
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: summary
+        label: Summary
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: submit
+        label: Submit
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: sending
+        label: Sending
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: emptyNote
+        label: Empty note
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: successTitle
+        label: Success title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: successText
+        label: Success text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: failTitle
+        label: Fail title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: failText
+        label: Fail text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: whatsapp
+        label: Whatsapp
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: waIntro
+        label: Wa intro
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+  - name: legal
+    label: Privacy & terms
+    file: content/pages/legal.json
+    fields:
+    - name: updated
+      label: Last-updated line
+      widget: object
+      collapsed: false
+      fields:
+      - name: ka
+        label: ქართული
+        widget: text
+        required: false
+      - name: en
+        label: English
+        widget: text
+        required: false
+      hint: A new line in the box = a new line on the site.
+    - name: privacy
+      label: Privacy policy
+      widget: object
+      collapsed: false
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: sections
+        label: Paragraphs
+        widget: list
+        collapsed: true
+        fields:
+        - name: h
+          label: Heading
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: p
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: A new line in the box = a new line on the site.
+        summary: '{{fields.h.ka}}'
+    - name: terms
+      label: Terms & conditions
+      widget: object
+      collapsed: false
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: sections
+        label: Paragraphs
+        widget: list
+        collapsed: true
+        fields:
+        - name: h
+          label: Heading
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: p
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+        summary: '{{fields.h.ka}}'
+- name: shop
+  label: Shop
+  editor:
+    preview: false
+  files:
+  - name: products
+    label: Boxes & prices
+    file: content/products.json
+    fields:
+    - name: products
+      label: Boxes
+      widget: list
+      collapsed: true
+      fields:
+      - name: id
+        label: Box code
+        widget: string
+        required: true
+        hint: 'Short, no spaces (e.g. grandma). Used in links: #box-grandma.'
+      - name: for
+        label: Who it is for (filter)
+        widget: select
+        options:
+        - grandma
+        - grandpa
+        - pair
+      - name: tone
+        label: Colour
+        widget: select
+        options: *id003
+        default: rose
+      - name: name
+        label: Name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: short
+        label: Short line under the name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: price
+        label: Price (₾)
+        widget: number
+        value_type: float
+        min: 0
+      - name: compare
+        label: Old price (₾)
+        widget: number
+        value_type: float
+        min: 0
+        hint: Leave 0 for no old price.
+      - name: badge
+        label: Badge on the picture
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+        hint: e.g. Favourite, Save. Leave empty for none.
+      - name: soldOut
+        label: Sold out
+        widget: boolean
+        required: false
+        default: false
+      - name: images
+        label: Photos (up to 3)
+        widget: list
+        required: false
+        field:
+          name: image
+          label: Photo
+          widget: image
+          choose_url: true
+        max: 3
+        hint: First photo is the main one. Leave empty to show the drawing.
+      - name: art
+        label: Drawings (when there are no photos)
+        widget: select
+        options: *id004
+        multiple: true
+        hint: Shown when there is no photo.
+      - name: desc
+        label: Description
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: hints
+        label: Hints about what's inside
+        widget: list
+        summary: '{{fields.ka}}'
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: inside
+        label: What's inside (keep the secret!)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      summary: '{{fields.name.ka}} — {{fields.price}} ₾'
+      hint: Add a new box, remove one, or drag to change the order.
+  - name: occasions
+    label: Occasions
+    file: content/occasions.json
+    fields:
+    - name: occasions
+      label: Occasions
+      widget: list
+      collapsed: true
+      fields:
+      - name: id
+        label: Code (no spaces)
+        widget: string
+        required: false
+      - name: tone
+        label: Colour
+        widget: select
+        options: *id003
+        default: rose
+      - name: art
+        label: Drawings (up to 3)
+        widget: select
+        options: *id004
+        multiple: true
+        hint: Shown when there is no photo.
+      - name: image
+        label: Photo instead of drawings (optional)
+        widget: image
+        required: false
+        choose_url: true
+      - name: name
+        label: Name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: when
+        label: When
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: text
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      summary: '{{fields.name.ka}}'
+  - name: reviews
+    label: Customer reviews
+    file: content/reviews.json
+    fields:
+    - name: reviews
+      label: Reviews
+      widget: list
+      collapsed: true
+      fields:
+      - name: quote
+        label: Review text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: name
+        label: Customer name
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: product
+        label: Box code
+        widget: string
+        required: false
+        hint: grandma, grandpa or pair
+      - name: tone
+        label: Colour
+        widget: select
+        options: *id003
+        default: rose
+      - name: photo
+        label: Customer photo (optional)
+        widget: image
+        required: false
+        choose_url: true
+      - name: placeholder
+        label: This is a placeholder
+        widget: boolean
+        required: false
+        default: false
+        hint: Switch off once it is a real review.
+      summary: '{{fields.name.ka}}'
+  - name: faq
+    label: Questions & answers
+    file: content/faq.json
+    fields:
+    - name: groups
+      label: Groups
+      widget: list
+      collapsed: true
+      fields:
+      - name: group
+        label: Group title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: items
+        label: Questions
+        widget: list
+        collapsed: true
+        fields:
+        - name: q
+          label: Question
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: a
+          label: Answer
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+          hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+        summary: '{{fields.q.ka}}'
+      summary: '{{fields.group.ka}}'
+- name: settings
+  label: Settings
+  editor:
+    preview: false
+  files:
+  - name: settings
+    label: Colours, menu, contacts & delivery
+    file: content/settings.json
+    fields:
+    - name: brand
+      label: Brand
+      widget: object
+      collapsed: true
+      fields:
+      - name: name
+        label: Shop name
+        widget: string
+        required: false
+      - name: handle
+        label: Social handle
+        widget: string
+        required: false
+      - name: tagline
+        label: Tagline (browser tab)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: seo
+      label: Google description
+      widget: object
+      collapsed: true
+      fields:
+      - name: description
+        label: Short description for search results
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+    - name: colors
+      label: Colours
+      widget: object
+      collapsed: true
+      fields:
+      - name: plum
+        label: Main colour (plum)
+        widget: color
+      - name: plumDeep
+        label: Dark colour (footer, dark bands)
+        widget: color
+      - name: ink
+        label: Text colour
+        widget: color
+      - name: cream
+        label: Background (cream)
+        widget: color
+      - name: white
+        label: White
+        widget: color
+      - name: gold
+        label: Ribbon / accent (gold)
+        widget: color
+      - name: rose
+        label: Grandma colour (rose)
+        widget: color
+      - name: sage
+        label: Grandpa colour (sage)
+        widget: color
+      - name: lilac
+        label: Lilac
+        widget: color
+      - name: butter
+        label: Butter yellow
+        widget: color
+      - name: badge
+        label: Sale badge
+        widget: color
+      - name: button
+        label: Buttons
+        widget: color
+      - name: buttonText
+        label: Button text
+        widget: color
+    - name: typography
+      label: Fonts
+      widget: object
+      collapsed: true
+      fields:
+      - name: headings
+        label: Title style
+        widget: select
+        options:
+        - label: Soft serif (Fraunces)
+          value: serif
+        - label: Rounded sans (same as text)
+          value: sans
+        default: serif
+    - name: settings
+      label: Shop settings
+      widget: object
+      collapsed: true
+      fields:
+      - name: defaultLanguage
+        label: Language the site opens in
+        widget: select
+        options:
+        - label: ქართული
+          value: ka
+        - label: English
+          value: en
+        default: ka
+      - name: currency
+        label: Currency sign
+        widget: string
+        required: false
+      - name: deliveryPrice
+        label: Delivery price (₾)
+        widget: number
+        value_type: float
+        min: 0
+      - name: freeDeliveryFrom
+        label: Free delivery from (₾)
+        widget: number
+        value_type: float
+        min: 0
+        hint: 0 = never free.
+      - name: showPlaceholderNotes
+        label: Show 'placeholder' notes
+        widget: boolean
+        required: false
+        default: false
+        hint: Switch off once real prices, photos and reviews are in.
+    - name: contact
+      label: Contacts & social links
+      widget: object
+      collapsed: true
+      fields:
+      - name: whatsapp
+        label: WhatsApp number
+        widget: string
+        required: false
+        hint: Digits only, with country code, e.g. 9955XXXXXXXX.
+      - name: phone
+        label: Phone (as shown)
+        widget: string
+        required: false
+      - name: email
+        label: Email (as shown)
+        widget: string
+        required: false
+      - name: orderEmail
+        label: Order email (note)
+        widget: string
+        required: false
+        hint: 'Orders are emailed by Netlify: set this address in Netlify → Forms → Form notifications.'
+      - name: instagram
+        label: Instagram link
+        widget: string
+        required: false
+      - name: tiktok
+        label: TikTok link
+        widget: string
+        required: false
+      - name: facebook
+        label: Facebook link
+        widget: string
+        required: false
+      - name: city
+        label: City
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: hours
+        label: Opening hours
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: announce
+      label: Top announcement bar
+      widget: list
+      summary: '{{fields.ka}}'
+      fields:
+      - name: ka
+        label: ქართული
+        widget: string
+        required: false
+      - name: en
+        label: English
+        widget: string
+        required: false
+      hint: Leave empty to hide the bar.
+    - name: menu
+      label: Main menu
+      widget: list
+      collapsed: true
+      fields:
+      - name: label
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: link
+        label: Link
+        widget: string
+        required: false
+        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+      - name: dropdown
+        label: Drop-down panel
+        widget: select
+        options:
+        - none
+        - boxes
+        - occasions
+        default: none
+      summary: '{{fields.label.ka}}'
+      hint: Add, remove or drag menu items.
+    - name: menuExtras
+      label: Menu drop-down texts
+      widget: object
+      collapsed: true
+      fields:
+      - name: boxesMenuTitle
+        label: Boxes panel title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: occasionsMenuTitle
+        label: Occasions panel title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: promo
+        label: Promo card text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: promoButton
+        label: Promo card button
+        widget: object
+        collapsed: false
+        fields:
+        - name: label
+          label: Button text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+          hint: Leave empty to hide the button.
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+    - name: usp
+      label: Three promises (dark band)
+      widget: list
+      collapsed: true
+      fields:
+      - name: icon
+        label: Icon
+        widget: select
+        options: *id005
+        default: heart
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: text
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+      summary: '{{fields.title.ka}}'
+    - name: footer
+      label: Footer
+      widget: object
+      collapsed: true
+      fields:
+      - name: text
+        label: Text under the logo
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: orderTitle
+        label: WhatsApp column title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: orderText
+        label: WhatsApp column text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: sayHi
+        label: WhatsApp button
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: links
+        label: Big links
+        widget: list
+        collapsed: true
+        fields:
+        - name: label
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        summary: '{{fields.label.ka}}'
+      - name: smallLinks
+        label: Small links (bottom)
+        widget: list
+        collapsed: true
+        fields:
+        - name: label
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: ქართული
+            widget: string
+            required: false
+          - name: en
+            label: English
+            widget: string
+            required: false
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        summary: '{{fields.label.ka}}'
+      - name: rights
+        label: Copyright line
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: showBigName
+        label: Show the giant shop name
+        widget: boolean
+        required: false
+        default: true
+  - name: labels
+    label: Buttons, page names & small texts
+    file: content/labels.json
+    fields:
+    - name: pageNames
+      label: Page names (breadcrumbs, menus)
+      widget: object
+      collapsed: true
+      fields:
+      - name: home
+        label: Home
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: boxes
+        label: Boxes
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: occasions
+        label: Occasions
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: about
+        label: About
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: faq
+        label: Faq
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: contact
+        label: Contact
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: cart
+        label: Cart
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: ui
+      label: Buttons & small texts
+      widget: object
+      collapsed: true
+      fields:
+      - name: addToCart
+        label: Add to cart
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: orderNow
+        label: Order now
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: soldOut
+        label: Sold out
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: view
+        label: View
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: details
+        label: Details
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: yourBag
+        label: Your bag
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: emptyBag
+        label: Empty bag
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: startShopping
+        label: Start shopping
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: subtotal
+        label: Subtotal
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: delivery
+        label: Delivery
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: total
+        label: Total
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: free
+        label: Free
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: checkout
+        label: Checkout
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: viewCart
+        label: View cart
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: remove
+        label: Remove
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: quantity
+        label: Quantity
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: added
+        label: Added
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+        hint: '{price} = delivery price, {name} = box name, {n} = number.'
+      - name: menu
+        label: Menu
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: close
+        label: Close
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: skip
+        label: Skip
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: previous
+        label: Previous
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: next
+        label: Next
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: deliveryNote
+        label: Delivery note
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+        hint: '{price} = delivery price, {name} = box name, {n} = number.'
+      - name: placeholderPrices
+        label: Placeholder prices
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: placeholderReviews
+        label: Placeholder reviews
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: langSwitch
+        label: Lang switch
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+      - name: langName
+        label: Language switch short names
+        widget: object
+        collapsed: true
+        fields:
+        - name: ka
+          label: Georgian
+          widget: string
+          required: false
+        - name: en
+          label: English
+          widget: string
+          required: false
+    - name: notFound
+      label: Page not found
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: text
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: ქართული
+          widget: text
+          required: false
+        - name: en
+          label: English
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.

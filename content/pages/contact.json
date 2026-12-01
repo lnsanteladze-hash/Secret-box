@@ -1,0 +1,78 @@
+{
+  "sections": [
+    {
+      "type": "pageBanner",
+      "title": {
+        "ka": "კონტაქტი",
+        "en": "Contact"
+      },
+      "lead": {
+        "ka": "კითხვა, განსაკუთრებული შეკვეთა ან უბრალოდ მისალმება? მოგვწერე.",
+        "en": "A question, a special request or just hello? Write to us."
+      },
+      "art": [
+        "mug",
+        "parcel",
+        "heart"
+      ],
+      "image": "",
+      "hidden": false
+    },
+    {
+      "type": "contactCards",
+      "whatsappTitle": {
+        "ka": "WhatsApp",
+        "en": "WhatsApp"
+      },
+      "whatsappText": {
+        "ka": "ყველაზე სწრაფი გზა ჩვენამდე.",
+        "en": "The fastest way to reach us."
+      },
+      "emailText": {
+        "ka": "შეკვეთები, თანამშრომლობა და ყველაფერი დანარჩენი.",
+        "en": "Orders, collaborations and everything else."
+      },
+      "hidden": false
+    },
+    {
+      "type": "contactForm",
+      "title": {
+        "ka": "მოგვწერე\nწერილი",
+        "en": "Drop us\na line"
+      },
+      "lead": {
+        "ka": "შეავსე ფორმა და ერთ სამუშაო დღეში გიპასუხებთ.",
+        "en": "Fill this in and we'll get back to you within one working day."
+      },
+      "name": {
+        "ka": "სახელი",
+        "en": "Your name"
+      },
+      "reply": {
+        "ka": "ტელეფონი ან ელფოსტა",
+        "en": "Phone or email"
+      },
+      "message": {
+        "ka": "შეტყობინება",
+        "en": "Message"
+      },
+      "send": {
+        "ka": "გაგზავნა",
+        "en": "Send it"
+      },
+      "sent": {
+        "ka": "მადლობა! შეტყობინება მივიღეთ.",
+        "en": "Thank you! We've got your message."
+      },
+      "failed": {
+        "ka": "აქედან ვერ გაიგზავნა. მოგვწერე WhatsApp-ზე.",
+        "en": "It couldn't be sent from here. Please message us on WhatsApp."
+      },
+      "hidden": false
+    },
+    {
+      "type": "usp",
+      "hidden": false
+    }
+  ]
+}

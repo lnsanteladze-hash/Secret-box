@@ -1,0 +1,152 @@
+{
+  "pageNames": {
+    "home": {
+      "ka": "მთავარი",
+      "en": "Home"
+    },
+    "boxes": {
+      "ka": "ყუთები",
+      "en": "Boxes"
+    },
+    "occasions": {
+      "ka": "დღესასწაულები",
+      "en": "Occasions"
+    },
+    "about": {
+      "ka": "ჩვენ შესახებ",
+      "en": "About"
+    },
+    "faq": {
+      "ka": "კითხვები",
+      "en": "FAQ"
+    },
+    "contact": {
+      "ka": "კონტაქტი",
+      "en": "Contact"
+    },
+    "cart": {
+      "ka": "კალათა",
+      "en": "Cart"
+    }
+  },
+  "ui": {
+    "addToCart": {
+      "ka": "კალათაში",
+      "en": "Add to cart"
+    },
+    "orderNow": {
+      "ka": "შეუკვეთე ახლავე",
+      "en": "Order now"
+    },
+    "soldOut": {
+      "ka": "ამოიწურა",
+      "en": "Sold out"
+    },
+    "view": {
+      "ka": "ნახვა",
+      "en": "View"
+    },
+    "details": {
+      "ka": "დაწვრილებით",
+      "en": "See details"
+    },
+    "yourBag": {
+      "ka": "შენი კალათა",
+      "en": "Your cart"
+    },
+    "emptyBag": {
+      "ka": "კალათა ცარიელია",
+      "en": "Your cart is empty"
+    },
+    "startShopping": {
+      "ka": "ყუთების ნახვა",
+      "en": "Browse boxes"
+    },
+    "subtotal": {
+      "ka": "ჯამი",
+      "en": "Subtotal"
+    },
+    "delivery": {
+      "ka": "მიტანა",
+      "en": "Delivery"
+    },
+    "total": {
+      "ka": "სულ",
+      "en": "Total"
+    },
+    "free": {
+      "ka": "უფასო",
+      "en": "Free"
+    },
+    "checkout": {
+      "ka": "შეკვეთის გაფორმება",
+      "en": "Place your order"
+    },
+    "viewCart": {
+      "ka": "კალათის ნახვა",
+      "en": "View cart"
+    },
+    "remove": {
+      "ka": "წაშლა",
+      "en": "Remove"
+    },
+    "quantity": {
+      "ka": "რაოდენობა",
+      "en": "Quantity"
+    },
+    "added": {
+      "ka": "„{name}“ დაემატა კალათაში",
+      "en": "{name} added to your cart"
+    },
+    "menu": {
+      "ka": "მენიუ",
+      "en": "Menu"
+    },
+    "close": {
+      "ka": "დახურვა",
+      "en": "Close"
+    },
+    "skip": {
+      "ka": "მთავარ შინაარსზე გადასვლა",
+      "en": "Skip to content"
+    },
+    "previous": {
+      "ka": "წინა",
+      "en": "Previous"
+    },
+    "next": {
+      "ka": "შემდეგი",
+      "en": "Next"
+    },
+    "deliveryNote": {
+      "ka": "მიტანა თბილისში: {price}. გადახდა მიტანისას.",
+      "en": "Delivery in Tbilisi: {price}. Pay on delivery."
+    },
+    "placeholderPrices": {
+      "ka": "ფასები და ფოტოები დროებითია და ადმინ პანელიდან შეიცვლება.",
+      "en": "Prices and photos are placeholders until you set them in the admin panel."
+    },
+    "placeholderReviews": {
+      "ka": "ეს ადგილი ნამდვილი შეფასებებისთვისაა. დაამატე ადმინ პანელიდან.",
+      "en": "This space is for real customer reviews. Add them from the admin panel."
+    },
+    "langName": {
+      "ka": "ქართ",
+      "en": "ENG"
+    },
+    "langSwitch": {
+      "ka": "English",
+      "en": "ქართული"
+    }
+  },
+  "notFound": {
+    "title": {
+      "ka": "ეს გვერდი\nსადღაც დაიმალა",
+      "en": "This page\nwent into hiding"
+    },
+    "text": {
+      "ka": "როგორც ჩანს, ესეც საიდუმლოა. დავბრუნდეთ ყუთებთან.",
+      "en": "Looks like it's a secret too. Let's head back to the boxes."
+    }
+  }
+}

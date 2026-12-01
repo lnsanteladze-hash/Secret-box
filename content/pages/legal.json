@@ -1,0 +1,102 @@
+{
+  "updated": {
+    "ka": "ბოლო განახლება: 2026 წლის 30 ნოემბერი. ეს შაბლონური ტექსტია: ჩაანაცვლე საკუთარით გამოქვეყნებამდე.",
+    "en": "Last updated 30 November 2026. Template text: replace it with your own before going live."
+  },
+  "privacy": {
+    "title": {
+      "ka": "კონფიდენციალურობა",
+      "en": "Privacy Policy"
+    },
+    "sections": [
+      {
+        "h": {
+          "ka": "რას ვაგროვებთ",
+          "en": "What we collect"
+        },
+        "p": {
+          "ka": "შეკვეთისას ვინახავთ შენს სახელს, ტელეფონს, ელფოსტას (თუ მიუთითებ), მიმღების სახელსა და მისამართს, ასევე ბარათის ტექსტს.",
+          "en": "When you order, we keep your name, phone, email (if given), the recipient's name and address, and your card message."
+        }
+      },
+      {
+        "h": {
+          "ka": "რისთვის ვიყენებთ",
+          "en": "How we use it"
+        },
+        "p": {
+          "ka": "მხოლოდ შეკვეთის დასადასტურებლად, მოსამზადებლად და მისატანად. შენს მონაცემებს არავის ვუყიდით.",
+          "en": "Only to confirm, prepare and deliver your order. We never sell your information."
+        }
+      },
+      {
+        "h": {
+          "ka": "კალათა",
+          "en": "Your cart"
+        },
+        "p": {
+          "ka": "კალათის შიგთავსი ინახება მხოლოდ შენს ბრაუზერში.",
+          "en": "Your cart is stored only in your own browser."
+        }
+      },
+      {
+        "h": {
+          "ka": "შენი უფლებები",
+          "en": "Your rights"
+        },
+        "p": {
+          "ka": "ნებისმიერ დროს შეგიძლია მოითხოვო შენი მონაცემების ნახვა, შესწორება ან წაშლა. მოგვწერე და გიპასუხებთ.",
+          "en": "You can ask to see, correct or delete your data at any time. Write to us and we'll respond."
+        }
+      }
+    ]
+  },
+  "terms": {
+    "title": {
+      "ka": "წესები და პირობები",
+      "en": "Terms & Conditions"
+    },
+    "sections": [
+      {
+        "h": {
+          "ka": "შეკვეთა",
+          "en": "Orders"
+        },
+        "p": {
+          "ka": "შეკვეთა ძალაშია მას შემდეგ, რაც ტელეფონით ან WhatsApp-ით დაგიდასტურებთ.",
+          "en": "An order is confirmed once we confirm it with you by phone or WhatsApp."
+        }
+      },
+      {
+        "h": {
+          "ka": "მიტანა",
+          "en": "Delivery"
+        },
+        "p": {
+          "ka": "მიგვაქვს თბილისის ფარგლებში, შეთანხმებულ დღეს. მიტანის ღირებულება: {price}.",
+          "en": "We deliver within Tbilisi on the agreed day. Delivery costs {price}."
+        }
+      },
+      {
+        "h": {
+          "ka": "გადახდა",
+          "en": "Payment"
+        },
+        "p": {
+          "ka": "გადახდა ხდება მიტანისას, ნაღდი ფულით.",
+          "en": "Payment is in cash on delivery."
+        }
+      },
+      {
+        "h": {
+          "ka": "საიდუმლო შიგთავსი",
+          "en": "Secret contents"
+        },
+        "p": {
+          "ka": "ყუთის ზუსტი შიგთავსი ვერსიის მიხედვით განსხვავდება. ფოტოები საილუსტრაციოა.",
+          "en": "The exact contents vary by version. Pictures are for illustration."
+        }
+      }
+    ]
+  }
+}

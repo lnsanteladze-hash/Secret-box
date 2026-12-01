@@ -1,0 +1,35 @@
+{
+  "sections": [
+    {
+      "type": "pageBanner",
+      "title": {
+        "ka": "დღესასწაულები",
+        "en": "Occasions"
+      },
+      "lead": {
+        "ka": "იპოვე მიზეზი, რომ გაახარო. ან უბრალოდ აჩუქე უმიზეზოდ.",
+        "en": "Find a reason to make their day. Or give one for no reason at all."
+      },
+      "art": [
+        "candle",
+        "parcel",
+        "star"
+      ],
+      "image": "",
+      "hidden": false
+    },
+    {
+      "type": "occasionCards",
+      "endTitle": {
+        "ka": "აირჩიე შენი ყუთი",
+        "en": "Pick your box"
+      },
+      "endLink": "#shop",
+      "hidden": false
+    },
+    {
+      "type": "usp",
+      "hidden": false
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "title": {
+        "ka": "საიდუმლო ყუთი\nბებიასა და\nბაბუასთვის",
+        "en": "A secret box\nfor Grandma\n& Grandpa"
+      },
+      "lead": {
+        "ka": "ხელით შერჩეული საჩუქრები, სიყვარულით შეფუთული და თბილისში კარამდე მიტანილი.",
+        "en": "Handpicked gifts, wrapped with love and delivered to their door in Tbilisi."
+      },
+      "button": {
+        "label": {
+          "ka": "აირჩიე ყუთი",
+          "en": "Choose a box"
+        },
+        "link": "#shop"
+      },
+      "ring": {
+        "ka": "ხელით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
+        "en": "Handpicked ✦ Wrapped with love ✦ "
+      },
+      "ribbon": {
+        "ka": "პატარა საიდუმლო მათთვის, ვინც გაგვზარდა ✦ ",
+        "en": "A little secret for the people who raised us ✦ "
+      },
+      "boxColour": "rose",
+      "image": "",
+      "hidden": false
+    },
+    {
+      "type": "who",
+      "kicker": {
+        "ka": "ვისთვის ეძებ საჩუქარს?",
+        "en": "Who is it for?"
+      },
+      "items": [
+        {
+          "label": {
+            "ka": "ბებიასთვის",
+            "en": "For Grandma"
+          },
+          "link": "#shop-grandma",
+          "art": [
+            "candle",
+            "yarn",
+            "heart"
+          ]
+        },
+        {
+          "label": {
+            "ka": "ბაბუასთვის",
+            "en": "For Grandpa"
+          },
+          "link": "#shop-grandpa",
+          "art": [
+            "mug",
+            "sock",
+            "glasses"
+          ]
+        },
+        {
+          "label": {
+            "ka": "ორივესთვის",
+            "en": "For both"
+          },
+          "link": "#shop-pair",
+          "art": [
+            "heart",
+            "bow",
+            "parcel"
+          ]
+        },
+        {
+          "label": {
+            "ka": "დღესასწაულისთვის",
+            "en": "For a special day"
+          },
+          "link": "#occasions",
+          "art": [
+            "star",
+            "parcel",
+            "candle"
+          ]
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "type": "intro",
+      "title": {
+        "ka": "საჩუქარი,\nრომელიც გეხუტება",
+        "en": "A gift that\nfeels like a hug"
+      },
+      "lead": {
+        "ka": "ყოველ ყუთში დამალულია სასარგებლო, თბილი და ცოტა სახალისო ნივთები. ჩვენ თვითონ ვარჩევთ, ვამოწმებთ და ვფუთავთ თითოეულს, რომ ბებიამ და ბაბუამ სახურავის აწევისთანავე გაიღიმონ.",
+        "en": "Every box hides useful, cosy and slightly playful things. We choose, check and wrap each one ourselves, so Grandma and Grandpa smile the moment they lift the lid."
+      },
+      "cards": [
+        {
+          "tone": "rose",
+          "art": "candle",
+          "link": "#box-grandma",
+          "title": {
+            "ka": "ხელით შერჩეული",
+            "en": "Handpicked in Tbilisi"
+          },
+          "text": {
+            "ka": "ყველა ნივთს ადგილზე ვარჩევთ და ხარისხს ხელით ვამოწმებთ. უხარისხო წვრილმანი ჩვენს ყუთში ვერ მოხვდება.",
+            "en": "We choose every item in person and check its quality by hand. Flimsy bits never make it into our boxes."
+          }
+        },
+        {
+          "tone": "butter",
+          "art": "parcel",
+          "link": "#box-pair",
+          "title": {
+            "ka": "სხვადასხვა საიდუმლო",
+            "en": "Different surprises"
+          },
+          "text": {
+            "ka": "ყუთის შიგთავსი რამდენიმე ვერსიად იქმნება, ამიტომ მეზობლის ბებოს შეიძლება სულ სხვა საჩუქარი შეხვდეს.",
+            "en": "Each box comes in several versions, so the grandma next door may find something completely different."
+          }
+        },
+        {
+          "tone": "sage",
+          "art": "bow",
+          "link": "#box-grandpa",
+          "title": {
+            "ka": "ლამაზად შეფუთული",
+            "en": "Beautifully wrapped"
+          },
+          "text": {
+            "ka": "ლენტი, ბარათი შენი სიტყვებით და ყუთი, რომლის გადაგდებაც არ მოგინდება.",
+            "en": "A ribbon, a card with your own words and a box too pretty to throw away."
+          }
+        }
+      ],
+      "hidden": false
+    },
+    {
+      "type": "pour",
+      "text": {
+        "ka": "ჩვენ ვარჩევთ, ვამოწმებთ და ვფუთავთ. შენ მხოლოდ ერთი რამ გრჩება: დაურეკო და მოისმინო, როგორ გაუხარდათ.",
+        "en": "We choose it, check it and wrap it. All that's left for you is to call them and hear how happy they are."
+      },
+      "stickers": [
+        {
+          "ka": "თბილი\nნივთები",
+          "en": "Cosy\nthings"
+        },
+        {
+          "ka": "100%\nსიყვარული",
+          "en": "100%\nlove"
+        },
+        {
+          "ka": "ცოტა\nსიურპრიზი",
+          "en": "A little\nsurprise"
+        }
+      ],
+      "boxColour": "rose",
+      "hidden": false
+    },
+    {
+      "type": "boxes",
+      "kicker": {
+        "ka": "ჩვენი ყუთები",
+        "en": "Our boxes"
+      },
+      "title": {
+        "ka": "აირჩიე\nშენი ყუთი",
+        "en": "Pick\nyour box"
+      },
+      "button": {
+        "label": {
+          "ka": "ყველა ყუთი",
+          "en": "See all boxes"
+        },
+        "link": "#shop"
+      },
+      "show": "all",
+      "hidden": false
+    },
+    {
+      "type": "featured",
+      "product": "grandma",
+      "band": {
+        "ka": "დღის ფავორიტი",
+        "en": "Today's favourite"
+      },
+      "band2": {
+        "ka": "ბებოს ყუთი",
+        "en": "Grandma's box"
+      },
+      "hidden": false
+    },
+    {
+      "type": "pack",
+      "kicker": {
+        "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი",
+        "en": "One happy box, full of secrets"
+      },
+      "title": {
+        "ka": "ავავსოთ ყუთი.",
+        "en": "Let's pack the box."
+      },
+      "grandma": {
+        "ka": "ბებოსთვის",
+        "en": "For Grandma"
+      },
+      "grandpa": {
+        "ka": "ბაბუსთვის",
+        "en": "For Grandpa"
+      },
+      "done": {
+        "ka": "მზად\nარის!",
+        "en": "Ready!"
+      },
+      "stickers": [
+        {
+          "ka": "ყოველი\nსაიდუმლოა",
+          "en": "Every one\na secret"
+        },
+        {
+          "ka": "ბარათი\nშიგნით",
+          "en": "Card\ninside"
+        }
+      ],
+      "link": {
+        "ka": "რა არის შიგნით?",
+        "en": "What's inside?"
+      },
+      "hidden": false
+    },
+    {
+      "type": "marquee",
+      "items": [],
+      "hidden": false
+    },
+    {
+      "type": "occasions",
+      "kicker": {
+        "ka": "როდის ვაჩუქოთ?",
+        "en": "When to give one"
+      },
+      "title": {
+        "ka": "ყოველი დღე\nშეიძლება იყოს\nდღესასწაული",
+        "en": "Any day can\nbe a special day"
+      },
+      "hidden": false
+    },
+    {
+      "type": "reviews",
+      "title": {
+        "ka": "რას ამბობენ\nშვილიშვილები",
+        "en": "What the\ngrandkids say"
+      },
+      "hidden": false
+    },
+    {
+      "type": "social",
+      "kicker": {
+        "ka": "მოგვინახულე",
+        "en": "Come say hi"
+      },
+      "title": {
+        "ka": "@secretgiftbox\nინსტაგრამსა და ტიკტოკზე",
+        "en": "@secretgiftbox\non Instagram & TikTok"
+      },
+      "photos": [],
+      "hidden": false
+    },
+    {
+      "type": "usp",
+      "hidden": false
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "brand": {
+    "name": "Secret Gift Box",
+    "handle": "@secretgiftbox",
+    "tagline": {
+      "ka": "საიდუმლო ყუთები ბებიასა და ბაბუასთვის",
+      "en": "Secret boxes for Grandma & Grandpa"
+    }
+  },
+  "seo": {
+    "description": {
+      "ka": "საიდუმლო საჩუქრების ყუთები ბებიასა და ბაბუასთვის. მიტანა თბილისში.",
+      "en": "Secret gift boxes for Grandma & Grandpa, delivered in Tbilisi."
+    }
+  },
+  "colors": {
+    "plum": "#5B1F47",
+    "plumDeep": "#3D1230",
+    "ink": "#2B1624",
+    "cream": "#FFF4E6",
+    "white": "#FFFFFF",
+    "gold": "#E5A93A",
+    "rose": "#F5B5B8",
+    "sage": "#A8C8A0",
+    "lilac": "#DCCBF0",
+    "butter": "#FFE2A0",
+    "badge": "#D8473F",
+    "button": "#5B1F47",
+    "buttonText": "#FFF4E6"
+  },
+  "typography": {
+    "headings": "serif"
+  },
+  "settings": {
+    "defaultLanguage": "ka",
+    "currency": "₾",
+    "deliveryPrice": 10,
+    "freeDeliveryFrom": 0,
+    "showPlaceholderNotes": true
+  },
+  "contact": {
+    "whatsapp": "995000000000",
+    "phone": "+995 000 00 00 00",
+    "email": "your-email@example.com",
+    "orderEmail": "your-email@example.com",
+    "instagram": "https://www.instagram.com/",
+    "tiktok": "https://www.tiktok.com/",
+    "facebook": "https://www.facebook.com/",
+    "city": {
+      "ka": "თბილისი",
+      "en": "Tbilisi"
+    },
+    "hours": {
+      "ka": "ორშაბათი–შაბათი, 10:00–19:00",
+      "en": "Monday to Saturday, 10:00–19:00"
+    }
+  },
+  "announce": [
+    {
+      "ka": "მიტანა თბილისში ნებისმიერ მისამართზე",
+      "en": "Delivery to any address in Tbilisi"
+    },
+    {
+      "ka": "გადახდა მიტანისას, ნაღდი ფულით",
+      "en": "Cash on delivery"
+    },
+    {
+      "ka": "ბარათი შენი სიტყვებით ყველა ყუთში",
+      "en": "A card with your words in every box"
+    },
+    {
+      "ka": "საზღვარგარეთ ხარ? შეუკვეთე აქედან",
+      "en": "Living abroad? Order from anywhere"
+    }
+  ],
+  "menu": [
+    {
+      "label": {
+        "ka": "ყუთები",
+        "en": "Boxes"
+      },
+      "link": "#shop",
+      "dropdown": "boxes"
+    },
+    {
+      "label": {
+        "ka": "დღესასწაულები",
+        "en": "Occasions"
+      },
+      "link": "#occasions",
+      "dropdown": "occasions"
+    },
+    {
+      "label": {
+        "ka": "ჩვენ შესახებ",
+        "en": "About"
+      },
+      "link": "#about",
+      "dropdown": "none"
+    },
+    {
+      "label": {
+        "ka": "კითხვები",
+        "en": "FAQ"
+      },
+      "link": "#faq",
+      "dropdown": "none"
+    },
+    {
+      "label": {
+        "ka": "კონტაქტი",
+        "en": "Contact"
+      },
+      "link": "#contact",
+      "dropdown": "none"
+    }
+  ],
+  "menuExtras": {
+    "boxesMenuTitle": {
+      "ka": "აირჩიე ყუთი",
+      "en": "Choose a box"
+    },
+    "occasionsMenuTitle": {
+      "ka": "როდის ვაჩუქოთ",
+      "en": "When to give one"
+    },
+    "promo": {
+      "ka": "ორი ყუთი,\nერთი მიტანა",
+      "en": "Two boxes,\none delivery"
+    },
+    "promoButton": {
+      "label": {
+        "ka": "ორივესთვის",
+        "en": "For both"
+      },
+      "link": "#shop-pair"
+    }
+  },
+  "usp": [
+    {
+      "icon": "truck",
+      "title": {
+        "ka": "მიტანა თბილისში",
+        "en": "Delivery in Tbilisi"
+      },
+      "text": {
+        "ka": "{price} ნებისმიერ მისამართზე, შენ მიერ არჩეულ დღეს.",
+        "en": "{price} to any address, on the day you choose."
+      }
+    },
+    {
+      "icon": "cash",
+      "title": {
+        "ka": "გადახდა მიტანისას",
+        "en": "Pay on delivery"
+      },
+      "text": {
+        "ka": "ნაღდი ფულით, როცა ყუთი ხელში გექნებათ.",
+        "en": "In cash, once the box is in their hands."
+      }
+    },
+    {
+      "icon": "card",
+      "title": {
+        "ka": "ბარათი შენი სიტყვებით",
+        "en": "Your words on a card"
+      },
+      "text": {
+        "ka": "დაწერე მისალოცი შეკვეთისას და ბარათს ყუთში ჩავდებთ.",
+        "en": "Write a message when you order and we'll tuck the card into the box."
+      }
+    }
+  ],
+  "footer": {
+    "text": {
+      "ka": "პატარა საიდუმლო ყუთები დიდი სიყვარულისთვის.",
+      "en": "Little secret boxes for big love."
+    },
+    "orderTitle": {
+      "ka": "შეკვეთა WhatsApp-ით",
+      "en": "Order on WhatsApp"
+    },
+    "orderText": {
+      "ka": "გირჩევნია მოწერა? გამოგვიგზავნე შეტყობინება და ყველაფერს მოვაგვარებთ.",
+      "en": "Rather chat? Send us a message and we'll sort everything out."
+    },
+    "sayHi": {
+      "ka": "მოგვწერე",
+      "en": "Say hi"
+    },
+    "links": [
+      {
+        "label": {
+          "ka": "მთავარი",
+          "en": "Home"
+        },
+        "link": "#home"
+      },
+      {
+        "label": {
+          "ka": "ყუთები",
+          "en": "Boxes"
+        },
+        "link": "#shop"
+      },
+      {
+        "label": {
+          "ka": "დღესასწაულები",
+          "en": "Occasions"
+        },
+        "link": "#occasions"
+      },
+      {
+        "label": {
+          "ka": "ჩვენ შესახებ",
+          "en": "About"
+        },
+        "link": "#about"
+      },
+      {
+        "label": {
+          "ka": "კითხვები",
+          "en": "FAQ"
+        },
+        "link": "#faq"
+      },
+      {
+        "label": {
+          "ka": "კონტაქტი",
+          "en": "Contact"
+        },
+        "link": "#contact"
+      }
+    ],
+    "smallLinks": [
+      {
+        "label": {
+          "ka": "კონფიდენციალურობა",
+          "en": "Privacy"
+        },
+        "link": "#privacy"
+      },
+      {
+        "label": {
+          "ka": "წესები",
+          "en": "Terms"
+        },
+        "link": "#terms"
+      }
+    ],
+    "rights": {
+      "ka": "© 2026 Secret Gift Box. თბილისი.",
+      "en": "© 2026 Secret Gift Box. Tbilisi."
+    },
+    "showBigName": true
+  }
+}

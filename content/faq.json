@@ -1,0 +1,118 @@
+{
+  "groups": [
+    {
+      "group": {
+        "ka": "შეკვეთა და მიტანა",
+        "en": "Ordering & delivery"
+      },
+      "items": [
+        {
+          "q": {
+            "ka": "როგორ შევუკვეთო?",
+            "en": "How do I order?"
+          },
+          "a": {
+            "ka": "აირჩიე ყუთი, დაამატე კალათაში და შეავსე შეკვეთის ფორმა. შეკვეთა პირდაპირ ჩვენთან მოვა. შეგიძლია WhatsApp-ითაც გამოგვიგზავნო.",
+            "en": "Choose a box, add it to your cart and fill in the order form. The order comes straight to us, and you can send it on WhatsApp too."
+          }
+        },
+        {
+          "q": {
+            "ka": "სად მიგაქვთ?",
+            "en": "Where do you deliver?"
+          },
+          "a": {
+            "ka": "ამჟამად თბილისის ნებისმიერ მისამართზე. მიტანის ღირებულება: {price}.",
+            "en": "Anywhere in Tbilisi for now. Delivery costs {price}."
+          }
+        },
+        {
+          "q": {
+            "ka": "შემიძლია კონკრეტული დღე ავირჩიო?",
+            "en": "Can I choose the delivery day?"
+          },
+          "a": {
+            "ka": "დიახ. შეკვეთის ფორმაში მიუთითე სასურველი დღე და დაგიდასტურებთ.",
+            "en": "Yes. Pick a day in the order form and we'll confirm it with you."
+          }
+        },
+        {
+          "q": {
+            "ka": "საზღვარგარეთ ვცხოვრობ. შემიძლია შევუკვეთო?",
+            "en": "I live abroad. Can I order?"
+          },
+          "a": {
+            "ka": "რა თქმა უნდა. შეუკვეთე ნებისმიერი ქვეყნიდან და ჩვენ თბილისში მივიტანთ. გადახდის დეტალებს WhatsApp-ზე შევთანხმდებით.",
+            "en": "Of course. Order from any country and we'll deliver in Tbilisi. We'll agree the payment details on WhatsApp."
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "ka": "ყუთი",
+        "en": "The box"
+      },
+      "items": [
+        {
+          "q": {
+            "ka": "რა არის ყუთში?",
+            "en": "What's inside the box?"
+          },
+          "a": {
+            "ka": "ეს საიდუმლოა! ბებიას ყუთში თბილი, მზრუნველი და სასიამოვნო ნივთებია, ბაბუასაში კი პრაქტიკული და სახალისო. ყველა ყუთში რამდენიმე საჩუქარია.",
+            "en": "That's the secret! Grandma's box holds cosy, caring treats; Grandpa's is practical and fun. Every box contains several gifts."
+          }
+        },
+        {
+          "q": {
+            "ka": "ყველა ყუთი ერთნაირია?",
+            "en": "Are all the boxes the same?"
+          },
+          "a": {
+            "ka": "არა. ყუთი რამდენიმე ვერსიად იქმნება, ამიტომ ორმა მეზობელმა შეიძლება სხვადასხვა საჩუქარი გახსნას.",
+            "en": "No. Each box comes in several versions, so two neighbours may open different surprises."
+          }
+        },
+        {
+          "q": {
+            "ka": "შემიძლია ბარათზე მისალოცი დავწერო?",
+            "en": "Can I add a card message?"
+          },
+          "a": {
+            "ka": "დიახ. ჩაწერე შეკვეთის ფორმაში და ბარათს ყუთში ჩავდებთ.",
+            "en": "Yes. Write it in the order form and we'll tuck the card into the box."
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "ka": "გადახდა",
+        "en": "Payment"
+      },
+      "items": [
+        {
+          "q": {
+            "ka": "როგორ ვიხდი?",
+            "en": "How do I pay?"
+          },
+          "a": {
+            "ka": "გადახდა ხდება მიტანისას, ნაღდი ფულით.",
+            "en": "You pay in cash on delivery."
+          }
+        },
+        {
+          "q": {
+            "ka": "რა ვქნა, თუ რამე რიგზე არ არის?",
+            "en": "What if something isn't right?"
+          },
+          "a": {
+            "ka": "მოგვწერე და ერთად მოვაგვარებთ.",
+            "en": "Message us and we'll sort it out together."
+          }
+        }
+      ]
+    }
+  ]
+}
