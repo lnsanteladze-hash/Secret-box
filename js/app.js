@@ -240,7 +240,7 @@
   // (which box is shown, which filter is on) and collects set-up functions to run once on the page.
   var B = {};
 
-  B.hero = function (b) {
+  B.hero = function (b, ctx) {
     var gifts = [["heart", 18, 30, 15, -10, 1, ""], ["star", 84, 26, 11, 15, .6, ""], ["candle", 12, 64, 15, -8, 1.2, ""], ["mug", 88, 60, 16, 10, 1.1, ""],
       ["sock", 30, 12, 13, 20, .8, ""], ["yarn", 68, 9, 13, -12, .7, ""], ["heart", 90, 86, 11, 8, 1.3, ""], ["bow", 8, 90, 13, -15, 1, ""], ["parcel", 50, 4, 13, 6, .5, "gold"]];
     var giftHTML = gifts.map(function (g) {
@@ -254,7 +254,8 @@
         '<span class="mini">' + sp("heart") + "</span></div>" : "") +
         (photo ? '<div class="hero-photo"><img src="' + photo + '" alt="" fetchpriority="high"></div>' : '<div class="hero-box"><svg viewBox="0 0 300 240" aria-hidden="true">' + ART.closedBox(tone(b.boxColour)) + "</svg></div>") +
         '<div class="gifts" aria-hidden="true">' + giftHTML + "</div></div></div>" +
-      (t(b.ribbon) ? '<svg class="ribbon" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,300 1520,430 L-80,430 Z" style="fill:var(--cream)"/>' +
+      // under the curved ribbon, the next section's own background (dots and all) continues up to the curve
+      (t(b.ribbon) ? '<div class="hero-foot ' + (ctx && ctx.nextBg || "paper") + '" aria-hidden="true"></div><svg class="ribbon" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
         '<path id="' + bid + '" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,300 1520,430" fill="none" style="stroke:var(--gold)" stroke-width="92"/>' +
         '<text dy="16"><textPath href="#' + bid + '" startOffset="0%">' + esc(Array(12).join(t(b.ribbon))) + "</textPath></text></svg>" : "") + "</section>";
   };
@@ -502,8 +503,23 @@
         : ["rose", "butter", "sage", "lilac"].map(function (tn, i) { return '<div class="ph tone-' + tn + '">' + sp(["heart", "candle", "sock", "parcel"][i]) + "</div>"; }).join("")) + "</div></div></section>";
   };
 
+  // background class of each section type (used so the hero's curved bottom blends into the section after it)
+  function bgOf(s) {
+    if (!s) return "paper";
+    var fixed = { who: "paper", intro: "bg-white", pour: "bg-white", boxes: "paper", featured: "bg-cream", pack: "paper", marquee: "bg-white", occasions: "bg-cream", reviews: "bg-cream",
+      social: "bg-plum", usp: "bg-plum", cta: "paper", how: "bg-white", story: "bg-cream", showcase: "paper", productGrid: "paper", occasionCards: "paper", faqList: "paper",
+      faqShort: "paper", contactCards: "paper", contactForm: "bg-deep", why: "bg-white", related: "bg-white", pageBanner: "bg-plum", aboutHero: "bg-deep", hero: "bg-plum" };
+    if (s.type === "text" || s.type === "gallery") return bg(s.background, "cream");
+    if (s.type === "imageText") return bg(s.background, "white");
+    if (s.type === "statement") return s.background === "plum" ? "bg-plum" : "bg-deep";
+    return fixed[s.type] || "paper";
+  }
   function sections(list, ctx) {
-    return arr(list).filter(function (s) { return s && !s.hidden && B[s.type]; }).map(function (s) { try { return B[s.type](s, ctx); } catch (e) { console.warn("Section " + s.type + ": " + e.message); return ""; } }).join("");
+    var vis = arr(list).filter(function (s) { return s && !s.hidden && B[s.type]; });
+    return vis.map(function (s, i) {
+      ctx.nextBg = bgOf(vis[i + 1]);
+      try { return B[s.type](s, ctx); } catch (e) { console.warn("Section " + s.type + ": " + e.message); return ""; }
+    }).join("");
   }
   var DARK_TOPS = ["hero", "aboutHero", "pageBanner"];
   function firstDark(list) { var f = arr(list).find(function (s) { return s && !s.hidden && B[s.type]; }); return !!f && DARK_TOPS.indexOf(f.type) > -1; }
