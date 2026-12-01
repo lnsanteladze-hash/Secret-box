@@ -1,86 +1,30 @@
 {
   "palette": {
-    "plum": "#5B1F47",
+    "gold": "#823ae5",
     "plumDeep": "#3D1230",
-    "ink": "#2B1624",
-    "cream": "#FFF4E6",
-    "white": "#FFFFFF",
-    "gold": "#E5A93A",
-    "rose": "#F5B5B8",
-    "sage": "#A8C8A0",
-    "lilac": "#DCCBF0",
     "butter": "#FFE2A0",
-    "badge": "#D8473F"
+    "cream": "#ffffff",
+    "badge": "#D8473F",
+    "ink": "#2B1624",
+    "white": "#FFFFFF",
+    "sage": "#A8C8A0",
+    "rose": "#F5B5B8",
+    "lilac": "#DCCBF0",
+    "plum": "#5B1F47"
   },
   "details": {
-    "page": {
-      "pageBg": "",
-      "pageDots": "",
-      "whiteBg": "",
-      "text": "",
-      "muted": "",
-      "headings": "",
-      "headingsOnDark": "",
-      "kicker": "",
-      "kickerDark": "",
-      "accent": ""
-    },
-    "announce": {
-      "announceBg": "",
-      "announceText": "",
-      "announceStar": ""
-    },
-    "header": {
-      "headerBg": "",
-      "logo": "",
-      "logoOnDark": "",
-      "navBg": "",
-      "navText": "",
-      "navHover": "",
-      "menuPanelBg": "",
-      "menuPanelText": "",
-      "iconBg": "",
-      "iconText": "",
-      "iconHover": "",
-      "cartCountBg": "",
-      "cartCountText": ""
-    },
     "buttons": {
-      "buttonBg": "",
-      "buttonText": "",
-      "buttonGoldBg": "",
-      "buttonGoldText": "",
-      "buttonCreamBg": "",
-      "buttonCreamText": "",
-      "buttonOutline": "",
       "chipLightBg": "",
+      "buttonOutline": "",
+      "buttonCreamBg": "",
       "chipLightText": "",
       "whatsappBg": "",
-      "whatsappText": ""
-    },
-    "hero": {
-      "heroBg": "",
-      "heroText": "",
-      "heroGlow": "",
-      "heroGlow2": "",
-      "ringSticker": "",
-      "ringText": "",
-      "ribbon": "",
-      "ribbonText": ""
-    },
-    "bands": {
-      "bannerBg": "",
-      "bannerText": "",
-      "crumbsBg": "",
-      "crumbsText": "",
-      "plumBg": "",
-      "plumText": "",
-      "deepBg": "",
-      "deepText": "",
-      "uspBg": "",
-      "uspText": "",
-      "uspIconBg": "",
-      "uspIconText": ""
+      "buttonGoldBg": "",
+      "buttonBg": "",
+      "buttonCreamText": "",
+      "whatsappText": "",
+      "buttonGoldText": "",
+      "buttonText": ""
     },
     "cards": {
       "cardBg": "",
@@ -92,27 +36,30 @@
       "tagBg": "",
       "tagText": ""
     },
-    "motion": {
-      "pickBandBg": "",
-      "pickBandText": "",
-      "pickBandStar": "",
-      "wordsBandBg": "",
-      "wordsBandText": "",
-      "sticker1": "",
-      "sticker2": "",
-      "sticker3": "",
-      "stickerText": "",
-      "counterBg": "",
-      "readyBg": "",
-      "switchBg": ""
+    "popups": {
+      "drawerBg": "",
+      "toastBg": "",
+      "toastText": ""
     },
-    "highlights": {
-      "whoActive": "",
-      "whoInactive": "",
-      "wordsLit": "",
-      "wordsDim": "",
-      "reviewText": "",
-      "stars": ""
+    "announce": {
+      "announceBg": "",
+      "announceText": "",
+      "announceStar": ""
+    },
+    "header": {
+      "logoOnDark": "",
+      "iconHover": "",
+      "iconText": "",
+      "navBg": "",
+      "menuPanelBg": "",
+      "logo": "",
+      "navText": "",
+      "menuPanelText": "",
+      "headerBg": "",
+      "cartCountBg": "",
+      "navHover": "",
+      "cartCountText": "",
+      "iconBg": ""
     },
     "forms": {
       "accordionBg": "",
@@ -124,10 +71,41 @@
       "inputBorder": "",
       "inputFocus": ""
     },
-    "popups": {
-      "drawerBg": "",
-      "toastBg": "",
-      "toastText": ""
+    "page": {
+      "headingsOnDark": "",
+      "kickerDark": "",
+      "accent": "",
+      "muted": "",
+      "text": "",
+      "whiteBg": "",
+      "headings": "",
+      "kicker": "",
+      "pageBg": "",
+      "pageDots": ""
+    },
+    "motion": {
+      "counterBg": "",
+      "pickBandText": "",
+      "wordsBandBg": "",
+      "readyBg": "",
+      "pickBandStar": "",
+      "stickerText": "",
+      "wordsBandText": "",
+      "sticker1": "",
+      "sticker2": "",
+      "sticker3": "",
+      "switchBg": "",
+      "pickBandBg": ""
+    },
+    "hero": {
+      "heroBg": "",
+      "heroText": "",
+      "heroGlow": "",
+      "heroGlow2": "",
+      "ringSticker": "",
+      "ringText": "",
+      "ribbon": "",
+      "ribbonText": ""
     },
     "footer": {
       "footerBg": "",
@@ -137,6 +115,28 @@
       "footerSocialIcon": "",
       "footerLogo": "",
       "loadingBg": ""
+    },
+    "bands": {
+      "plumText": "",
+      "crumbsText": "",
+      "uspIconBg": "",
+      "bannerBg": "",
+      "deepBg": "",
+      "uspBg": "",
+      "uspIconText": "",
+      "deepText": "",
+      "plumBg": "",
+      "bannerText": "",
+      "crumbsBg": "",
+      "uspText": ""
+    },
+    "highlights": {
+      "whoActive": "",
+      "whoInactive": "",
+      "wordsLit": "",
+      "wordsDim": "",
+      "reviewText": "",
+      "stars": ""
     }
   },
   "typography": {
@@ -153,37 +153,37 @@
       "lid": ""
     },
     "drawings": {
+      "yarn": "",
+      "sock": "",
       "heart": "",
-      "star": "",
+      "parcel": "",
+      "glasses": "",
       "bow": "",
       "candle": "",
-      "sock": "",
-      "mug": "",
-      "glasses": "",
-      "yarn": "",
-      "parcel": ""
+      "star": "",
+      "mug": ""
     },
     "icons": {
-      "truck": "",
-      "cash": "",
-      "card": "",
-      "box": "",
-      "heart": "",
-      "mail": "",
-      "phone": "",
-      "pin": "",
-      "wa": "",
-      "ig": "",
       "tt": "",
-      "fb": "",
-      "globe": "",
-      "bag": "",
-      "menu": "",
-      "close": "",
-      "arrow": "",
+      "heart": "",
       "left": "",
+      "bag": "",
+      "arrow": "",
+      "wa": "",
+      "box": "",
+      "globe": "",
+      "phone": "",
+      "card": "",
+      "cash": "",
+      "pin": "",
+      "chev": "",
+      "mail": "",
+      "close": "",
+      "fb": "",
       "right": "",
-      "chev": ""
+      "ig": "",
+      "truck": "",
+      "menu": ""
     }
   }
 }
