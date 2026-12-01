@@ -38,7 +38,7 @@
   var PN = function (k) { return D.site.pageNames[k]; };
 
   var FILES = ["settings", "design", "labels", "products", "faq", "reviews", "occasions",
-    "pages/home", "pages/shop", "pages/box", "pages/about", "pages/occasions", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
+    "pages/home", "pages/shop", "pages/box", "pages/about", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
   function load() {
     return Promise.all(FILES.map(function (f) {
       return fetch("content/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f + ".json: " + r.status); return r.json(); });
@@ -108,7 +108,7 @@
       '<a class="mega-promo" href="' + link((X.promoButton || {}).link || "#shop") + '"><div class="promo-art">' + sp("heart") + '</div><div class="h3">' + br(X.promo) + '</div><span class="btn btn--gold" data-label="' + tx((X.promoButton || {}).label) + '"><span>' + tx((X.promoButton || {}).label) + "</span></span></a>" +
       "</div></div>";
     var occMega = '<div class="mega"><div class="wrap mega-grid mega-occ">' +
-      D.occasions.slice(0, 5).map(function (o) { return '<a class="mega-tile" href="#occasions"' + toneStyle(o.tone) + '><div class="img">' + occArt(o) + "</div><small>" + tx(o.when) + "</small><span>" + tx(o.name) + "</span></a>"; }).join("") + "</div></div>";
+      D.occasions.slice(0, 5).map(function (o) { return '<a class="mega-tile" href="#shop"' + toneStyle(o.tone) + '><div class="img">' + occArt(o) + "</div><small>" + tx(o.when) + "</small><span>" + tx(o.name) + "</span></a>"; }).join("") + "</div></div>";
     var menu = arr(S.menu).map(function (m) {
       var drop = m.dropdown === "boxes" ? boxesMega : m.dropdown === "occasions" ? occMega : "";
       return '<div class="nav-item"><a class="nav-pill" href="' + link(m.link) + '">' + tx(m.label) + (drop ? I.chev : "") + "</a>" + drop + "</div>";
@@ -328,9 +328,9 @@
   B.occasions = function (b) {
     var O = D.occasions; if (!O.length) return "";
     return '<section class="section bg-cream" data-fly="b"><div class="wrap"><p class="kicker center reveal">' + tx(b.kicker) + '</p><h2 class="h0 center reveal reveal-d1">' + br(b.title) + "</h2>" +
-      '<div class="occ-grid"><a class="occ-visual reveal" href="#occasions" data-occ-visual><span class="tag">' + tx(O[0].when) + "</span>" +
+      '<div class="occ-grid"><a class="occ-visual reveal" href="#shop" data-occ-visual><span class="tag">' + tx(O[0].when) + "</span>" +
         O.map(function (o, k) { return '<div class="slide tone-' + tone(o.tone) + (k ? "" : " on") + '">' + occArt(o) + "</div>"; }).join("") + "</a>" +
-        '<ul class="occ-list reveal reveal-d1" data-occ-list>' + O.map(function (o, k) { return "<li" + (k ? "" : ' class="on"') + '><a href="#occasions"><span class="t">' + tx(o.name) + '</span><span class="m">' + tx(o.when) + '</span><p class="x">' + tx(o.text) + "</p></a></li>"; }).join("") + "</ul></div></div></section>";
+        '<ul class="occ-list reveal reveal-d1" data-occ-list>' + O.map(function (o, k) { return "<li" + (k ? "" : ' class="on"') + '><a href="#shop"><span class="t">' + tx(o.name) + '</span><span class="m">' + tx(o.when) + '</span><p class="x">' + tx(o.text) + "</p></a></li>"; }).join("") + "</ul></div></div></section>";
   };
 
   B.reviews = function (b) {
@@ -519,7 +519,6 @@
   V.home = function () { var v = sectionPage("home", D.site.brand.tagline); v.title = D.site.brand.name + " | " + t(D.site.brand.tagline); return v; };
   V.shop = function (filter) { return sectionPage("shop", PN("boxes"), { filter: ["grandma", "grandpa", "pair"].indexOf(filter) > -1 ? filter : "all", crumb: PN("boxes") }); };
   V.about = function () { return sectionPage("about", PN("about"), { crumb: PN("about") }); };
-  V.occasions = function () { return sectionPage("occasions", PN("occasions"), { crumb: PN("occasions") }); };
   V.faq = function () { return sectionPage("faq", PN("faq"), { crumb: PN("faq") }); };
   V.contact = function () { return sectionPage("contact", PN("contact"), { crumb: PN("contact") }); };
   V.custom = function (slug) {
@@ -626,7 +625,8 @@
     if (h.indexOf("shop-") === 0) return { name: "shop", view: V.shop(h.slice(5)) };
     if (h.indexOf("box-") === 0) return { name: "shop", view: V.box(h.slice(4)) };
     if (h.indexOf("page-") === 0) return { name: h, view: V.custom(h.slice(5)) };
-    if (["cart", "order", "about", "occasions", "faq", "contact", "privacy", "terms"].indexOf(h) > -1) return { name: h, view: V[h]() };
+    if (h === "occasions") { history.replaceState(null, "", "#shop"); return { name: "shop", view: V.shop("all") }; } // the Occasions page was removed
+    if (["cart", "order", "about", "faq", "contact", "privacy", "terms"].indexOf(h) > -1) return { name: h, view: V[h]() };
     return { name: "notfound", view: V.notfound() };
   }
   function route() {

@@ -66,14 +66,6 @@
     },
     {
       "label": {
-        "ka": "დღესასწაულები",
-        "en": "Occasions"
-      },
-      "link": "#occasions",
-      "dropdown": "occasions"
-    },
-    {
-      "label": {
         "ka": "ჩვენ შესახებ",
         "en": "About"
       },
@@ -184,13 +176,6 @@
           "en": "Boxes"
         },
         "link": "#shop"
-      },
-      {
-        "label": {
-          "ka": "დღესასწაულები",
-          "en": "Occasions"
-        },
-        "link": "#occasions"
       },
       {
         "label": {

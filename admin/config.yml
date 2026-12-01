@@ -103,7 +103,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: background
           label: Background
           widget: select
@@ -210,7 +210,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: imageSide
           label: Photo on the
           widget: select
@@ -291,7 +291,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: background
           label: Background
           widget: select
@@ -423,7 +423,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: show
           label: Which boxes
           widget: select
@@ -766,7 +766,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: ring
           label: Text on the round spinning sticker
           widget: object
@@ -846,7 +846,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
           - name: art
             label: Drawings that pop up (up to 3)
             widget: select
@@ -949,7 +949,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
           summary: '{{fields.title.ka}}'
       - name: pour
         label: Sentence + gifts falling into the box
@@ -1348,7 +1348,7 @@ collections:
           label: Last card link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
       - name: faqList
         label: All questions + 'ask us' card (FAQ page)
         widget: object
@@ -1748,11 +1748,6 @@ collections:
   - name: about
     label: About page
     file: content/pages/about.json
-    fields:
-    - *id006
-  - name: occasions
-    label: Occasions page
-    file: content/pages/occasions.json
     fields:
     - *id006
   - name: faq
@@ -3709,7 +3704,7 @@ collections:
         label: Link
         widget: string
         required: false
-        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
       - name: dropdown
         label: Drop-down panel
         widget: select
@@ -3788,7 +3783,7 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
     - name: usp
       label: Three promises (dark band)
       widget: list
@@ -3908,7 +3903,7 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         summary: '{{fields.label.ka}}'
       - name: smallLinks
         label: Small links (bottom)
@@ -3932,7 +3927,7 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #occasions, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         summary: '{{fields.label.ka}}'
       - name: rights
         label: Copyright line
