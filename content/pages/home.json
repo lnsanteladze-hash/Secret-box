@@ -1,14 +1,10 @@
 {
   "sections": [
     {
-      "type": "hero",
-      "title": {
-        "ka": "საიდუმლო ყუთი\nბებიასა და\nბაბუასთვის",
-        "en": "A secret box\nfor Grandma\n& Grandpa"
-      },
-      "lead": {
-        "ka": "ხელით შერჩეული საჩუქრები, სიყვარულით შეფუთული და თბილისში კარამდე მიტანილი.",
-        "en": "Handpicked gifts, wrapped with love and delivered to their door in Tbilisi."
+      "hidden": false,
+      "ring": {
+        "ka": "ხელით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
+        "en": "Handpicked ✦ Wrapped with love ✦ "
       },
       "button": {
         "label": {
@@ -17,17 +13,21 @@
         },
         "link": "#shop"
       },
-      "ring": {
-        "ka": "ხელით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
-        "en": "Handpicked ✦ Wrapped with love ✦ "
-      },
       "ribbon": {
         "ka": "პატარა საიდუმლო მათთვის, ვინც გაგვზარდა ✦ ",
         "en": "A little secret for the people who raised us ✦ "
       },
       "boxColour": "rose",
+      "title": {
+        "ka": "საიდუმლო ყუთი\nბებიასა და\nბაბუასთვის",
+        "en": "A secret box\nfor Grandma\n& Grandpa"
+      },
+      "type": "hero",
       "image": "",
-      "hidden": false
+      "lead": {
+        "ka": "ხელით შერჩეული საჩუქრები, სიყვარულით შეფუთული და თბილისში კარამდე მიტანილი.",
+        "en": "Handpicked gifts, wrapped with love and delivered to their door in Tbilisi."
+      }
     },
     {
       "type": "who",
@@ -70,18 +70,6 @@
             "heart",
             "bow",
             "parcel"
-          ]
-        },
-        {
-          "label": {
-            "ka": "დღესასწაულისთვის",
-            "en": "For a special day"
-          },
-          "link": "#occasions",
-          "art": [
-            "star",
-            "parcel",
-            "candle"
           ]
         }
       ],
@@ -197,26 +185,18 @@
       "hidden": false
     },
     {
-      "type": "pack",
-      "kicker": {
-        "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი",
-        "en": "One happy box, full of secrets"
-      },
-      "title": {
-        "ka": "ავავსოთ ყუთი.",
-        "en": "Let's pack the box."
-      },
       "grandma": {
         "ka": "ბებოსთვის",
         "en": "For Grandma"
       },
-      "grandpa": {
-        "ka": "ბაბუსთვის",
-        "en": "For Grandpa"
-      },
       "done": {
         "ka": "მზად\nარის!",
         "en": "Ready!"
+      },
+      "hidden": false,
+      "kicker": {
+        "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი",
+        "en": "One happy box, full of secrets"
       },
       "stickers": [
         {
@@ -228,11 +208,19 @@
           "en": "Card\ninside"
         }
       ],
+      "title": {
+        "ka": "ავავსოთ ყუთი.",
+        "en": "Let's pack the box."
+      },
+      "type": "pack",
       "link": {
         "ka": "რა არის შიგნით?",
         "en": "What's inside?"
       },
-      "hidden": false
+      "grandpa": {
+        "ka": "ბაბუსთვის",
+        "en": "For Grandpa"
+      }
     },
     {
       "type": "marquee",
