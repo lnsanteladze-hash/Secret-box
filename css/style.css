@@ -799,3 +799,15 @@ img.sprite { display: block; width: 100%; height: auto; object-fit: contain; }
 .hero-foot.paper { background-position: left bottom; }
 @media (max-width: 767px) { .hero-foot { aspect-ratio: auto; height: 150px; } }
 .hero + .section { padding-top: clamp(20px, 3vw, 44px); }
+
+/* "Who is it for" sits right under the curved ribbon: its words move up into the empty space below the curve.
+   The section itself stays put (so its dotted background never covers the hero); only its content rises.
+   The ribbon stays on top (z-index 3), the words sit above the dotted fill under the curve (z-index 2). */
+.hero + .who { padding-top: 0; z-index: 2; overflow: visible; overflow-x: clip; }
+.hero + .who > .wrap { margin-top: calc(-1 * min(13vw, 250px)); }
+.hero + .who .who-set .w1 { top: 12%; }
+.hero + .who .who-set .w2 { top: 30%; }
+@media (max-width: 767px) {
+  .hero + .who > .wrap { margin-top: -60px; }
+  .hero + .who .who-set .w1 { top: 20%; } .hero + .who .who-set .w2 { top: 45%; }
+}
