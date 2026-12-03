@@ -182,7 +182,7 @@
         "ka": "ბებოს ყუთი",
         "en": "Grandma's box"
       },
-      "hidden": false
+      "hidden": true
     },
     {
       "grandma": {
