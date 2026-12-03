@@ -5,18 +5,15 @@
       "for": "grandma",
       "tone": "rose",
       "name": {
-        "ka": "საიდუმლო ყუთი ბებიასთვის",
-        "en": "Secret Box for Grandma"
+        "ka": "საიდუმლო ყუთი ბებიასთვის"
       },
       "short": {
-        "ka": "თბილი, მზრუნველი და ცოტა სახალისო",
-        "en": "Cosy, caring and a little playful"
+        "ka": "თბილი, მზრუნველი და ცოტა სახალისო"
       },
       "price": 99,
       "compare": 0,
       "badge": {
-        "ka": "ფავორიტი",
-        "en": "Favourite"
+        "ka": "ფავორიტი"
       },
       "soldOut": false,
       "images": [],
@@ -27,30 +24,24 @@
         "glasses"
       ],
       "desc": {
-        "ka": "ყუთი, რომელსაც ბებია ყველაზე ლამაზ თაროზე შეინახავს. შიგნით რამდენიმე საიდუმლო საჩუქარია, რომლებიც სითბოს, სასიამოვნო სურნელს და კარგ განწყობას მოუტანს.",
-        "en": "A box Grandma will keep on her prettiest shelf. Inside are several secret gifts that bring warmth, lovely scents and a good mood."
+        "ka": "ყუთი, რომელსაც ბებია ყველაზე ლამაზ თაროზე შეინახავს. შიგნით რამდენიმე საიდუმლო საჩუქარია, რომლებიც სითბოს, სასიამოვნო სურნელს და კარგ განწყობას მოუტანს."
       },
       "hints": [
         {
-          "ka": "რაღაც თბილი",
-          "en": "Something warm"
+          "ka": "რაღაც თბილი"
         },
         {
-          "ka": "რაღაც სურნელოვანი",
-          "en": "Something fragrant"
+          "ka": "რაღაც სურნელოვანი"
         },
         {
-          "ka": "თამაში ორისთვის",
-          "en": "A game for two"
+          "ka": "თამაში ორისთვის"
         },
         {
-          "ka": "პატარა სილამაზე",
-          "en": "A little treat for her"
+          "ka": "პატარა სილამაზე"
         }
       ],
       "inside": {
-        "ka": "შიგთავსი საიდუმლოა, მაგრამ ამას გეტყვით: ყველა ნივთი ახალია, ხელით შერჩეული და ხარისხზე შემოწმებული.",
-        "en": "The contents are a secret, but we can tell you this: every item is new, handpicked and quality-checked."
+        "ka": "შიგთავსი საიდუმლოა, მაგრამ ამას გეტყვით: ყველა ნივთი ახალია, ხელით შერჩეული და ხარისხზე შემოწმებული."
       }
     },
     {
@@ -58,18 +49,15 @@
       "for": "grandpa",
       "tone": "sage",
       "name": {
-        "ka": "საიდუმლო ყუთი ბაბუასთვის",
-        "en": "Secret Box for Grandpa"
+        "ka": "საიდუმლო ყუთი ბაბუასთვის"
       },
       "short": {
-        "ka": "პრაქტიკული, თბილი და სახალისო",
-        "en": "Practical, warm and fun"
+        "ka": "პრაქტიკული, თბილი და სახალისო"
       },
       "price": 99,
       "compare": 0,
       "badge": {
-        "ka": "",
-        "en": ""
+        "ka": ""
       },
       "soldOut": false,
       "images": [],
@@ -80,30 +68,24 @@
         "star"
       ],
       "desc": {
-        "ka": "ბაბუასთვის, რომელსაც ყველაფერი აქვს, ასეთი ყუთის გარდა: სასარგებლო წვრილმანები, თბილი ნივთები და თამაში შვილიშვილებთან ერთად სათამაშოდ.",
-        "en": "For the grandpa who has everything, except a box like this: handy little things, warm things and a game to play with the grandkids."
+        "ka": "ბაბუასთვის, რომელსაც ყველაფერი აქვს, ასეთი ყუთის გარდა: სასარგებლო წვრილმანები, თბილი ნივთები და თამაში შვილიშვილებთან ერთად სათამაშოდ."
       },
       "hints": [
         {
-          "ka": "რაღაც თბილი ზამთრისთვის",
-          "en": "Something warm for winter"
+          "ka": "რაღაც თბილი ზამთრისთვის"
         },
         {
-          "ka": "რაღაც სასარგებლო",
-          "en": "Something handy"
+          "ka": "რაღაც სასარგებლო"
         },
         {
-          "ka": "თამაში ორისთვის",
-          "en": "A game for two"
+          "ka": "თამაში ორისთვის"
         },
         {
-          "ka": "პატარა სიურპრიზი",
-          "en": "A small surprise"
+          "ka": "პატარა სიურპრიზი"
         }
       ],
       "inside": {
-        "ka": "შიგთავსი საიდუმლოა, მაგრამ ამას გეტყვით: ყველა ნივთი ახალია, ხელით შერჩეული და ხარისხზე შემოწმებული.",
-        "en": "The contents are a secret, but we can tell you this: every item is new, handpicked and quality-checked."
+        "ka": "შიგთავსი საიდუმლოა, მაგრამ ამას გეტყვით: ყველა ნივთი ახალია, ხელით შერჩეული და ხარისხზე შემოწმებული."
       }
     },
     {
@@ -111,18 +93,15 @@
       "for": "pair",
       "tone": "lilac",
       "name": {
-        "ka": "წყვილის ყუთები: ბებო + ბაბუ",
-        "en": "The Pair: Grandma + Grandpa"
+        "ka": "წყვილის ყუთები: ბებო + ბაბუ"
       },
       "short": {
-        "ka": "ორი ყუთი, ერთი დიდი სიხარული",
-        "en": "Two boxes, one big smile"
+        "ka": "ორი ყუთი, ერთი დიდი სიხარული"
       },
       "price": 185,
       "compare": 198,
       "badge": {
-        "ka": "დაზოგე",
-        "en": "Save"
+        "ka": "დაზოგე"
       },
       "soldOut": false,
       "images": [],
@@ -133,30 +112,24 @@
         "candle"
       ],
       "desc": {
-        "ka": "ბებიასა და ბაბუას ყუთები ერთად, ერთი მიტანით. რომ არავის შეშურდეს.",
-        "en": "Grandma's and Grandpa's boxes together, in one delivery. So nobody gets jealous."
+        "ka": "ბებიასა და ბაბუას ყუთები ერთად, ერთი მიტანით. რომ არავის შეშურდეს."
       },
       "hints": [
         {
-          "ka": "ორი სრული ყუთი",
-          "en": "Two full boxes"
+          "ka": "ორი სრული ყუთი"
         },
         {
-          "ka": "თამაში ორივესთვის",
-          "en": "A game for them both"
+          "ka": "თამაში ორივესთვის"
         },
         {
-          "ka": "ორი ბარათი",
-          "en": "Two cards"
+          "ka": "ორი ბარათი"
         },
         {
-          "ka": "ერთი მიტანა",
-          "en": "One delivery"
+          "ka": "ერთი მიტანა"
         }
       ],
       "inside": {
-        "ka": "ბებიას და ბაბუას სრული ყუთები, ერთად შეფუთული. შიგთავსი, რა თქმა უნდა, საიდუმლოა.",
-        "en": "Grandma's and Grandpa's full boxes, wrapped together. The contents are, of course, a secret."
+        "ka": "ბებიას და ბაბუას სრული ყუთები, ერთად შეფუთული. შიგთავსი, რა თქმა უნდა, საიდუმლოა."
       }
     }
   ]

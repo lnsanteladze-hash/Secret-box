@@ -45,11 +45,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -58,11 +54,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -72,11 +64,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Paragraph
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -91,11 +79,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Button text
               widget: string
               required: false
             hint: Leave empty to hide the button.
@@ -103,7 +87,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: background
           label: Background
           widget: select
@@ -152,11 +136,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -165,11 +145,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -179,11 +155,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Paragraph
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -198,11 +170,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Button text
               widget: string
               required: false
             hint: Leave empty to hide the button.
@@ -210,7 +178,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: imageSide
           label: Photo on the
           widget: select
@@ -246,11 +214,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -260,11 +224,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -279,11 +239,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Button text
               widget: string
               required: false
             hint: Leave empty to hide the button.
@@ -291,7 +247,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: background
           label: Background
           widget: select
@@ -309,11 +265,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -344,11 +296,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Sentence
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -379,11 +327,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -392,11 +336,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -411,11 +351,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Button text
               widget: string
               required: false
             hint: Leave empty to hide the button.
@@ -423,7 +359,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: show
           label: Which boxes
           widget: select
@@ -450,11 +386,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Moving band text
             widget: string
             required: false
         - name: band2
@@ -463,11 +395,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Moving band text (outlined)
             widget: string
             required: false
       - name: reviews
@@ -482,11 +410,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: The reviews themselves are in Shop → Customer reviews. A new line in the box = a new line on the site.
@@ -502,11 +426,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -515,11 +435,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: The occasions are in Shop → Occasions. A new line in the box = a new line on the site.
@@ -535,11 +451,7 @@ collections:
           summary: '{{fields.ka}}'
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Words
             widget: string
             required: false
           hint: Leave empty to show the occasion names.
@@ -555,11 +467,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -568,11 +476,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -604,11 +508,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -629,11 +529,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -649,11 +545,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -687,11 +579,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Title
               widget: string
               required: false
           - name: text
@@ -700,11 +588,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: text
-              required: false
-            - name: en
-              label: English
+              label: Text
               widget: text
               required: false
             hint: A new line in the box = a new line on the site.
@@ -721,11 +605,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -735,11 +615,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text under the title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -754,11 +630,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Button text
               widget: string
               required: false
             hint: Leave empty to hide the button.
@@ -766,18 +638,14 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         - name: ring
           label: Text on the round spinning sticker
           widget: object
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text on the round spinning sticker
             widget: string
             required: false
         - name: ribbon
@@ -786,11 +654,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text on the curved ribbon
             widget: string
             required: false
           hint: Leave empty to hide the ribbon.
@@ -817,11 +681,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above
             widget: string
             required: false
         - name: items
@@ -835,18 +695,14 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Text
               widget: string
               required: false
           - name: link
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
           - name: art
             label: Drawings that pop up (up to 3)
             widget: select
@@ -875,11 +731,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -889,11 +741,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -924,11 +772,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Title
               widget: string
               required: false
           - name: text
@@ -937,11 +781,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: text
-              required: false
-            - name: en
-              label: English
+              label: Text
               widget: text
               required: false
             hint: A new line in the box = a new line on the site.
@@ -949,7 +789,7 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
           summary: '{{fields.title.ka}}'
       - name: pour
         label: Sentence + gifts falling into the box
@@ -963,11 +803,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Sentence (lights up word by word)
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -977,11 +813,7 @@ collections:
           summary: '{{fields.ka}}'
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Round stickers (up to 3)
             widget: text
             required: false
           max: 3
@@ -1002,11 +834,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Small line above the title
             widget: string
             required: false
         - name: title
@@ -1015,11 +843,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: string
             required: false
         - name: grandma
@@ -1028,11 +852,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Grandma button
             widget: string
             required: false
         - name: grandpa
@@ -1041,11 +861,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Grandpa button
             widget: string
             required: false
         - name: done
@@ -1054,11 +870,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: '''Ready!'' sticker'
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1068,11 +880,7 @@ collections:
           summary: '{{fields.ka}}'
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Round stickers (up to 2)
             widget: text
             required: false
           max: 2
@@ -1082,11 +890,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Link text under the box
             widget: string
             required: false
       - name: pageBanner
@@ -1101,11 +905,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1115,11 +915,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1147,11 +943,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: string
             required: false
           hint: '{pill} is where the small heart picture sits.'
@@ -1161,11 +953,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1202,11 +990,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Title
               widget: string
               required: false
           - name: text
@@ -1215,11 +999,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: text
-              required: false
-            - name: en
-              label: English
+              label: Text
               widget: text
               required: false
             hint: A new line in the box = a new line on the site.
@@ -1236,11 +1016,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1267,11 +1043,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1291,11 +1063,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: string
-              required: false
-            - name: en
-              label: English
+              label: Title
               widget: string
               required: false
           - name: text
@@ -1304,11 +1072,7 @@ collections:
             collapsed: false
             fields:
             - name: ka
-              label: ქართული
-              widget: text
-              required: false
-            - name: en
-              label: English
+              label: Text
               widget: text
               required: false
             hint: A new line in the box = a new line on the site.
@@ -1336,11 +1100,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Last card text
             widget: string
             required: false
           hint: Leave empty to hide the last card.
@@ -1348,7 +1108,7 @@ collections:
           label: Last card link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
       - name: faqList
         label: All questions + 'ask us' card (FAQ page)
         widget: object
@@ -1361,11 +1121,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Card title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1375,11 +1131,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Card text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1389,11 +1141,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Card button
             widget: string
             required: false
       - name: contactCards
@@ -1408,11 +1156,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: WhatsApp card title
             widget: string
             required: false
         - name: whatsappText
@@ -1421,11 +1165,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: WhatsApp card text
             widget: string
             required: false
         - name: emailText
@@ -1434,11 +1174,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Email card text
             widget: string
             required: false
       - name: contactForm
@@ -1453,11 +1189,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Title
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1467,11 +1199,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -1481,11 +1209,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Name box
             widget: string
             required: false
         - name: reply
@@ -1494,11 +1218,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Phone/email box
             widget: string
             required: false
         - name: message
@@ -1507,11 +1227,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Message box
             widget: string
             required: false
         - name: send
@@ -1520,11 +1236,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Button
             widget: string
             required: false
         - name: sent
@@ -1533,11 +1245,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text after sending
             widget: string
             required: false
         - name: failed
@@ -1546,11 +1254,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text if sending fails
             widget: string
             required: false
       collapsed: true
@@ -1570,11 +1274,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: All
           widget: string
           required: false
       - name: grandma
@@ -1583,11 +1283,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Grandma
           widget: string
           required: false
       - name: grandpa
@@ -1596,11 +1292,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Grandpa
           widget: string
           required: false
       - name: pair
@@ -1609,11 +1301,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Pair
           widget: string
           required: false
     - name: count
@@ -1622,11 +1310,7 @@ collections:
       collapsed: false
       fields:
       - name: ka
-        label: ქართული
-        widget: string
-        required: false
-      - name: en
-        label: English
+        label: Count text
         widget: string
         required: false
       hint: '{n} = number of boxes.'
@@ -1641,11 +1325,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Featured
           widget: string
           required: false
       - name: low
@@ -1654,11 +1334,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Low
           widget: string
           required: false
       - name: high
@@ -1667,11 +1343,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: High
           widget: string
           required: false
     - *id006
@@ -1685,11 +1357,7 @@ collections:
       collapsed: false
       fields:
       - name: ka
-        label: ქართული
-        widget: string
-        required: false
-      - name: en
-        label: English
+        label: Title above the hints
         widget: string
         required: false
     - name: cardNote
@@ -1698,11 +1366,7 @@ collections:
       collapsed: false
       fields:
       - name: ka
-        label: ქართული
-        widget: string
-        required: false
-      - name: en
-        label: English
+        label: Note about the card message
         widget: string
         required: false
     - name: acc
@@ -1716,11 +1380,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: useBoxInside
@@ -1734,22 +1394,13 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Text (when not using the box's text)
           widget: text
           required: false
         hint: '{price} = delivery price. A new line in the box = a new line on the site.'
       summary: '{{fields.title.ka}}'
     - *id006
     description: The top of each box page comes from Shop → Boxes & prices. Below it are these sections.
-  - name: about
-    label: About page
-    file: content/pages/about.json
-    fields:
-    - *id006
   - name: faq
     label: FAQ page
     file: content/pages/faq.json
@@ -1781,11 +1432,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Page name
           widget: string
           required: false
       - *id006
@@ -1805,11 +1452,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: emptyTitle
@@ -1818,11 +1461,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Empty title
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -1832,11 +1471,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Empty text
           widget: string
           required: false
       - name: keepShopping
@@ -1845,11 +1480,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Keep shopping
           widget: string
           required: false
     - name: order
@@ -1863,11 +1494,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: lead
@@ -1876,11 +1503,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Lead
           widget: string
           required: false
       - name: recipient
@@ -1889,11 +1512,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Recipient
           widget: string
           required: false
       - name: recipientName
@@ -1902,11 +1521,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Recipient name
           widget: string
           required: false
       - name: address
@@ -1915,11 +1530,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Address
           widget: string
           required: false
       - name: date
@@ -1928,11 +1539,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Date
           widget: string
           required: false
       - name: you
@@ -1941,11 +1548,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: You
           widget: string
           required: false
       - name: name
@@ -1954,11 +1557,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Name
           widget: string
           required: false
       - name: phone
@@ -1967,11 +1566,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Phone
           widget: string
           required: false
       - name: email
@@ -1980,11 +1575,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Email
           widget: string
           required: false
       - name: card
@@ -1993,11 +1584,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Card
           widget: string
           required: false
       - name: cardPlaceholder
@@ -2006,11 +1593,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Card placeholder
           widget: string
           required: false
       - name: payment
@@ -2019,11 +1602,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Payment
           widget: string
           required: false
       - name: cash
@@ -2032,11 +1611,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Cash
           widget: string
           required: false
       - name: summary
@@ -2045,11 +1620,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Summary
           widget: string
           required: false
       - name: submit
@@ -2058,11 +1629,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Submit
           widget: string
           required: false
       - name: sending
@@ -2071,11 +1638,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Sending
           widget: string
           required: false
       - name: emptyNote
@@ -2084,11 +1647,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Empty note
           widget: string
           required: false
       - name: successTitle
@@ -2097,11 +1656,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Success title
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2111,11 +1666,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Success text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2125,11 +1676,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Fail title
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2139,11 +1686,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Fail text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2153,11 +1696,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Whatsapp
           widget: string
           required: false
       - name: waIntro
@@ -2166,11 +1705,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Wa intro
           widget: string
           required: false
   - name: legal
@@ -2183,11 +1718,7 @@ collections:
       collapsed: false
       fields:
       - name: ka
-        label: ქართული
-        widget: text
-        required: false
-      - name: en
-        label: English
+        label: Last-updated line
         widget: text
         required: false
       hint: A new line in the box = a new line on the site.
@@ -2202,11 +1733,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: sections
@@ -2220,11 +1747,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Heading
             widget: string
             required: false
         - name: p
@@ -2233,11 +1756,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: A new line in the box = a new line on the site.
@@ -2253,11 +1772,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: sections
@@ -2271,11 +1786,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Heading
             widget: string
             required: false
         - name: p
@@ -2284,11 +1795,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: text
             required: false
           hint: '{price} = delivery price. A new line in the box = a new line on the site.'
@@ -2330,11 +1837,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Name
           widget: string
           required: false
       - name: short
@@ -2343,11 +1846,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Short line under the name
           widget: string
           required: false
       - name: price
@@ -2367,11 +1866,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Badge on the picture
           widget: string
           required: false
         hint: e.g. Favourite, Save. Leave empty for none.
@@ -2403,11 +1898,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Description
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2417,11 +1908,7 @@ collections:
         summary: '{{fields.ka}}'
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Hints about what's inside
           widget: string
           required: false
       - name: inside
@@ -2430,11 +1917,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: What's inside (keep the secret!)
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2476,11 +1959,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Name
           widget: string
           required: false
       - name: when
@@ -2489,11 +1968,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: When
           widget: string
           required: false
       - name: text
@@ -2502,11 +1977,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2526,11 +1997,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Review text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -2540,11 +2007,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Customer name
           widget: string
           required: false
       - name: product
@@ -2585,11 +2048,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Group title
           widget: string
           required: false
       - name: items
@@ -2603,11 +2062,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Question
             widget: string
             required: false
         - name: a
@@ -2616,11 +2071,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: text
-            required: false
-          - name: en
-            label: English
+            label: Answer
             widget: text
             required: false
           hint: '{price} = delivery price. A new line in the box = a new line on the site.'
@@ -2635,8 +2086,8 @@ collections:
     label: 'Design: colours, fonts & pictures'
     file: content/design.json
     description: 'Picture sizes: product photos 1200×1200 · top-of-page photo 1200×1200 · title band photo 1200×1000 · photo+text 1200×1200 · gallery 1200×1200 · Instagram band 600×600 · occasions 1200×860 · reviews 200×200
-      · about photo 900×1100 · dark band background 1920×1080 · logo 256×256 · favicon 512×512 · gift drawings 400×400 transparent PNG · box parts 600×480 transparent PNG · icons 96×96 transparent PNG/SVG. JPG for photos,
-      PNG for anything with a see-through background.'
+      · dark band background 1920×1080 · logo 256×256 · favicon 512×512 · gift drawings 400×400 transparent PNG · box parts 600×480 transparent PNG · icons 96×96 transparent PNG/SVG. JPG for photos, PNG for anything with a
+      see-through background.'
     fields:
     - name: palette
       label: Main colours
@@ -3546,11 +2997,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Tagline (browser tab)
           widget: string
           required: false
     - name: seo
@@ -3564,11 +3011,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Short description for search results
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -3577,15 +3020,6 @@ collections:
       widget: object
       collapsed: true
       fields:
-      - name: defaultLanguage
-        label: Language the site opens in
-        widget: select
-        options:
-        - label: ქართული
-          value: ka
-        - label: English
-          value: en
-        default: ka
       - name: currency
         label: Currency sign
         widget: string
@@ -3648,11 +3082,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: City
           widget: string
           required: false
       - name: hours
@@ -3661,27 +3091,9 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
+          label: Opening hours
           widget: string
           required: false
-        - name: en
-          label: English
-          widget: string
-          required: false
-    - name: announce
-      label: Top announcement bar
-      widget: list
-      summary: '{{fields.ka}}'
-      fields:
-      - name: ka
-        label: ქართული
-        widget: string
-        required: false
-      - name: en
-        label: English
-        widget: string
-        required: false
-      hint: Leave empty to hide the bar.
     - name: menu
       label: Main menu
       widget: list
@@ -3693,18 +3105,14 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Text
           widget: string
           required: false
       - name: link
         label: Link
         widget: string
         required: false
-        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
       - name: dropdown
         label: Drop-down panel
         widget: select
@@ -3726,11 +3134,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Boxes panel title
           widget: string
           required: false
       - name: occasionsMenuTitle
@@ -3739,11 +3143,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Occasions panel title
           widget: string
           required: false
       - name: promo
@@ -3752,11 +3152,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Promo card text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -3771,11 +3167,7 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Button text
             widget: string
             required: false
           hint: Leave empty to hide the button.
@@ -3783,7 +3175,7 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
     - name: usp
       label: Three promises (dark band)
       widget: list
@@ -3800,11 +3192,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: string
           required: false
       - name: text
@@ -3813,11 +3201,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Text
           widget: text
           required: false
         hint: '{price} = delivery price. A new line in the box = a new line on the site.'
@@ -3833,11 +3217,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Text under the logo
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -3847,11 +3227,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: WhatsApp column title
           widget: string
           required: false
       - name: orderText
@@ -3860,11 +3236,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: WhatsApp column text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -3874,11 +3246,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: WhatsApp button
           widget: string
           required: false
       - name: links
@@ -3892,18 +3260,14 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: string
             required: false
         - name: link
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         summary: '{{fields.label.ka}}'
       - name: smallLinks
         label: Small links (bottom)
@@ -3916,18 +3280,14 @@ collections:
           collapsed: false
           fields:
           - name: ka
-            label: ქართული
-            widget: string
-            required: false
-          - name: en
-            label: English
+            label: Text
             widget: string
             required: false
         - name: link
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #about, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
         summary: '{{fields.label.ka}}'
       - name: rights
         label: Copyright line
@@ -3935,11 +3295,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Copyright line
           widget: string
           required: false
       - name: showBigName
@@ -3962,11 +3318,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Home
           widget: string
           required: false
       - name: boxes
@@ -3975,11 +3327,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Boxes
           widget: string
           required: false
       - name: occasions
@@ -3988,24 +3336,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
-          widget: string
-          required: false
-      - name: about
-        label: About
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Occasions
           widget: string
           required: false
       - name: faq
@@ -4014,11 +3345,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Faq
           widget: string
           required: false
       - name: contact
@@ -4027,11 +3354,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Contact
           widget: string
           required: false
       - name: cart
@@ -4040,11 +3363,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Cart
           widget: string
           required: false
     - name: ui
@@ -4058,11 +3377,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Add to cart
           widget: string
           required: false
       - name: orderNow
@@ -4071,11 +3386,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Order now
           widget: string
           required: false
       - name: soldOut
@@ -4084,11 +3395,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Sold out
           widget: string
           required: false
       - name: view
@@ -4097,11 +3404,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: View
           widget: string
           required: false
       - name: details
@@ -4110,11 +3413,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Details
           widget: string
           required: false
       - name: yourBag
@@ -4123,11 +3422,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Your bag
           widget: string
           required: false
       - name: emptyBag
@@ -4136,11 +3431,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Empty bag
           widget: string
           required: false
       - name: startShopping
@@ -4149,11 +3440,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Start shopping
           widget: string
           required: false
       - name: subtotal
@@ -4162,11 +3449,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Subtotal
           widget: string
           required: false
       - name: delivery
@@ -4175,11 +3458,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Delivery
           widget: string
           required: false
       - name: total
@@ -4188,11 +3467,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Total
           widget: string
           required: false
       - name: free
@@ -4201,11 +3476,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Free
           widget: string
           required: false
       - name: checkout
@@ -4214,11 +3485,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Checkout
           widget: string
           required: false
       - name: viewCart
@@ -4227,11 +3494,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: View cart
           widget: string
           required: false
       - name: remove
@@ -4240,11 +3503,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Remove
           widget: string
           required: false
       - name: quantity
@@ -4253,11 +3512,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Quantity
           widget: string
           required: false
       - name: added
@@ -4266,11 +3521,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Added
           widget: string
           required: false
         hint: '{price} = delivery price, {name} = box name, {n} = number.'
@@ -4280,11 +3531,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Menu
           widget: string
           required: false
       - name: close
@@ -4293,11 +3540,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Close
           widget: string
           required: false
       - name: skip
@@ -4306,11 +3549,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Skip
           widget: string
           required: false
       - name: previous
@@ -4319,11 +3558,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Previous
           widget: string
           required: false
       - name: next
@@ -4332,11 +3567,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Next
           widget: string
           required: false
       - name: deliveryNote
@@ -4345,11 +3576,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Delivery note
           widget: string
           required: false
         hint: '{price} = delivery price, {name} = box name, {n} = number.'
@@ -4359,52 +3586,16 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
+          label: Placeholder prices
+          widget: string
           required: false
-        - name: en
-          label: English
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
       - name: placeholderReviews
         label: Placeholder reviews
         widget: object
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
-      - name: langSwitch
-        label: Lang switch
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: ქართული
-          widget: string
-          required: false
-        - name: en
-          label: English
-          widget: string
-          required: false
-      - name: langName
-        label: Language switch short names
-        widget: object
-        collapsed: true
-        fields:
-        - name: ka
-          label: Georgian
-          widget: string
-          required: false
-        - name: en
-          label: English
+          label: Placeholder reviews
           widget: string
           required: false
     - name: notFound
@@ -4418,11 +3609,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Title
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
@@ -4432,11 +3619,7 @@ collections:
         collapsed: false
         fields:
         - name: ka
-          label: ქართული
-          widget: text
-          required: false
-        - name: en
-          label: English
+          label: Text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.

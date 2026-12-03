@@ -3,12 +3,10 @@
     {
       "type": "pageBanner",
       "title": {
-        "ka": "კონტაქტი",
-        "en": "Contact"
+        "ka": "კონტაქტი"
       },
       "lead": {
-        "ka": "კითხვა, განსაკუთრებული შეკვეთა ან უბრალოდ მისალმება? მოგვწერე.",
-        "en": "A question, a special request or just hello? Write to us."
+        "ka": "კითხვა, განსაკუთრებული შეკვეთა ან უბრალოდ მისალმება? მოგვწერე."
       },
       "art": [
         "mug",
@@ -21,52 +19,41 @@
     {
       "type": "contactCards",
       "whatsappTitle": {
-        "ka": "WhatsApp",
-        "en": "WhatsApp"
+        "ka": "WhatsApp"
       },
       "whatsappText": {
-        "ka": "ყველაზე სწრაფი გზა ჩვენამდე.",
-        "en": "The fastest way to reach us."
+        "ka": "ყველაზე სწრაფი გზა ჩვენამდე."
       },
       "emailText": {
-        "ka": "შეკვეთები, თანამშრომლობა და ყველაფერი დანარჩენი.",
-        "en": "Orders, collaborations and everything else."
+        "ka": "შეკვეთები, თანამშრომლობა და ყველაფერი დანარჩენი."
       },
       "hidden": false
     },
     {
       "type": "contactForm",
       "title": {
-        "ka": "მოგვწერე\nწერილი",
-        "en": "Drop us\na line"
+        "ka": "მოგვწერე\nწერილი"
       },
       "lead": {
-        "ka": "შეავსე ფორმა და ერთ სამუშაო დღეში გიპასუხებთ.",
-        "en": "Fill this in and we'll get back to you within one working day."
+        "ka": "შეავსე ფორმა და ერთ სამუშაო დღეში გიპასუხებთ."
       },
       "name": {
-        "ka": "სახელი",
-        "en": "Your name"
+        "ka": "სახელი"
       },
       "reply": {
-        "ka": "ტელეფონი ან ელფოსტა",
-        "en": "Phone or email"
+        "ka": "ტელეფონი ან ელფოსტა"
       },
       "message": {
-        "ka": "შეტყობინება",
-        "en": "Message"
+        "ka": "შეტყობინება"
       },
       "send": {
-        "ka": "გაგზავნა",
-        "en": "Send it"
+        "ka": "გაგზავნა"
       },
       "sent": {
-        "ka": "მადლობა! შეტყობინება მივიღეთ.",
-        "en": "Thank you! We've got your message."
+        "ka": "მადლობა! შეტყობინება მივიღეთ."
       },
       "failed": {
-        "ka": "აქედან ვერ გაიგზავნა. მოგვწერე WhatsApp-ზე.",
-        "en": "It couldn't be sent from here. Please message us on WhatsApp."
+        "ka": "აქედან ვერ გაიგზავნა. მოგვწერე WhatsApp-ზე."
       },
       "hidden": false
     },

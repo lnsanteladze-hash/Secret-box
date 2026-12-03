@@ -29,7 +29,7 @@
 
   /* 2. Content + language ------------------------------------------------------------------- */
   var D = {}, lang = "ka";
-  var t = function (x) { if (x == null) return ""; if (typeof x !== "object") return String(x); return x[lang] != null && x[lang] !== "" ? x[lang] : (x.ka || x.en || ""); };
+  var t = function (x) { if (x == null) return ""; if (typeof x !== "object") return String(x); return x.ka != null ? String(x.ka) : ""; }; // Georgian only
   var price = function (n) { n = Number(n) || 0; var s = n % 1 ? n.toFixed(2) : String(n); return s + " " + D.site.settings.currency; };
   var fill = function (s) { return String(s).replace(/\{price\}/g, price(D.site.settings.deliveryPrice)); };
   var tx = function (x) { return esc(fill(t(x))); };
@@ -38,7 +38,7 @@
   var PN = function (k) { return D.site.pageNames[k]; };
 
   var FILES = ["settings", "design", "labels", "products", "faq", "reviews", "occasions",
-    "pages/home", "pages/shop", "pages/box", "pages/about", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
+    "pages/home", "pages/shop", "pages/box", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
   function load() {
     return Promise.all(FILES.map(function (f) {
       return fetch("content/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f + ".json: " + r.status); return r.json(); });
@@ -72,8 +72,7 @@
     ART.setCustom({ box: pics(im.box), drawings: pics(im.drawings) });
   }
   function pickLang() {
-    var saved = store.get("sgb-lang");
-    lang = saved === "ka" || saved === "en" ? saved : (D.site.settings.defaultLanguage === "en" ? "en" : "ka");
+    lang = "ka"; // the site is Georgian only
     document.documentElement.lang = lang;
     var m = $('meta[name="description"]'); if (m && D.site.seo) m.setAttribute("content", t(D.site.seo.description));
   }
@@ -102,7 +101,6 @@
   function chrome() {
     var S = D.site, C = S.contact, X = S.menuExtras || {};
     var socials = '<a href="' + link(C.instagram) + '" aria-label="Instagram">' + I.ig + '</a><a href="' + link(C.tiktok) + '" aria-label="TikTok">' + I.tt + '</a><a href="' + link(C.facebook) + '" aria-label="Facebook">' + I.fb + "</a>";
-    var tick = arr(S.announce).map(function (a) { return "<span>" + tx(a) + "</span><i>✦</i>"; }).join("");
     var boxesMega = '<div class="mega"><div class="wrap mega-grid">' +
       D.products.slice(0, 3).map(function (p) { return '<a class="mega-tile" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><div class="img">' + media(p, 0) + "</div><small>" + price(p.price) + "</small><span>" + tx(p.name) + "</span></a>"; }).join("") +
       '<a class="mega-promo" href="' + link((X.promoButton || {}).link || "#shop") + '"><div class="promo-art">' + sp("heart") + '</div><div class="h3">' + br(X.promo) + '</div><span class="btn btn--gold" data-label="' + tx((X.promoButton || {}).label) + '"><span>' + tx((X.promoButton || {}).label) + "</span></span></a>" +
@@ -113,18 +111,14 @@
       var drop = m.dropdown === "boxes" ? boxesMega : m.dropdown === "occasions" ? occMega : "";
       return '<div class="nav-item"><a class="nav-pill" href="' + link(m.link) + '">' + tx(m.label) + (drop ? I.chev : "") + "</a>" + drop + "</div>";
     }).join("");
-    var other = lang === "ka" ? "en" : "ka";
 
     $("#top").innerHTML =
       '<a class="sr-only" href="#" data-skip>' + tx(U("skip")) + "</a>" +
-      (arr(S.announce).length ? '<div class="announce"><div class="wrap"><div class="socials">' + socials + "</div>" +
-        '<div class="announce-ticker marquee" style="--dur:40s"><div class="marquee-track">' + tick + tick + tick + "</div></div>" +
-        '<button class="lang" type="button" data-lang="' + other + '" aria-label="' + tx(U("langSwitch")) + '">' + I.globe + tx(U("langSwitch")) + "</button></div></div>" : "") +
+      '<div class="announce"><div class="wrap"><div class="socials">' + socials + "</div></div></div>" +
       '<header class="site-header"><div class="wrap">' +
         '<a class="logo" href="#home" aria-label="' + esc(S.brand.name) + '"><span class="logo-mark">' + ART.logo + '</span><span class="logo-word">' + esc(S.brand.name) + "</span></a>" +
         '<nav class="main-nav" aria-label="Main">' + menu + "</nav>" +
         '<div class="header-actions">' +
-          '<button class="icon-chip lang-chip" type="button" data-lang="' + other + '" aria-label="' + tx(U("langSwitch")) + '">' + I.globe + esc((U("langName") || {})[other] || other) + "</button>" +
           '<button class="icon-chip" type="button" data-open="cart" aria-label="' + tx(PN("cart")) + '">' + I.bag + '<span class="cart-count" data-n="0">0</span></button>' +
           '<button class="icon-chip burger" type="button" data-open="menu" aria-label="' + tx(U("menu")) + '">' + I.menu + "</button>" +
         "</div></div></header>";
@@ -146,8 +140,7 @@
         '<div class="drawer-foot"><div class="sum-row"><span>' + tx(U("subtotal")) + '</span><span class="cart-subtotal"></span></div><div class="sum-row muted"><span>' + tx(U("delivery")) + '</span><span class="cart-delivery"></span></div>' +
           btn(t(U("checkout")), "#order", "btn--block") + btn(t(U("viewCart")), "#cart", "btn--light btn--block") + "</div></aside>" +
       '<aside class="drawer mobile-nav" id="menu-drawer" aria-label="' + tx(U("menu")) + '" aria-hidden="true"><div class="drawer-head"><a class="logo" href="#home"><span class="logo-mark">' + ART.logo + '</span><span class="logo-word">' + esc(S.brand.name) + '</span></a><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
-        '<div class="drawer-body"><a href="#home">' + tx(PN("home")) + "</a>" + arr(S.menu).map(function (m) { return '<a href="' + link(m.link) + '">' + tx(m.label) + "</a>"; }).join("") + '<a href="#cart">' + tx(PN("cart")) + "</a>" +
-        '<p style="margin-top:24px">' + btn(t(U("langSwitch")), null, "btn--light", ' data-lang="' + other + '"') + "</p></div></aside>" +
+        '<div class="drawer-body"><a href="#home">' + tx(PN("home")) + "</a>" + arr(S.menu).map(function (m) { return '<a href="' + link(m.link) + '">' + tx(m.label) + "</a>"; }).join("") + '<a href="#cart">' + tx(PN("cart")) + "</a></div></aside>" +
       '<div class="toast" role="status" aria-live="polite"></div>';
   }
   function openPanel(name) {
@@ -276,7 +269,7 @@
       var art = '<div class="checker-cell art tone-' + tone(f.tone) + ' reveal reveal-d1">' + (src ? '<img class="cover" src="' + src + '" alt="" loading="lazy">' : sp(f.art, "", f.tone === "butter" ? "lilac" : f.tone === "sage" ? "rose" : "butter")) + "</div>";
       return '<div class="checker-col">' + (i % 3 === 1 ? art + text : text + art) + "</div>";
     }).join("");
-    return '<section class="section bg-white" data-fly="a"><div class="wrap"><div class="intro"><h2 class="h0 reveal">' + br(b.title) + '</h2><p class="lead reveal reveal-d1">' + tx(b.lead) + '</p></div><div class="checker">' + cols + "</div></div></section>";
+    return '<section class="section bg-white" data-fly="a"><div class="wrap"><div class="intro' + (t(b.lead) ? "" : " intro--solo") + '"><h2 class="h0 reveal">' + br(b.title) + "</h2>" + (t(b.lead) ? '<p class="lead reveal reveal-d1">' + tx(b.lead) + "</p>" : "") + '</div><div class="checker">' + cols + "</div></div></section>";
   };
 
   B.pour = function (b) {
@@ -534,7 +527,6 @@
   var V = {};
   V.home = function () { var v = sectionPage("home", D.site.brand.tagline); v.title = D.site.brand.name + " | " + t(D.site.brand.tagline); return v; };
   V.shop = function (filter) { return sectionPage("shop", PN("boxes"), { filter: ["grandma", "grandpa", "pair"].indexOf(filter) > -1 ? filter : "all", crumb: PN("boxes") }); };
-  V.about = function () { return sectionPage("about", PN("about"), { crumb: PN("about") }); };
   V.faq = function () { return sectionPage("faq", PN("faq"), { crumb: PN("faq") }); };
   V.contact = function () { return sectionPage("contact", PN("contact"), { crumb: PN("contact") }); };
   V.custom = function (slug) {
@@ -642,7 +634,8 @@
     if (h.indexOf("box-") === 0) return { name: "shop", view: V.box(h.slice(4)) };
     if (h.indexOf("page-") === 0) return { name: h, view: V.custom(h.slice(5)) };
     if (h === "occasions") { history.replaceState(null, "", "#shop"); return { name: "shop", view: V.shop("all") }; } // the Occasions page was removed
-    if (["cart", "order", "about", "faq", "contact", "privacy", "terms"].indexOf(h) > -1) return { name: h, view: V[h]() };
+    if (h === "about") { history.replaceState(null, "", "#home"); return { name: "home", view: V.home() }; } // the About page was removed
+    if (["cart", "order", "faq", "contact", "privacy", "terms"].indexOf(h) > -1) return { name: h, view: V[h]() };
     return { name: "notfound", view: V.notfound() };
   }
   function route() {
@@ -744,7 +737,6 @@
       var o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); openPanel(o.getAttribute("data-open")); return; }
       if (e.target.closest("[data-close]")) { closePanels(); return; }
       var sk = e.target.closest("[data-skip]"); if (sk) { e.preventDefault(); var m = $("#main"); m.setAttribute("tabindex", "-1"); m.focus(); return; }
-      var lg = e.target.closest("[data-lang]"); if (lg) { e.preventDefault(); lang = lg.getAttribute("data-lang") === "en" ? "en" : "ka"; store.set("sgb-lang", lang); document.documentElement.lang = lang; chrome(); route(); headerSolid(); return; }
       var a = e.target.closest("[data-add]");
       if (a) { e.preventDefault(); var qi = a.closest("[data-buy]"); addToCart(a.getAttribute("data-add"), qi ? Math.max(1, parseInt($(".qty input", qi).value, 10) || 1) : 1); openPanel("cart"); return; }
       var bn = e.target.closest("[data-buy-now]");

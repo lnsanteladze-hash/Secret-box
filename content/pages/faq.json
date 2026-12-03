@@ -3,12 +3,10 @@
     {
       "type": "pageBanner",
       "title": {
-        "ka": "კითხვები\nდა პასუხები",
-        "en": "Questions\n& answers"
+        "ka": "კითხვები\nდა პასუხები"
       },
       "lead": {
-        "ka": "ყველაფერი, რაც შეკვეთის, მიტანისა და ჩვენი საიდუმლო ყუთების შესახებ უნდა იცოდე.",
-        "en": "Everything you'd like to know about ordering, delivery and our secret boxes."
+        "ka": "ყველაფერი, რაც შეკვეთის, მიტანისა და ჩვენი საიდუმლო ყუთების შესახებ უნდა იცოდე."
       },
       "art": [
         "heart",
@@ -21,16 +19,13 @@
     {
       "type": "faqList",
       "askTitle": {
-        "ka": "პასუხი\nვერ იპოვე?",
-        "en": "Can't find\nyour answer?"
+        "ka": "პასუხი\nვერ იპოვე?"
       },
       "askText": {
-        "ka": "მოგვწერე WhatsApp-ზე და სიამოვნებით დაგეხმარებით.",
-        "en": "Message us on WhatsApp and we'll happily help."
+        "ka": "მოგვწერე WhatsApp-ზე და სიამოვნებით დაგეხმარებით."
       },
       "askButton": {
-        "ka": "მოგვწერე",
-        "en": "Message us"
+        "ka": "მოგვწერე"
       },
       "hidden": false
     }

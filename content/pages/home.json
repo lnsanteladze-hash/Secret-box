@@ -3,43 +3,36 @@
     {
       "hidden": false,
       "ring": {
-        "ka": "გულდასმით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
-        "en": "Handpicked ✦ Wrapped with love ✦ "
+        "ka": "გულდასმით შერჩეული ✦ სიყვარულით შეფუთული ✦ "
       },
       "button": {
         "label": {
-          "ka": "აირჩიე ყუთი",
-          "en": "Choose a box"
+          "ka": "აირჩიე ყუთი"
         },
         "link": "#shop"
       },
       "ribbon": {
-        "ka": "პატარა სიხარული, ძვირფასი ადამიანებისთვის✦ ",
-        "en": "A little secret for the people who raised us ✦ "
+        "ka": "პატარა სიხარული, ძვირფასი ადამიანებისთვის✦ "
       },
       "boxColour": "rose",
       "title": {
-        "ka": "სასაჩუქრე ყუთი ბებოსთვის და ბაბუსთვის",
-        "en": "A secret box\nfor Grandma\n& Grandpa"
+        "ka": "სასაჩუქრე ყუთი ბებოსთვის და ბაბუსთვის"
       },
       "type": "hero",
       "image": "",
       "lead": {
-        "ka": "შენს კარებამდე მოტანილი ყუთი, სავსე  გულდასმით შერჩეული და სიყვარულით შეფუთული საჩუქრებით ",
-        "en": "Handpicked gifts, wrapped with love and delivered to their door in Tbilisi."
+        "ka": "შენს კარებამდე მოტანილი ყუთი, სავსე  გულდასმით შერჩეული და სიყვარულით შეფუთული საჩუქრებით "
       }
     },
     {
       "type": "who",
       "kicker": {
-        "ka": "ვისთვის ეძებ საჩუქარს?",
-        "en": "Who is it for?"
+        "ka": "ვისთვის ეძებ საჩუქარს?"
       },
       "items": [
         {
           "label": {
-            "ka": "ბებოსთვის",
-            "en": "For Grandma"
+            "ka": "ბებოსთვის"
           },
           "link": "#shop-grandma",
           "art": [
@@ -50,8 +43,7 @@
         },
         {
           "label": {
-            "ka": "ბაბუსთვის",
-            "en": "For Grandpa"
+            "ka": "ბაბუსთვის"
           },
           "link": "#shop-grandpa",
           "art": [
@@ -62,8 +54,7 @@
         },
         {
           "label": {
-            "ka": "ორივესთვის",
-            "en": "For both"
+            "ka": "ორივესთვის"
           },
           "link": "#shop-pair",
           "art": [
@@ -78,12 +69,10 @@
     {
       "type": "intro",
       "title": {
-        "ka": "პატარა სიურპრიზი დიდი სიყვარულით",
-        "en": "A gift that\nfeels like a hug"
+        "ka": "პატარა სიურპრიზი დიდი სიყვარულით"
       },
       "lead": {
-        "ka": "",
-        "en": "Every box hides useful, cosy and slightly playful things. We choose, check and wrap each one ourselves, so Grandma and Grandpa smile the moment they lift the lid."
+        "ka": ""
       },
       "cards": [
         {
@@ -91,12 +80,10 @@
           "art": "glasses",
           "link": "#box-grandma",
           "title": {
-            "ka": "გულდასმით შერჩეული",
-            "en": "Handpicked in Tbilisi"
+            "ka": "გულდასმით შერჩეული"
           },
           "text": {
-            "ka": "ყუთში დაგხვდებათ ყურადღებით შერჩეული, სასარგებლო აქსესუარები, თბილი ნივთები და ტკბილეულობა, რომლებიც ბებოს და ბაბუს ყოველდღიურობას გაულამაზებენ და შენს სიყვარულს აგრძნობინებენ. ",
-            "en": "We choose every item in person and check its quality by hand. Flimsy bits never make it into our boxes."
+            "ka": "ყუთში დაგხვდებათ ყურადღებით შერჩეული, სასარგებლო აქსესუარები, თბილი ნივთები და ტკბილეულობა, რომლებიც ბებოს და ბაბუს ყოველდღიურობას გაულამაზებენ და შენს სიყვარულს აგრძნობინებენ. "
           }
         },
         {
@@ -104,12 +91,10 @@
           "art": "parcel",
           "link": "#box-pair",
           "title": {
-            "ka": "მიმზიდველი შეფუთვა",
-            "en": "Different surprises"
+            "ka": "მიმზიდველი შეფუთვა"
           },
           "text": {
-            "ka": "სასაჩუქრე ყუთები გამორჩეულია. ბებო და ბაბუ ამ ყუთებს სამახსოვროდ შეინახავენ. ყველა ყუთი განსაკუთრებული სიყვარულით იფუთება, რათა პირველივე შეხება პატარა დღესასწაულად იქცეს.",
-            "en": "Each box comes in several versions, so the grandma next door may find something completely different."
+            "ka": "სასაჩუქრე ყუთები გამორჩეულია. ბებო და ბაბუ ამ ყუთებს სამახსოვროდ შეინახავენ. ყველა ყუთი განსაკუთრებული სიყვარულით იფუთება, რათა პირველივე შეხება პატარა დღესასწაულად იქცეს."
           }
         },
         {
@@ -117,12 +102,10 @@
           "art": "bow",
           "link": "#box-grandpa",
           "title": {
-            "ka": "სიურპრიზებით სავსე",
-            "en": "Beautifully wrapped"
+            "ka": "სიურპრიზებით სავსე"
           },
           "text": {
-            "ka": "თითოეული ყუთი ნამდვილი სიურპრიზია. შიგთავსს წინასწარ არ ვამხელთ, რადგან ყუთის გახსნის წამი და მოულოდნელი სიხარული ყველაზე ძვირფასია.",
-            "en": "A ribbon, a card with your own words and a box too pretty to throw away."
+            "ka": "თითოეული ყუთი ნამდვილი სიურპრიზია. შიგთავსს წინასწარ არ ვამხელთ, რადგან ყუთის გახსნის წამი და მოულოდნელი სიხარული ყველაზე ძვირფასია."
           }
         }
       ],
@@ -131,21 +114,17 @@
     {
       "type": "pour",
       "text": {
-        "ka": "ორი ბებია და ორი ბაბუა გყავს? ძალიან მაგარია! ოთხივეს აჩუქე სიყვარული და სითბო!",
-        "en": "We choose it, check it and wrap it. All that's left for you is to call them and hear how happy they are."
+        "ka": "ორი ბებია და ორი ბაბუა გყავს? ძალიან მაგარია! ოთხივეს აჩუქე სიყვარული და სითბო!"
       },
       "stickers": [
         {
-          "ka": "თბილი\nნივთები",
-          "en": "Cosy\nthings"
+          "ka": "თბილი\nნივთები"
         },
         {
-          "ka": "100%\nსიყვარული",
-          "en": "100%\nlove"
+          "ka": "100%\nსიყვარული"
         },
         {
-          "ka": "ბევრი\nსიურპრიზი",
-          "en": "A little\nsurprise"
+          "ka": "ბევრი\nსიურპრიზი"
         }
       ],
       "boxColour": "rose",
@@ -154,17 +133,14 @@
     {
       "type": "boxes",
       "kicker": {
-        "ka": "ჩვენი ყუთები",
-        "en": "Our boxes"
+        "ka": "ჩვენი ყუთები"
       },
       "title": {
-        "ka": "აირჩიე\nშენი ყუთი",
-        "en": "Pick\nyour box"
+        "ka": "აირჩიე\nშენი ყუთი"
       },
       "button": {
         "label": {
-          "ka": "ყველა ყუთი",
-          "en": "See all boxes"
+          "ka": "ყველა ყუთი"
         },
         "link": "#shop"
       },
@@ -175,51 +151,41 @@
       "type": "featured",
       "product": "grandma",
       "band": {
-        "ka": "დღის ფავორიტი",
-        "en": "Today's favourite"
+        "ka": "დღის ფავორიტი"
       },
       "band2": {
-        "ka": "ბებოს ყუთი",
-        "en": "Grandma's box"
+        "ka": "ბებოს ყუთი"
       },
       "hidden": true
     },
     {
       "grandma": {
-        "ka": "ბებოსთვის",
-        "en": "For Grandma"
+        "ka": "ბებოსთვის"
       },
       "done": {
-        "ka": "მზად\nარის!",
-        "en": "Ready!"
+        "ka": "მზად\nარის!"
       },
       "hidden": true,
       "kicker": {
-        "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი",
-        "en": "One happy box, full of secrets"
+        "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი"
       },
       "stickers": [
         {
-          "ka": "ყოველი\nსაიდუმლოა",
-          "en": "Every one\na secret"
+          "ka": "ყოველი\nსაიდუმლოა"
         },
         {
-          "ka": "ბარათი\nშიგნით",
-          "en": "Card\ninside"
+          "ka": "ბარათი\nშიგნით"
         }
       ],
       "title": {
-        "ka": "ავავსოთ ყუთი.",
-        "en": "Let's pack the box."
+        "ka": "ავავსოთ ყუთი."
       },
       "type": "pack",
       "link": {
-        "ka": "რა არის შიგნით?",
-        "en": "What's inside?"
+        "ka": "რა არის შიგნით?"
       },
       "grandpa": {
-        "ka": "ბაბუსთვის",
-        "en": "For Grandpa"
+        "ka": "ბაბუსთვის"
       }
     },
     {
@@ -230,20 +196,17 @@
     {
       "type": "reviews",
       "title": {
-        "ka": "რას ამბობენ\nშვილიშვილები",
-        "en": "What the\ngrandkids say"
+        "ka": "რას ამბობენ\nშვილიშვილები"
       },
       "hidden": false
     },
     {
       "type": "social",
       "kicker": {
-        "ka": "მოგვინახულე",
-        "en": "Come say hi"
+        "ka": "მოგვინახულე"
       },
       "title": {
-        "ka": "@secretgiftbox\nინსტაგრამსა და ტიკტოკზე",
-        "en": "@secretgiftbox\non Instagram & TikTok"
+        "ka": "@secretgiftbox\nინსტაგრამსა და ტიკტოკზე"
       },
       "photos": [],
       "hidden": false

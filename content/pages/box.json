@@ -1,43 +1,35 @@
 {
   "hintsTitle": {
-    "ka": "რა შეიძლება იყოს შიგნით",
-    "en": "What might be inside"
+    "ka": "რა შეიძლება იყოს შიგნით"
   },
   "cardNote": {
-    "ka": "ბარათზე მისალოცის დაწერა შეკვეთისას შეგიძლია.",
-    "en": "You can add a card message when you order."
+    "ka": "ბარათზე მისალოცის დაწერა შეკვეთისას შეგიძლია."
   },
   "acc": [
     {
       "title": {
-        "ka": "შიგთავსი",
-        "en": "What's inside"
+        "ka": "შიგთავსი"
       },
       "text": {
-        "ka": "",
-        "en": ""
+        "ka": ""
       },
       "useBoxInside": true
     },
     {
       "title": {
-        "ka": "მიტანა",
-        "en": "Delivery"
+        "ka": "მიტანა"
       },
       "text": {
-        "ka": "თბილისის ნებისმიერ მისამართზე, შენ მიერ არჩეულ დღეს. მიტანის ღირებულება: {price}.",
-        "en": "To any address in Tbilisi, on the day you choose. Delivery costs {price}."
+        "ka": "თბილისის ნებისმიერ მისამართზე, შენ მიერ არჩეულ დღეს. მიტანის ღირებულება: {price}."
       },
       "useBoxInside": false
     },
     {
       "title": {
-        "ka": "გადახდა",
-        "en": "Payment"
+        "ka": "გადახდა"
       },
       "text": {
-        "ka": "გადახდა ხდება მიტანისას, ნაღდი ფულით. საზღვარგარეთიდან შეკვეთისას დეტალებს WhatsApp-ზე შევთანხმდებით.",
-        "en": "You pay in cash on delivery. Ordering from abroad? We'll agree the details on WhatsApp."
+        "ka": "გადახდა ხდება მიტანისას, ნაღდი ფულით. საზღვარგარეთიდან შეკვეთისას დეტალებს WhatsApp-ზე შევთანხმდებით."
       },
       "useBoxInside": false
     }
@@ -46,8 +38,7 @@
     {
       "type": "statement",
       "text": {
-        "ka": "პატარა ყუთი.\nდიდი ღიმილი.",
-        "en": "A small box.\nA big smile."
+        "ka": "პატარა ყუთი.\nდიდი ღიმილი."
       },
       "background": "deep",
       "image": "",
@@ -56,41 +47,34 @@
     {
       "type": "why",
       "title": {
-        "ka": "საჩუქარი,\nრომელიც გეხუტება",
-        "en": "A gift that\nfeels like a hug"
+        "ka": "საჩუქარი,\nრომელიც გეხუტება"
       },
       "items": [
         {
           "icon": "heart",
           "title": {
-            "ka": "ხელით შერჩეული",
-            "en": "Handpicked in Tbilisi"
+            "ka": "ხელით შერჩეული"
           },
           "text": {
-            "ka": "ყველა ნივთს ადგილზე ვარჩევთ და ხარისხს ხელით ვამოწმებთ. უხარისხო წვრილმანი ჩვენს ყუთში ვერ მოხვდება.",
-            "en": "We choose every item in person and check its quality by hand. Flimsy bits never make it into our boxes."
+            "ka": "ყველა ნივთს ადგილზე ვარჩევთ და ხარისხს ხელით ვამოწმებთ. უხარისხო წვრილმანი ჩვენს ყუთში ვერ მოხვდება."
           }
         },
         {
           "icon": "box",
           "title": {
-            "ka": "სხვადასხვა საიდუმლო",
-            "en": "Different surprises"
+            "ka": "სხვადასხვა საიდუმლო"
           },
           "text": {
-            "ka": "ყუთის შიგთავსი რამდენიმე ვერსიად იქმნება, ამიტომ მეზობლის ბებოს შეიძლება სულ სხვა საჩუქარი შეხვდეს.",
-            "en": "Each box comes in several versions, so the grandma next door may find something completely different."
+            "ka": "ყუთის შიგთავსი რამდენიმე ვერსიად იქმნება, ამიტომ მეზობლის ბებოს შეიძლება სულ სხვა საჩუქარი შეხვდეს."
           }
         },
         {
           "icon": "card",
           "title": {
-            "ka": "ლამაზად შეფუთული",
-            "en": "Beautifully wrapped"
+            "ka": "ლამაზად შეფუთული"
           },
           "text": {
-            "ka": "ლენტი, ბარათი შენი სიტყვებით და ყუთი, რომლის გადაგდებაც არ მოგინდება.",
-            "en": "A ribbon, a card with your own words and a box too pretty to throw away."
+            "ka": "ლენტი, ბარათი შენი სიტყვებით და ყუთი, რომლის გადაგდებაც არ მოგინდება."
           }
         }
       ],
@@ -100,8 +84,7 @@
     {
       "type": "faqShort",
       "title": {
-        "ka": "კითხვები\nდა პასუხები",
-        "en": "Questions\n& answers"
+        "ka": "კითხვები\nდა პასუხები"
       },
       "group": 1,
       "hidden": false
@@ -109,8 +92,7 @@
     {
       "type": "related",
       "title": {
-        "ka": "შეიძლება\nესეც მოგეწონოს",
-        "en": "You might\nalso like"
+        "ka": "შეიძლება\nესეც მოგეწონოს"
       },
       "hidden": false
     }

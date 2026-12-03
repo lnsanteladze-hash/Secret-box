@@ -5,12 +5,10 @@
       "product": "grandma",
       "placeholder": true,
       "quote": {
-        "ka": "აქ იქნება შენი პირველი მომხმარებლის ნამდვილი შეფასება. დაამატე ადმინ პანელიდან.",
-        "en": "Your first customer's real review goes here. Add it from the admin panel."
+        "ka": "აქ იქნება შენი პირველი მომხმარებლის ნამდვილი შეფასება. დაამატე ადმინ პანელიდან."
       },
       "name": {
-        "ka": "მომხმარებლის სახელი",
-        "en": "Customer name"
+        "ka": "მომხმარებლის სახელი"
       },
       "photo": ""
     },
@@ -19,12 +17,10 @@
       "product": "grandpa",
       "placeholder": true,
       "quote": {
-        "ka": "მეორე შეფასების ადგილი. ჩასვი სიტყვა-სიტყვით, როგორც მოგწერეს.",
-        "en": "A second review goes here. Paste it word for word, as the customer wrote it."
+        "ka": "მეორე შეფასების ადგილი. ჩასვი სიტყვა-სიტყვით, როგორც მოგწერეს."
       },
       "name": {
-        "ka": "მომხმარებლის სახელი",
-        "en": "Customer name"
+        "ka": "მომხმარებლის სახელი"
       },
       "photo": ""
     },
@@ -33,12 +29,10 @@
       "product": "pair",
       "placeholder": true,
       "quote": {
-        "ka": "მესამე შეფასების ადგილი. ნამდვილი სიტყვები ყველაზე კარგად ყიდის.",
-        "en": "A third review goes here. Real words sell best."
+        "ka": "მესამე შეფასების ადგილი. ნამდვილი სიტყვები ყველაზე კარგად ყიდის."
       },
       "name": {
-        "ka": "მომხმარებლის სახელი",
-        "en": "Customer name"
+        "ka": "მომხმარებლის სახელი"
       },
       "photo": ""
     }

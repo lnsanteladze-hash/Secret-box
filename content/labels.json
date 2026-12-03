@@ -1,152 +1,107 @@
 {
   "pageNames": {
     "home": {
-      "ka": "მთავარი",
-      "en": "Home"
+      "ka": "მთავარი"
     },
     "boxes": {
-      "ka": "ყუთები",
-      "en": "Boxes"
+      "ka": "ყუთები"
     },
     "occasions": {
-      "ka": "დღესასწაულები",
-      "en": "Occasions"
-    },
-    "about": {
-      "ka": "ჩვენ შესახებ",
-      "en": "About"
+      "ka": "დღესასწაულები"
     },
     "faq": {
-      "ka": "კითხვები",
-      "en": "FAQ"
+      "ka": "კითხვები"
     },
     "contact": {
-      "ka": "კონტაქტი",
-      "en": "Contact"
+      "ka": "კონტაქტი"
     },
     "cart": {
-      "ka": "კალათა",
-      "en": "Cart"
+      "ka": "კალათა"
     }
   },
   "ui": {
     "addToCart": {
-      "ka": "კალათაში",
-      "en": "Add to cart"
+      "ka": "კალათაში"
     },
     "orderNow": {
-      "ka": "შეუკვეთე ახლავე",
-      "en": "Order now"
+      "ka": "შეუკვეთე ახლავე"
     },
     "soldOut": {
-      "ka": "ამოიწურა",
-      "en": "Sold out"
+      "ka": "ამოიწურა"
     },
     "view": {
-      "ka": "ნახვა",
-      "en": "View"
+      "ka": "ნახვა"
     },
     "details": {
-      "ka": "დაწვრილებით",
-      "en": "See details"
+      "ka": "დაწვრილებით"
     },
     "yourBag": {
-      "ka": "შენი კალათა",
-      "en": "Your cart"
+      "ka": "შენი კალათა"
     },
     "emptyBag": {
-      "ka": "კალათა ცარიელია",
-      "en": "Your cart is empty"
+      "ka": "კალათა ცარიელია"
     },
     "startShopping": {
-      "ka": "ყუთების ნახვა",
-      "en": "Browse boxes"
+      "ka": "ყუთების ნახვა"
     },
     "subtotal": {
-      "ka": "ჯამი",
-      "en": "Subtotal"
+      "ka": "ჯამი"
     },
     "delivery": {
-      "ka": "მიტანა",
-      "en": "Delivery"
+      "ka": "მიტანა"
     },
     "total": {
-      "ka": "სულ",
-      "en": "Total"
+      "ka": "სულ"
     },
     "free": {
-      "ka": "უფასო",
-      "en": "Free"
+      "ka": "უფასო"
     },
     "checkout": {
-      "ka": "შეკვეთის გაფორმება",
-      "en": "Place your order"
+      "ka": "შეკვეთის გაფორმება"
     },
     "viewCart": {
-      "ka": "კალათის ნახვა",
-      "en": "View cart"
+      "ka": "კალათის ნახვა"
     },
     "remove": {
-      "ka": "წაშლა",
-      "en": "Remove"
+      "ka": "წაშლა"
     },
     "quantity": {
-      "ka": "რაოდენობა",
-      "en": "Quantity"
+      "ka": "რაოდენობა"
     },
     "added": {
-      "ka": "„{name}“ დაემატა კალათაში",
-      "en": "{name} added to your cart"
+      "ka": "„{name}“ დაემატა კალათაში"
     },
     "menu": {
-      "ka": "მენიუ",
-      "en": "Menu"
+      "ka": "მენიუ"
     },
     "close": {
-      "ka": "დახურვა",
-      "en": "Close"
+      "ka": "დახურვა"
     },
     "skip": {
-      "ka": "მთავარ შინაარსზე გადასვლა",
-      "en": "Skip to content"
+      "ka": "მთავარ შინაარსზე გადასვლა"
     },
     "previous": {
-      "ka": "წინა",
-      "en": "Previous"
+      "ka": "წინა"
     },
     "next": {
-      "ka": "შემდეგი",
-      "en": "Next"
+      "ka": "შემდეგი"
     },
     "deliveryNote": {
-      "ka": "მიტანა თბილისში: {price}. გადახდა მიტანისას.",
-      "en": "Delivery in Tbilisi: {price}. Pay on delivery."
+      "ka": "მიტანა თბილისში: {price}. გადახდა მიტანისას."
     },
     "placeholderPrices": {
-      "ka": "ფასები და ფოტოები დროებითია და ადმინ პანელიდან შეიცვლება.",
-      "en": "Prices and photos are placeholders until you set them in the admin panel."
+      "ka": "ფასები და ფოტოები დროებითია და ადმინ პანელიდან შეიცვლება."
     },
     "placeholderReviews": {
-      "ka": "ეს ადგილი ნამდვილი შეფასებებისთვისაა. დაამატე ადმინ პანელიდან.",
-      "en": "This space is for real customer reviews. Add them from the admin panel."
-    },
-    "langName": {
-      "ka": "ქართ",
-      "en": "ENG"
-    },
-    "langSwitch": {
-      "ka": "English",
-      "en": "ქართული"
+      "ka": "ეს ადგილი ნამდვილი შეფასებებისთვისაა. დაამატე ადმინ პანელიდან."
     }
   },
   "notFound": {
     "title": {
-      "ka": "ეს გვერდი\nსადღაც დაიმალა",
-      "en": "This page\nwent into hiding"
+      "ka": "ეს გვერდი\nსადღაც დაიმალა"
     },
     "text": {
-      "ka": "როგორც ჩანს, ესეც საიდუმლოა. დავბრუნდეთ ყუთებთან.",
-      "en": "Looks like it's a secret too. Let's head back to the boxes."
+      "ka": "როგორც ჩანს, ესეც საიდუმლოა. დავბრუნდეთ ყუთებთან."
     }
   }
 }

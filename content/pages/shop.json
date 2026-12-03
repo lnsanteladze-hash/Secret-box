@@ -1,50 +1,40 @@
 {
   "filters": {
     "all": {
-      "ka": "ყველა",
-      "en": "All"
+      "ka": "ყველა"
     },
     "grandma": {
-      "ka": "ბებიასთვის",
-      "en": "For Grandma"
+      "ka": "ბებიასთვის"
     },
     "grandpa": {
-      "ka": "ბაბუასთვის",
-      "en": "For Grandpa"
+      "ka": "ბაბუასთვის"
     },
     "pair": {
-      "ka": "ორივესთვის",
-      "en": "For both"
+      "ka": "ორივესთვის"
     }
   },
   "count": {
-    "ka": "{n} ყუთი",
-    "en": "{n} boxes"
+    "ka": "{n} ყუთი"
   },
   "sort": {
     "featured": {
-      "ka": "რეკომენდებული",
-      "en": "Recommended"
+      "ka": "რეკომენდებული"
     },
     "low": {
-      "ka": "ფასი: დაბლიდან",
-      "en": "Price, low to high"
+      "ka": "ფასი: დაბლიდან"
     },
     "high": {
-      "ka": "ფასი: მაღლიდან",
-      "en": "Price, high to low"
+      "ka": "ფასი: მაღლიდან"
     }
   },
   "sections": [
     {
       "type": "pageBanner",
       "title": {
-        "ka": "ყველა ყუთი",
-        "en": "All boxes"
+        "ka": "ყველა ყუთი"
       },
       "lead": {
-        "ka": "სამი ყუთი, უამრავი საიდუმლო. აირჩიე, ვის გაახარებ დღეს.",
-        "en": "Three boxes, plenty of secrets. Choose who you'll make happy today."
+        "ka": "სამი ყუთი, უამრავი საიდუმლო. აირჩიე, ვის გაახარებ დღეს."
       },
       "art": [
         "star",
@@ -62,41 +52,34 @@
     {
       "type": "how",
       "title": {
-        "ka": "როგორ\nმუშაობს",
-        "en": "How it\nworks"
+        "ka": "როგორ\nმუშაობს"
       },
       "steps": [
         {
           "icon": "box",
           "title": {
-            "ka": "აირჩიე ყუთი",
-            "en": "Choose a box"
+            "ka": "აირჩიე ყუთი"
           },
           "text": {
-            "ka": "ბებიასთვის, ბაბუასთვის ან ორივესთვის ერთად.",
-            "en": "For Grandma, for Grandpa, or for both together."
+            "ka": "ბებიასთვის, ბაბუასთვის ან ორივესთვის ერთად."
           }
         },
         {
           "icon": "card",
           "title": {
-            "ka": "დაწერე მისალოცი",
-            "en": "Write your message"
+            "ka": "დაწერე მისალოცი"
           },
           "text": {
-            "ka": "დაგვიტოვე მისამართი, თარიღი და რამდენიმე თბილი სიტყვა.",
-            "en": "Leave the address, the date and a few warm words."
+            "ka": "დაგვიტოვე მისამართი, თარიღი და რამდენიმე თბილი სიტყვა."
           }
         },
         {
           "icon": "truck",
           "title": {
-            "ka": "ჩვენ მივიტანთ",
-            "en": "We deliver"
+            "ka": "ჩვენ მივიტანთ"
           },
           "text": {
-            "ka": "ყუთს კარამდე მივიტანთ. გადახდა მიტანისას.",
-            "en": "We bring the box to their door. Pay on delivery."
+            "ka": "ყუთს კარამდე მივიტანთ. გადახდა მიტანისას."
           }
         }
       ],
