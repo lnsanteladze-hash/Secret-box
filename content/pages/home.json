@@ -19,7 +19,7 @@
       },
       "boxColour": "rose",
       "title": {
-        "ka": "საიდუმლო სასაჩუქრე ყუთი ბებოსთვის და ბაბუსთვის",
+        "ka": "სასაჩუქრე ყუთი ბებოსთვის და ბაბუსთვის",
         "en": "A secret box\nfor Grandma\n& Grandpa"
       },
       "type": "hero",
@@ -117,7 +117,7 @@
           "art": "bow",
           "link": "#box-grandpa",
           "title": {
-            "ka": "",
+            "ka": "სიურპრიზებით სავსე",
             "en": "Beautifully wrapped"
           },
           "text": {
@@ -131,7 +131,7 @@
     {
       "type": "pour",
       "text": {
-        "ka": "ჩვენ ვარჩევთ, ვამოწმებთ და ვფუთავთ. შენ მხოლოდ ერთი რამ გრჩება: დაურეკო და მოისმინო, როგორ გაუხარდათ.",
+        "ka": "ორი ბებია და ორი ბაბუა გყავს? ძალიან მაგარია! ოთხივეს აჩუქე სიყვარული და სითბო!",
         "en": "We choose it, check it and wrap it. All that's left for you is to call them and hear how happy they are."
       },
       "stickers": [
@@ -144,7 +144,7 @@
           "en": "100%\nlove"
         },
         {
-          "ka": "ცოტა\nსიურპრიზი",
+          "ka": "ბევრი\nსიურპრიზი",
           "en": "A little\nsurprise"
         }
       ],
