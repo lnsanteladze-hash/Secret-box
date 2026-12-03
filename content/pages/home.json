@@ -3,7 +3,7 @@
     {
       "hidden": false,
       "ring": {
-        "ka": "ხელით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
+        "ka": "გულდასმით შერჩეული ✦ სიყვარულით შეფუთული ✦ ",
         "en": "Handpicked ✦ Wrapped with love ✦ "
       },
       "button": {
@@ -14,18 +14,18 @@
         "link": "#shop"
       },
       "ribbon": {
-        "ka": "პატარა საიდუმლო მათთვის, ვინც გაგვზარდა ✦ ",
+        "ka": "პატარა სიხარული, ძვირფასი ადამიანებისთვის✦ ",
         "en": "A little secret for the people who raised us ✦ "
       },
       "boxColour": "rose",
       "title": {
-        "ka": "ილიკო მიყვარხარილიკო მიყვარხარ",
+        "ka": "საიდუმლო სასაჩუქრე ყუთი ბებოსთვის და ბაბუსთვის",
         "en": "A secret box\nfor Grandma\n& Grandpa"
       },
       "type": "hero",
       "image": "",
       "lead": {
-        "ka": "ხელით შერჩეული საჩუქრები, სიყვარულით შეფუთული და თბილისში კარამდე მიტანილი.",
+        "ka": "შენს კარებამდე მოტანილი ყუთი, სავსე  გულდასმით შერჩეული და სიყვარულით შეფუთული საჩუქრებით ",
         "en": "Handpicked gifts, wrapped with love and delivered to their door in Tbilisi."
       }
     },
@@ -38,7 +38,7 @@
       "items": [
         {
           "label": {
-            "ka": "ბებიასთვის",
+            "ka": "ბებოსთვის",
             "en": "For Grandma"
           },
           "link": "#shop-grandma",
@@ -50,7 +50,7 @@
         },
         {
           "label": {
-            "ka": "ბაბუასთვის",
+            "ka": "ბაბუსთვის",
             "en": "For Grandpa"
           },
           "link": "#shop-grandpa",
@@ -78,24 +78,24 @@
     {
       "type": "intro",
       "title": {
-        "ka": "საჩუქარი,\nრომელიც გეხუტება",
+        "ka": "პატარა სიურპრიზი დიდი სიყვარულით",
         "en": "A gift that\nfeels like a hug"
       },
       "lead": {
-        "ka": "ყოველ ყუთში დამალულია სასარგებლო, თბილი და ცოტა სახალისო ნივთები. ჩვენ თვითონ ვარჩევთ, ვამოწმებთ და ვფუთავთ თითოეულს, რომ ბებიამ და ბაბუამ სახურავის აწევისთანავე გაიღიმონ.",
+        "ka": "",
         "en": "Every box hides useful, cosy and slightly playful things. We choose, check and wrap each one ourselves, so Grandma and Grandpa smile the moment they lift the lid."
       },
       "cards": [
         {
           "tone": "rose",
-          "art": "candle",
+          "art": "glasses",
           "link": "#box-grandma",
           "title": {
-            "ka": "ხელით შერჩეული",
+            "ka": "გულდასმით შერჩეული",
             "en": "Handpicked in Tbilisi"
           },
           "text": {
-            "ka": "ყველა ნივთს ადგილზე ვარჩევთ და ხარისხს ხელით ვამოწმებთ. უხარისხო წვრილმანი ჩვენს ყუთში ვერ მოხვდება.",
+            "ka": "ყუთში დაგხვდებათ ყურადღებით შერჩეული, სასარგებლო აქსესუარები, თბილი ნივთები და ტკბილეულობა, რომლებიც ბებოს და ბაბუს ყოველდღიურობას გაულამაზებენ და შენს სიყვარულს აგრძნობინებენ. ",
             "en": "We choose every item in person and check its quality by hand. Flimsy bits never make it into our boxes."
           }
         },
@@ -104,11 +104,11 @@
           "art": "parcel",
           "link": "#box-pair",
           "title": {
-            "ka": "სხვადასხვა საიდუმლო",
+            "ka": "მიმზიდველი შეფუთვა",
             "en": "Different surprises"
           },
           "text": {
-            "ka": "ყუთის შიგთავსი რამდენიმე ვერსიად იქმნება, ამიტომ მეზობლის ბებოს შეიძლება სულ სხვა საჩუქარი შეხვდეს.",
+            "ka": "სასაჩუქრე ყუთები გამორჩეულია. ბებო და ბაბუ ამ ყუთებს სამახსოვროდ შეინახავენ. ყველა ყუთი განსაკუთრებული სიყვარულით იფუთება, რათა პირველივე შეხება პატარა დღესასწაულად იქცეს.",
             "en": "Each box comes in several versions, so the grandma next door may find something completely different."
           }
         },
@@ -117,11 +117,11 @@
           "art": "bow",
           "link": "#box-grandpa",
           "title": {
-            "ka": "ლამაზად შეფუთული",
+            "ka": "",
             "en": "Beautifully wrapped"
           },
           "text": {
-            "ka": "ლენტი, ბარათი შენი სიტყვებით და ყუთი, რომლის გადაგდებაც არ მოგინდება.",
+            "ka": "თითოეული ყუთი ნამდვილი სიურპრიზია. შიგთავსს წინასწარ არ ვამხელთ, რადგან ყუთის გახსნის წამი და მოულოდნელი სიხარული ყველაზე ძვირფასია.",
             "en": "A ribbon, a card with your own words and a box too pretty to throw away."
           }
         }
@@ -193,7 +193,7 @@
         "ka": "მზად\nარის!",
         "en": "Ready!"
       },
-      "hidden": false,
+      "hidden": true,
       "kicker": {
         "ka": "საიდუმლოებით სავსე ერთი ბედნიერი ყუთი",
         "en": "One happy box, full of secrets"
@@ -225,18 +225,6 @@
     {
       "type": "marquee",
       "items": [],
-      "hidden": false
-    },
-    {
-      "type": "occasions",
-      "kicker": {
-        "ka": "როდის ვაჩუქოთ?",
-        "en": "When to give one"
-      },
-      "title": {
-        "ka": "ყოველი დღე\nშეიძლება იყოს\nდღესასწაული",
-        "en": "Any day can\nbe a special day"
-      },
       "hidden": false
     },
     {
