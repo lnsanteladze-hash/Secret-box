@@ -4,6 +4,8 @@
       "id": "grandma",
       "for": "grandma",
       "tone": "rose",
+      "look": "auto",
+      "boxColour": "auto",
       "name": {
         "ka": "საიდუმლო ყუთი ბებიასთვის"
       },
@@ -48,6 +50,8 @@
       "id": "grandpa",
       "for": "grandpa",
       "tone": "sage",
+      "look": "auto",
+      "boxColour": "auto",
       "name": {
         "ka": "საიდუმლო ყუთი ბაბუასთვის"
       },
@@ -92,6 +96,8 @@
       "id": "pair",
       "for": "pair",
       "tone": "lilac",
+      "look": "auto",
+      "boxColour": "auto",
       "name": {
         "ka": "წყვილის ყუთები: ბებო + ბაბუ"
       },

@@ -1885,6 +1885,35 @@ collections:
         widget: select
         options: *id003
         default: rose
+      - name: look
+        label: Box picture
+        widget: select
+        options:
+        - label: Automatic (from who it is for)
+          value: auto
+        - label: Grandma (glasses, yarn)
+          value: grandma
+        - label: Grandpa (hat, thermos)
+          value: grandpa
+        - label: Both (two boxes)
+          value: both
+        - label: Plain box
+          value: plain
+        hint: The drawing shown until you add photos.
+        default: auto
+      - name: boxColour
+        label: Box colour
+        widget: select
+        options:
+        - label: Automatic (grandma red, grandpa forest, both one of each)
+          value: auto
+        - label: Heart red
+          value: red
+        - label: Forest
+          value: forest
+        - label: Plum
+          value: plum
+        default: auto
       - name: name
         label: Name
         widget: object

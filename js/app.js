@@ -115,7 +115,8 @@
   function media(p, v) {
     var imgs = arr(p.images), src = imgSrc(imgs[v]);
     if (src) return '<img src="' + src + '" alt="' + tx(p.name) + '" loading="lazy">';
-    return ART.boxArt(tone(p.tone), arr(p.art).map(artName), v);
+    var kind = p.look && p.look !== "auto" ? p.look : ({ grandma: "grandma", grandpa: "grandpa", pair: "both", both: "both" })[p.for] || "";
+    return ART.boxArt(tone(p.tone), arr(p.art).map(artName), v, kind === "plain" ? "" : kind, p.boxColour && p.boxColour !== "auto" ? p.boxColour : "");
   }
   var toneStyle = function (x) { return ' style="--tone:var(--' + tone(x) + ')"'; };
 

@@ -75,7 +75,7 @@
     }
   };
   // Knitted-only icons from the brand book (no drawn version): they show as knitted pictures in both looks
-  var EXTRA = ["thermos", "hat", "mitten", "tea", "key", "needles", "button", "bowred"];
+  var EXTRA = ["thermos", "hat", "mitten", "tea", "key", "needles", "button", "bowred", "glasses-gold", "yarn-butter"];
   var NAMES = Object.keys(S).concat(EXTRA);
   // Pictures uploaded in the admin panel (Settings → Design) replace the drawings: { drawings: {heart: url}, box: {back, front, lid} }
   var custom = { drawings: {}, box: {} };
@@ -107,9 +107,11 @@
 
   /* ---- The Secret Box, in parts ----------------------------------------------------------- */
   // base interior (the dark opening behind the gifts)
+  // knitted box colour: plum everywhere, red or forest for the grandma / grandpa product pictures
+  var boxColour = "plum", BOX_COLOURS = { plum: "plum", red: "badge", forest: "forest" };
   var boxImg = function (part) {
     if (custom.box[part]) return '<image href="' + custom.box[part] + '" x="0" y="0" width="300" height="240" preserveAspectRatio="xMidYMid meet"/>';
-    return knit ? '<image href="' + knit + "box-" + part + '-plum.webp" x="0" y="0" width="300" height="240" preserveAspectRatio="none"/>' : "";
+    return knit ? '<image href="' + knit + "box-" + part + "-" + boxColour + '.webp" x="0" y="0" width="300" height="240" preserveAspectRatio="none"/>' : "";
   };
   function boxBack() {
     if (custom.box.back || knit) return boxImg("back");
@@ -153,19 +155,39 @@
 
   /* ---- Product pictures (used until real photos are added in the admin panel) ------------- */
   // variant 0: closed box · 1: open box with gifts peeking out · 2: the gifts laid out
-  function boxArt(tone, art, variant) {
+  // who the box is for changes the closed-box picture: same plum box, gold ribbon and "?" tag, with their own things on it
+  function closedFor(tone, kind, colour) {
+    // c: knitted colour of this box (the drawn look uses the matching brand colour)
+    var box = function (x, y, k, c) {
+      c = BOX_COLOURS[c] ? c : "plum"; boxColour = c;
+      var out = '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + closedBox(knit ? tone : BOX_COLOURS[c] === "plum" ? tone : BOX_COLOURS[c]) + "</g>";
+      boxColour = "plum"; return out;
+    };
+    if (kind === "grandma") // her gold-rimmed glasses resting on the lid, a ball of yarn with knitting needles at the side
+      return box(0, 46, 1, colour || "red") + place("glasses-gold", 96, 98, 78, -9) + place("needles", 50, 222, 84, -4) + place("yarn-butter", 56, 246, 104, -6) + place("heart", 264, 72, 50, 14);
+    if (kind === "grandpa") // his winter hat on the lid, a thermos at the side
+      return box(0, 46, 1, colour || "forest") + place("hat", 92, 86, 82, -10) + place("thermos", 258, 236, 92, 8) + place("star", 42, 74, 42, -14);
+    if (kind === "both") // two boxes, one for each: her glasses on the big one, his hat on the small one
+      return box(0, 58, .7, colour || "red") + box(118, 118, .6, colour || "forest") + place("glasses-gold", 66, 120, 56, -9) + place("hat", 182, 148, 58, 10) + place("heart", 128, 60, 46, -8) + place("star", 272, 104, 34, 14);
+    return '<g transform="translate(0 46)">' + closedBox(tone) + "</g>" + place("heart", 46, 64, 56, -16) + place("star", 262, 92, 44, 14);
+  }
+  function boxArt(tone, art, variant, kind, colour) {
     art = art && art.length ? art : ["heart", "star", "candle", "mug"];
     var inner;
     if (variant === 1) {
+      // the open box keeps the colour of the closed one (red for grandma, forest for grandpa)
+      var oc = BOX_COLOURS[colour] ? colour : ({ grandma: "red", grandpa: "forest", both: "red" })[kind] || "plum";
+      boxColour = oc; if (!knit && oc !== "plum") tone = BOX_COLOURS[oc];
       inner = '<g style="--tone:var(--' + tone + ')" transform="translate(0 52)">' + boxBack() +
         place(art[0], 96, 40, 82, -14) + place(art[1] || "heart", 152, 22, 92, 6) + place(art[2] || "star", 208, 40, 78, 16) +
         boxFront() + "</g>" +
         '<g style="--tone:var(--' + tone + ')" transform="translate(-46 -30) rotate(-14 150 70)">' + lid() + "</g>";
+      boxColour = "plum";
     } else if (variant === 2) {
       inner = place(art[0], 82, 92, 96, -10) + place(art[1] || "heart", 214, 84, 90, 12) + place("parcel", 150, 166, 118, 0, "", tone) +
         place(art[2] || "star", 74, 226, 84, 8) + place(art[3] || "bow", 224, 222, 90, -8);
     } else {
-      inner = '<g transform="translate(0 46)">' + closedBox(tone) + "</g>" + place(art[0] === "heart" ? "star" : "heart", 46, 64, 56, -16) + place("star", 262, 92, 44, 14);
+      inner = kind ? closedFor(tone, kind, colour) : '<g transform="translate(0 46)">' + closedBox(tone) + "</g>" + place(art[0] === "heart" ? "star" : "heart", 46, 64, 56, -16) + place("star", 262, 92, 44, 14);
     }
     return '<svg class="box-art" viewBox="0 0 300 300" aria-hidden="true">' + inner + "</svg>";
   }
