@@ -1203,3 +1203,8 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 .is-knit .header-actions .icon-chip { background-color: var(--k-iconBg, var(--gold)) !important; background-image: url(../images/knit/tex-mid-18.webp) !important; background-size: 160px 140px !important; background-blend-mode: overlay !important;
   color: var(--k-iconText, var(--plum-deep)) !important; box-shadow: 0 4px 0 rgba(43, 26, 38, .14), 0 10px 22px rgba(61, 18, 48, .12) !important; outline: 2px dashed color-mix(in srgb, var(--plum-deep) 55%, transparent); outline-offset: -6px; }
 .is-knit .header-actions .icon-chip:hover { background-color: var(--k-iconHover, #EDC064) !important; }
+/* 22. Boxes drop-down: help card (WhatsApp); without it the three boxes share the row */
+.mega-grid--3 { grid-template-columns: repeat(3, 1fr); max-width: 960px; }
+.mega-promo .btn { max-width: 100%; white-space: normal; text-align: left; }
+.mega-promo .btn span { display: inline-flex; align-items: center; gap: 8px; }
+.mega-promo .btn svg { width: 18px; height: 18px; flex: none; }

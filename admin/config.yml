@@ -113,7 +113,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
         - name: background
           label: Background
           widget: select
@@ -204,7 +205,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
         - name: imageSide
           label: Photo on the
           widget: select
@@ -273,7 +275,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
         - name: background
           label: Background
           widget: select
@@ -385,7 +388,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
         - name: show
           label: Which boxes
           widget: select
@@ -664,7 +668,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
         - name: ring
           label: Text on the round spinning sticker
           widget: object
@@ -728,7 +733,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
           - name: art
             label: Drawings that pop up (up to 3)
             widget: select
@@ -840,7 +846,8 @@ collections:
             label: Link
             widget: string
             required: false
-            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+            hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+              open a WhatsApp chat with you.'
           summary: '{{fields.title.ka}}'
       - name: pour
         label: Sentence + gifts falling into the box
@@ -1159,7 +1166,8 @@ collections:
           label: Last card link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+            open a WhatsApp chat with you.'
       - name: faqList
         label: All questions + 'ask us' card (FAQ page)
         widget: object
@@ -2283,7 +2291,8 @@ collections:
         label: Link
         widget: string
         required: false
-        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to open
+          a WhatsApp chat with you.'
       - name: dropdown
         label: Drop-down panel
         widget: select
@@ -2317,18 +2326,23 @@ collections:
           label: Occasions panel title
           widget: string
           required: false
+      - name: showPromo
+        label: Show the help card (last card of the boxes drop-down)
+        widget: boolean
+        required: false
+        default: true
       - name: promo
-        label: Promo card text
+        label: Help card text
         widget: object
         collapsed: false
         fields:
         - name: ka
-          label: Promo card text
+          label: Help card text
           widget: text
           required: false
         hint: A new line in the box = a new line on the site.
       - name: promoButton
-        label: Promo card button
+        label: Help card button
         widget: object
         collapsed: false
         fields:
@@ -2346,7 +2360,8 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+            open a WhatsApp chat with you.'
     - name: usp
       label: Three promises (dark band)
       widget: list
@@ -2438,7 +2453,8 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+            open a WhatsApp chat with you.'
         summary: '{{fields.label.ka}}'
       - name: smallLinks
         label: Small links (bottom)
@@ -2458,7 +2474,8 @@ collections:
           label: Link
           widget: string
           required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…). Write whatsapp to
+            open a WhatsApp chat with you.'
         summary: '{{fields.label.ka}}'
       - name: rights
         label: Copyright line

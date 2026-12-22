@@ -66,14 +66,15 @@
     "occasionsMenuTitle": {
       "ka": "როდის ვაჩუქოთ"
     },
+    "showPromo": true,
     "promo": {
-      "ka": "ორი ყუთი,\nერთი მიტანა"
+      "ka": "ვერ გადაწყვიტე?\nდაგეხმარებით"
     },
     "promoButton": {
       "label": {
-        "ka": "ორივესთვის"
+        "ka": "მოგვწერე"
       },
-      "link": "#shop-pair"
+      "link": "whatsapp"
     }
   },
   "usp": [

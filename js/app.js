@@ -122,9 +122,13 @@
   function chrome() {
     var S = D.site, C = S.contact, X = S.menuExtras || {};
     var socials = '<a href="' + link(C.instagram) + '" aria-label="Instagram">' + I.ig + '</a><a href="' + link(C.tiktok) + '" aria-label="TikTok">' + I.tt + '</a><a href="' + link(C.facebook) + '" aria-label="Facebook">' + I.fb + "</a>";
-    var boxesMega = '<div class="mega"><div class="wrap mega-grid">' +
+    var boxesMega = '<div class="mega"><div class="wrap mega-grid' + (X.showPromo === false ? " mega-grid--3" : "") + '">' +
       D.products.slice(0, 3).map(function (p) { return '<a class="mega-tile" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><div class="img">' + media(p, 0) + "</div><small>" + price(p.price) + "</small><span>" + tx(p.name) + "</span></a>"; }).join("") +
-      '<a class="mega-promo" href="' + link((X.promoButton || {}).link || "#shop") + '"><div class="promo-art">' + sp("heart") + '</div><div class="h3">' + br(X.promo) + '</div><span class="btn btn--gold" data-label="' + tx((X.promoButton || {}).label) + '"><span>' + tx((X.promoButton || {}).label) + "</span></span></a>" +
+      // the last card of the drop-down: help with choosing, straight to WhatsApp (or any link set in the admin panel)
+      (X.showPromo === false ? "" : (function () {
+        var pl = String((X.promoButton || {}).link || "whatsapp").trim(), toWa = /^(whatsapp|wa)$/i.test(pl);
+        return '<a class="mega-promo" href="' + (toWa ? esc(wa()) : link(pl)) + '"' + (toWa ? ' target="_blank" rel="noopener"' : "") + '><div class="promo-art">' + sp("heart") + '</div><div class="h3">' + br(X.promo) + '</div><span class="btn btn--gold" data-label="' + tx((X.promoButton || {}).label) + '"><span>' + (toWa ? I.wa + " " : "") + tx((X.promoButton || {}).label) + "</span></span></a>";
+      })()) +
       "</div></div>";
     var occMega = '<div class="mega"><div class="wrap mega-grid mega-occ">' +
       D.occasions.slice(0, 5).map(function (o) { return '<a class="mega-tile" href="#shop"' + toneStyle(o.tone) + '><div class="img">' + occArt(o) + "</div><small>" + tx(o.when) + "</small><span>" + tx(o.name) + "</span></a>"; }).join("") + "</div></div>";
