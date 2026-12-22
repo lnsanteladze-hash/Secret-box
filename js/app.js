@@ -1,4 +1,4 @@
-/* Secret Gift Box — site script.
+/* ბებო ბაბუ (Bebo Babu) — site script.
    1. Helpers  2. Content + language  3. Chrome (announcement, header, menus, footer, drawers)
    4. Cart  5. Shared pieces  6. Sections (every page is a list of these, edited in the admin panel)
    7. Pages  8. Router  9. Interactions  10. Orders (email + WhatsApp)
@@ -28,6 +28,9 @@
   // Preview mode (?preview=1): content comes straight from the GitHub repo, so admin-panel changes can be seen before they are published
   var REPO = "lnsanteladze-hash/Secret-box", PREVIEW = /[?&]preview(=|&|$)/.test(location.search), BASE = "";
   var upl = function (x) { return BASE && /^\/?images\/uploads\//.test(x) ? BASE + x.replace(/^\//, "") : x; };
+  var LOGO = { light: "images/brand/logo-long-plum.webp", dark: "images/brand/logo-long-cream.webp", padlock: "images/brand/padlock.webp" };
+  // both versions are in the page; the stylesheet shows plum words on light colours and cream words on dark ones
+  var logoArt = function () { return '<span class="logo-art"><img class="logo-on-light" src="' + LOGO.light + '" alt="' + esc(D.site.brand.name) + '" width="748" height="202"><img class="logo-on-dark" src="' + LOGO.dark + '" alt="' + esc(D.site.brand.name) + '" width="850" height="228"></span>'; };
   var imgSrc = function (x) { x = String(x || "").trim(); return x && /^(\/|https?:\/\/|images\/|data:image\/)/i.test(x) ? esc(upl(x)) : ""; };
 
   /* 2. Content + language ------------------------------------------------------------------- */
@@ -64,7 +67,7 @@
   var cssUrl = function (src) { return 'url("' + String(src).replace(/["\\\n]/g, encodeURIComponent) + '")'; };
   function applySettings() {
     var G = D.design || {}, c = G.palette || {}, root = document.documentElement.style, hex = /^#[0-9a-f]{3,8}$/i;
-    var map = { plum: "--plum", plumDeep: "--plum-deep", ink: "--ink", cream: "--cream", white: "--white", gold: "--gold", rose: "--rose", sage: "--sage", lilac: "--lilac", butter: "--butter", badge: "--badge" };
+    var map = { plum: "--plum", plumDeep: "--plum-deep", ink: "--ink", cream: "--cream", white: "--white", gold: "--gold", rose: "--rose", sage: "--sage", lilac: "--lilac", butter: "--butter", badge: "--badge", forest: "--forest" };
     Object.keys(map).forEach(function (k) { if (hex.test(c[k] || "")) root.setProperty(map[k], c[k]); });
     var det = G.details || {};
     Object.keys(det).forEach(function (group) {
@@ -78,7 +81,11 @@
     var bgImg = imgSrc(im.pageBackground);
     if (bgImg) { root.setProperty("--k-pageImage", cssUrl(upl(im.pageBackground))); root.setProperty("--k-pageImageSize", im.pageBackgroundSize === "cover" ? "cover" : "auto"); }
     var fav = imgSrc(im.favicon); if (fav) { var l = $('link[rel="icon"]'); if (l) l.setAttribute("href", upl(im.favicon)); }
-    var logo = imgSrc(im.logo); if (logo) ART.logo = '<img class="logo-img" src="' + logo + '" alt="">';
+    // the logo is always a picture (the brand book: never type the name next to the padlock)
+    LOGO.light = imgSrc(im.logo) || "images/brand/logo-long-plum.webp";
+    LOGO.dark = imgSrc(im.logoDark) || "images/brand/logo-long-cream.webp";
+    LOGO.padlock = imgSrc(im.padlock) || "images/brand/padlock.webp";
+    var ld = $("#loading img"); if (ld) ld.setAttribute("src", LOGO.padlock);
     var pics = function (o) { var out = {}; Object.keys(o || {}).forEach(function (k) { var v = imgSrc(o[k]); if (v) out[k] = v; }); return out; };
     var icons = pics(im.icons); Object.keys(icons).forEach(function (k) { if (I[k] != null) I[k] = '<img class="ico-img" src="' + icons[k] + '" alt="">'; });
     ART.setCustom({ box: pics(im.box), drawings: pics(im.drawings) });
@@ -130,7 +137,7 @@
       '<a class="sr-only" href="#" data-skip>' + tx(U("skip")) + "</a>" +
       '<div class="announce"><div class="wrap"><div class="socials">' + socials + "</div></div></div>" +
       '<header class="site-header"><div class="wrap">' +
-        '<a class="logo" href="#home" aria-label="' + esc(S.brand.name) + '"><span class="logo-mark">' + ART.logo + '</span><span class="logo-word">' + esc(S.brand.name) + "</span></a>" +
+        '<a class="logo" href="#home" aria-label="' + esc(S.brand.name) + '">' + logoArt() + "</a>" +
         '<nav class="main-nav" aria-label="Main">' + menu + "</nav>" +
         '<div class="header-actions">' +
           '<button class="icon-chip" type="button" data-open="cart" aria-label="' + tx(PN("cart")) + '">' + I.bag + '<span class="cart-count" data-n="0">0</span></button>' +
@@ -140,20 +147,20 @@
     var F = S.footer;
     $("#bottom").innerHTML =
       '<footer class="site-footer"><div class="wrap"><div class="footer-top">' +
-        '<div class="footer-col"><a class="logo" href="#home"><span class="logo-mark">' + ART.logo + '</span><span class="logo-word">' + esc(S.brand.name) + '</span></a><p style="margin-top:18px">' + tx(F.text) + '</p><div class="socials">' + socials + "</div></div>" +
+        '<div class="footer-col"><a class="logo" href="#home">' + logoArt() + '</a><p style="margin-top:18px">' + tx(F.text) + '</p><div class="socials">' + socials + "</div></div>" +
         '<div class="footer-col"><h3>' + tx(F.orderTitle) + "</h3><p>" + tx(F.orderText) + "</p>" + btn(t(F.sayHi), wa(), "btn--wa", ' rel="noopener"') +
           '<p style="margin-top:16px">' + esc(C.phone) + "<br>" + esc(C.email) + "<br>" + tx(C.hours) + "</p></div>" +
         '<ul class="giant-links">' + arr(F.links).map(function (l) { return '<li><a href="' + link(l.link) + '">' + tx(l.label) + "</a></li>"; }).join("") + "</ul>" +
       "</div>" +
       '<div class="footer-bottom"><span>' + tx(F.rights) + "</span><nav>" + arr(F.smallLinks).map(function (l) { return '<a href="' + link(l.link) + '">' + tx(l.label) + "</a>"; }).join("") + "</nav></div>" +
-      (F.showBigName === false ? "" : '<div class="footer-giant" aria-hidden="true"><span class="logo-mark">' + ART.logo + "</span>" + esc(S.brand.name) + "</div>") +
+      (F.showBigName === false ? "" : '<div class="footer-giant" aria-hidden="true"><img src="' + LOGO.dark + '" alt="" width="850" height="228"></div>') +
       "</div></footer>" +
       '<div class="scrim" data-close></div>' +
       '<aside class="drawer" id="cart-drawer" aria-label="' + tx(U("yourBag")) + '" aria-hidden="true"><div class="drawer-head"><span class="h3">' + tx(U("yourBag")) + '</span><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
         '<div class="drawer-body"><div class="cart-lines"></div></div>' +
         '<div class="drawer-foot"><div class="sum-row"><span>' + tx(U("subtotal")) + '</span><span class="cart-subtotal"></span></div><div class="sum-row muted"><span>' + tx(U("delivery")) + '</span><span class="cart-delivery"></span></div>' +
           btn(t(U("checkout")), "#order", "btn--block") + btn(t(U("viewCart")), "#cart", "btn--light btn--block") + "</div></aside>" +
-      '<aside class="drawer mobile-nav" id="menu-drawer" aria-label="' + tx(U("menu")) + '" aria-hidden="true"><div class="drawer-head"><a class="logo" href="#home"><span class="logo-mark">' + ART.logo + '</span><span class="logo-word">' + esc(S.brand.name) + '</span></a><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
+      '<aside class="drawer mobile-nav" id="menu-drawer" aria-label="' + tx(U("menu")) + '" aria-hidden="true"><div class="drawer-head"><a class="logo" href="#home">' + logoArt() + '</a><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
         '<div class="drawer-body"><a href="#home">' + tx(PN("home")) + "</a>" + arr(S.menu).map(function (m) { return '<a href="' + link(m.link) + '">' + tx(m.label) + "</a>"; }).join("") + '<a href="#cart">' + tx(PN("cart")) + "</a></div></aside>" +
       '<div class="toast" role="status" aria-live="polite"></div>';
   }
@@ -266,7 +273,7 @@
       '<div class="hero-stage">' + (ring ? '<div class="hero-sticker" aria-hidden="true"><svg class="ring" viewBox="0 0 120 120"><defs><path id="' + rid + '" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>' +
         '<path class="seal" d="' + scallop(60, 60, 54, 4.5, 20) + '"/><circle class="seal-line" cx="60" cy="60" r="48.5"/><circle class="seal-in" cx="60" cy="60" r="31"/>' +
         '<text><textPath href="#' + rid + '" textLength="249" lengthAdjust="spacing">' + esc(ring) + "</textPath></text></svg>" +
-        '<span class="mini">' + sp("heart") + "</span></div>" : "") +
+        '<span class="mini mini--padlock"><img src="' + LOGO.padlock + '" alt="" draggable="false"></span></div>' : "") +
         (photo ? '<div class="hero-photo"><img src="' + photo + '" alt="" fetchpriority="high"></div>' : '<div class="hero-box"><svg viewBox="0 0 300 240" aria-hidden="true">' + ART.closedBox(tone(b.boxColour)) + "</svg></div>") +
         '<div class="gifts" aria-hidden="true">' + giftHTML + "</div></div></div>" +
       // under the curved ribbon, the next section's own background (dots and all) continues up to the curve
@@ -866,6 +873,7 @@
     if (PREVIEW) document.body.insertAdjacentHTML("beforeend", '<div class="preview-bar" role="status"><span><b>წინასწარი ნახვა.</b><i> აქ ჩანს ადმინ პანელის ყველა ცვლილება, ჯერ არ გამოქვეყნებულიც.</i></span>' +
       '<a href="/admin/#/collections/publish/entries/publish">გამოქვეყნება</a><a href="' + location.pathname + location.hash + '">გასვლა</a></div>');
   }).catch(function (err) {
+    if (window.console) console.error(err);
     var l = $("#loading"); if (l) l.outerHTML = '<p class="load-error">The site content could not be loaded (' + esc(err.message) + "). Open the site through Netlify or a local web server, not as a file.</p>";
   });
 })();

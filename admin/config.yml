@@ -11,7 +11,7 @@ backend:
 local_backend: true
 site_url: /
 display_url: https://secret-box-7sz3.netlify.app/?preview=1
-logo_url: /admin/logo.svg
+logo_url: /images/brand/padlock.webp
 media_folder: images/uploads
 public_folder: /images/uploads
 publish_mode: simple
@@ -733,15 +733,40 @@ collections:
             label: Drawings that pop up (up to 3)
             widget: select
             options: &id004
-            - heart
-            - star
-            - bow
-            - candle
-            - sock
-            - mug
-            - glasses
-            - yarn
-            - parcel
+            - label: Heart
+              value: heart
+            - label: Star
+              value: star
+            - label: Bow
+              value: bow
+            - label: Candle
+              value: candle
+            - label: Sock
+              value: sock
+            - label: Mug
+              value: mug
+            - label: Glasses
+              value: glasses
+            - label: Ball of yarn
+              value: yarn
+            - label: Mystery parcel (?)
+              value: parcel
+            - label: Thermos
+              value: thermos
+            - label: Winter hat
+              value: hat
+            - label: Mitten
+              value: mitten
+            - label: Tea bag
+              value: tea
+            - label: Key
+              value: key
+            - label: Knitting needles
+              value: needles
+            - label: Button
+              value: button
+            - label: Red bow
+              value: bowred
             multiple: true
             hint: Shown when there is no photo.
           summary: '{{fields.label.ka}}'
@@ -2445,7 +2470,7 @@ collections:
           widget: string
           required: false
       - name: showBigName
-        label: Show the giant shop name
+        label: Show the big logo at the bottom
         widget: boolean
         required: false
         default: true
@@ -2453,8 +2478,8 @@ collections:
     label: 'Design: colours, fonts & pictures'
     file: content/design.json
     description: 'Picture sizes: product photos 1200×1200 · top-of-page photo 1200×1200 · title band photo 1200×1000 · photo+text 1200×1200 · gallery 1200×1200 · Instagram band 600×600 · occasions 1200×860 · reviews 200×200
-      · dark band background 1920×1080 · logo 256×256 · favicon 512×512 · gift drawings 400×400 transparent PNG · box parts 600×480 transparent PNG · icons 96×96 transparent PNG/SVG. JPG for photos, PNG for anything with a
-      see-through background.'
+      · dark band background 1920×1080 · long logo 750×200 (transparent) · padlock 330×440 · favicon 512×512 · gift drawings 400×400 transparent PNG · box parts 600×480 transparent PNG · icons 96×96 transparent PNG/SVG. JPG
+      for photos, PNG for anything with a see-through background.'
     fields:
     - name: palette
       label: Main colours
@@ -2462,12 +2487,12 @@ collections:
       collapsed: false
       fields:
       - name: plum
-        label: Main colour (plum)
+        label: 'Plum (main colour) #5B1F47'
         widget: color
         required: false
         allowInput: true
       - name: plumDeep
-        label: Dark colour
+        label: 'Deep plum #3D1230'
         widget: color
         required: false
         allowInput: true
@@ -2477,42 +2502,47 @@ collections:
         required: false
         allowInput: true
       - name: cream
-        label: Background (cream)
+        label: 'Cream (page background) #FFF6E9'
         widget: color
         required: false
         allowInput: true
       - name: white
-        label: White
+        label: White (cards and boxes)
         widget: color
         required: false
         allowInput: true
       - name: gold
-        label: Ribbon / accent (gold)
+        label: 'Gold (ribbon, buttons) #E3AC3B'
         widget: color
         required: false
         allowInput: true
       - name: rose
-        label: Grandma colour (rose)
+        label: 'Rose (Grandma) #EDA5B0'
         widget: color
         required: false
         allowInput: true
       - name: sage
-        label: Grandpa colour (sage)
+        label: 'Sky (Grandpa) #8FB2C8'
         widget: color
         required: false
         allowInput: true
       - name: lilac
-        label: Lilac
+        label: 'Lilac #C9B5DE'
         widget: color
         required: false
         allowInput: true
       - name: butter
-        label: Butter yellow
+        label: 'Butter #EED78E'
         widget: color
         required: false
         allowInput: true
       - name: badge
-        label: Sale red
+        label: 'Heart red #CF4038'
+        widget: color
+        required: false
+        allowInput: true
+      - name: forest
+        label: 'Forest #2D5A42'
         widget: color
         required: false
         allowInput: true
@@ -2604,16 +2634,6 @@ collections:
         fields:
         - name: headerBg
           label: Header background
-          widget: color
-          required: false
-          allowInput: true
-        - name: logo
-          label: Logo
-          widget: color
-          required: false
-          allowInput: true
-        - name: logoOnDark
-          label: Logo on dark tops
           widget: color
           required: false
           allowInput: true
@@ -3097,11 +3117,6 @@ collections:
           widget: color
           required: false
           allowInput: true
-        - name: footerLogo
-          label: Giant name icon
-          widget: color
-          required: false
-          allowInput: true
         - name: loadingBg
           label: Loading screen
           widget: color
@@ -3142,17 +3157,29 @@ collections:
       collapsed: true
       fields:
       - name: logo
-        label: Logo
+        label: Logo – plum words (for light backgrounds)
         widget: image
         required: false
         choose_url: true
-        hint: Square, about 256 × 256 px, transparent PNG or SVG. Replaces the little gift-box logo.
+        hint: 'The long logo: padlock and ბებო ბაბუ side by side. Transparent PNG or SVG, at least 750 px wide. Empty = the logo from the brand book.'
+      - name: logoDark
+        label: Logo – cream words (for dark backgrounds)
+        widget: image
+        required: false
+        choose_url: true
+        hint: Same long logo with cream words, used in the footer. Transparent PNG or SVG, at least 850 px wide. Empty = the brand book logo.
+      - name: padlock
+        label: Padlock (loading screen and round seal)
+        widget: image
+        required: false
+        choose_url: true
+        hint: The knitted padlock heart alone. Transparent PNG, about 330 × 440 px. Empty = the brand book padlock.
       - name: favicon
         label: Browser tab icon
         widget: image
         required: false
         choose_url: true
-        hint: Square PNG, 512 × 512 px.
+        hint: 'Square PNG, 512 × 512 px: the padlock on plum. Empty = the brand book icon.'
       - name: pageBackground
         label: Page background picture
         widget: image
@@ -3246,6 +3273,54 @@ collections:
           hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
         - name: parcel
           label: Mystery parcel (?)
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: thermos
+          label: Thermos
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: hat
+          label: Winter hat
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: mitten
+          label: Mitten
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: tea
+          label: Tea bag
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: key
+          label: Key
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: needles
+          label: Knitting needles
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: button
+          label: Button
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG, about 400 × 400 px, with the object centred. Leave empty to keep the drawing.
+        - name: bowred
+          label: Red bow
           widget: image
           required: false
           choose_url: true

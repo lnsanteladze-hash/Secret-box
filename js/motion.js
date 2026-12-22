@@ -1,4 +1,4 @@
-/* Secret Gift Box — motion (GSAP 3 + ScrollTrigger).
+/* ბებო ბაბუ (Bebo Babu) — motion (GSAP 3 + ScrollTrigger).
    MOTION.mount(root, page) starts the animations for the page just rendered and returns a cleanup.
    1. Hero: lid lifts, gifts burst out of the box, float, follow the mouse, pop on hover, spin on click
    2. Pinned statement: gifts tumble into the open box, then the lid drops on (scrubbed to scroll)

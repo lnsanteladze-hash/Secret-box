@@ -1,4 +1,4 @@
-/* Secret Gift Box — illustration library.
+/* ბებო ბაბუ (Bebo Babu) — illustration library.
    Every drawing is inline SVG coloured by CSS classes (c-*), so it follows the colours set in the admin panel.
    Box parts share one 300-unit-wide space: the lid sits on the base at translate(0,0). */
 (function () {
@@ -74,7 +74,9 @@
         '<text class="c-plum t-q" x="30" y="72" text-anchor="middle" font-size="17">?</text>';
     }
   };
-  var NAMES = Object.keys(S);
+  // Knitted-only icons from the brand book (no drawn version): they show as knitted pictures in both looks
+  var EXTRA = ["thermos", "hat", "mitten", "tea", "key", "needles", "button", "bowred"];
+  var NAMES = Object.keys(S).concat(EXTRA);
   // Pictures uploaded in the admin panel (Settings → Design) replace the drawings: { drawings: {heart: url}, box: {back, front, lid} }
   var custom = { drawings: {}, box: {} };
   function setCustom(c) { custom = { drawings: (c && c.drawings) || {}, box: (c && c.box) || {} }; }
@@ -82,6 +84,7 @@
   var knit = "";
   function setKnit(base) { knit = base || ""; }
   var knitSrc = function (name, tone) {
+    if (EXTRA.indexOf(name) >= 0) return (knit || "images/knit/") + name + ".webp";
     if (!knit || NAMES.indexOf(name) < 0) return "";
     return knit + (name === "parcel" ? "parcel-" + (["rose", "sage", "lilac", "butter", "gold"].indexOf(tone) >= 0 ? tone : "gold") : name) + ".webp";
   };

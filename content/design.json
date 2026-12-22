@@ -1,16 +1,17 @@
 {
   "palette": {
-    "plum": "#5C1F49",
-    "plumDeep": "#3A142F",
+    "plum": "#5B1F47",
+    "plumDeep": "#3D1230",
     "ink": "#2B1A26",
-    "cream": "#FCF9F4",
+    "cream": "#FFF6E9",
     "white": "#FBF5EC",
-    "gold": "#E3AE3A",
+    "gold": "#E3AC3B",
     "rose": "#EDA5B0",
     "sage": "#8FB2C8",
     "lilac": "#C9B5DE",
     "butter": "#EED78E",
-    "badge": "#C8403A"
+    "badge": "#CF4038",
+    "forest": "#2D5A42"
   },
   "details": {
     "buttons": {
@@ -47,12 +48,10 @@
       "announceStar": ""
     },
     "header": {
-      "logoOnDark": "",
       "iconHover": "",
       "iconText": "",
       "navBg": "",
       "menuPanelBg": "",
-      "logo": "",
       "navText": "",
       "menuPanelText": "",
       "headerBg": "",
@@ -118,7 +117,6 @@
       "footerLinkHover": "",
       "footerSocialBg": "",
       "footerSocialIcon": "",
-      "footerLogo": "",
       "loadingBg": ""
     },
     "bands": {
@@ -150,6 +148,8 @@
   "artStyle": "knit",
   "images": {
     "logo": "",
+    "logoDark": "",
+    "padlock": "",
     "favicon": "",
     "pageBackground": "",
     "pageBackgroundSize": "tile",
@@ -167,7 +167,15 @@
       "bow": "",
       "candle": "",
       "star": "",
-      "mug": ""
+      "mug": "",
+      "thermos": "",
+      "hat": "",
+      "mitten": "",
+      "tea": "",
+      "key": "",
+      "needles": "",
+      "button": "",
+      "bowred": ""
     },
     "icons": {
       "tt": "",
