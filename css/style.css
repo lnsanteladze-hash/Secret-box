@@ -133,8 +133,8 @@ em.hl { font-style: italic; color: var(--gold); }
 .nav-item { position: static; }
 .nav-pill { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 17px; border-radius: var(--pill); font-weight: 800; font-size: .98rem; color: var(--plum); transition: background .2s; white-space: nowrap; }
 .nav-pill svg { width: 12px; height: 12px; transition: transform .25s; }
-.nav-item:hover .nav-pill, .nav-item:focus-within .nav-pill, .nav-pill.on { background: var(--butter); }
-.nav-item:hover .nav-pill svg, .nav-item:focus-within .nav-pill svg { transform: rotate(180deg); }
+.nav-item:hover .nav-pill, .nav-item:has(:focus-visible) .nav-pill, .nav-pill.on { background: var(--butter); }
+.nav-item:hover .nav-pill svg, .nav-item:has(:focus-visible) .nav-pill svg { transform: rotate(180deg); }
 .header-actions { display: flex; gap: 6px; align-items: center; }
 .icon-chip { position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--white); color: var(--plum); display: grid; place-items: center; transition: background .2s, transform .3s var(--bounce); box-shadow: 0 4px 14px rgba(61,18,48,.08); }
 .icon-chip:hover { background: var(--butter); transform: scale(1.07); }
@@ -147,7 +147,7 @@ em.hl { font-style: italic; color: var(--gold); }
 
 .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-radius: 0 0 var(--radius) var(--radius); box-shadow: 0 24px 40px rgba(61, 18, 48, .14); padding: 32px 0 40px; z-index: 60; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s var(--ease); }
 .mega::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 34px; }
-.nav-item:hover .mega, .nav-item:focus-within .mega { opacity: 1; visibility: visible; transform: none; }
+.nav-item:hover .mega, .nav-item:has(:focus-visible) .mega { opacity: 1; visibility: visible; transform: none; }
 .mega h4 { margin: 0 0 14px; font-size: .9rem; font-weight: 800; color: var(--muted); }
 .mega-grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr) 1.15fr; align-items: stretch; }
 .mega-occ { grid-template-columns: repeat(5, 1fr); }
@@ -700,7 +700,7 @@ em.hl, .hero h1 em, .who li a::after { color: var(--k-accent, var(--gold)); }
 .overlay .site-header:not(.is-solid) .logo { color: var(--k-logoOnDark, var(--cream)); }
 .main-nav { background: var(--k-navBg, var(--white)); }
 .nav-pill { color: var(--k-navText, var(--plum)); }
-.nav-item:hover .nav-pill, .nav-item:focus-within .nav-pill, .nav-pill.on { background: var(--k-navHover, var(--butter)); }
+.nav-item:hover .nav-pill, .nav-item:has(:focus-visible) .nav-pill, .nav-pill.on { background: var(--k-navHover, var(--butter)); }
 .mega { background: var(--k-menuPanelBg, var(--white)); color: var(--k-menuPanelText, var(--ink)); }
 .mega-promo { background: var(--k-plumBg, var(--plum)); }
 .icon-chip { background: var(--k-iconBg, var(--white)); color: var(--k-iconText, var(--plum)); }
@@ -1183,3 +1183,8 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 /* the pixel font has no ₾ sign: prices are set in Noto Sans Georgian (brand book) */
 .price, .is-knit .price, .sum-row span:last-child, .line-item .line-total { font-family: var(--font-body) !important; font-weight: 800; font-variation-settings: "wght" 800; }
 @media (max-width: 767px) { .logo-art img { height: 44px; } .site-footer .footer-col .logo-art img { height: 46px; } .footer-giant img { width: 92%; } }
+
+/* 20. The boxes drop-down closes as soon as something in it (or the menu button) is clicked,
+   and opens again only when the pointer comes back to the menu. Keyboard users still open it with Tab. */
+.nav-item.mega-off .mega { opacity: 0 !important; visibility: hidden !important; transform: translateY(-8px) !important; pointer-events: none; transition: none !important; }
+.nav-item.mega-off .nav-pill svg { transform: none !important; }

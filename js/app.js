@@ -779,6 +779,18 @@
   function slide(track, dir) { var first = track.children[0], w = first ? first.getBoundingClientRect().width + 20 : track.clientWidth; track.scrollBy({ left: w * dir, behavior: reduced ? "auto" : "smooth" }); }
 
   function globalEvents() {
+    // a click on the menu button or inside its drop-down closes the drop-down; it opens again when the pointer returns
+    document.addEventListener("click", function (e) {
+      var ni = e.target.closest(".nav-item");
+      if (!ni || !ni.querySelector(".mega")) return;
+      ni.classList.add("mega-off");
+      if (document.activeElement && ni.contains(document.activeElement)) document.activeElement.blur();
+      // it opens again only when the pointer comes back onto the menu button itself
+      var pill = ni.querySelector(".nav-pill"), armed = false;
+      var leave = function () { armed = true; };
+      var reopen = function () { if (!armed) return; ni.classList.remove("mega-off"); pill.removeEventListener("pointerenter", reopen); pill.removeEventListener("pointerleave", leave); };
+      if (pill) { pill.addEventListener("pointerleave", leave); pill.addEventListener("pointerenter", reopen); if (!pill.matches(":hover")) armed = true; }
+    }, true);
     document.addEventListener("click", function (e) {
       var o = e.target.closest("[data-open]"); if (o) { e.preventDefault(); openPanel(o.getAttribute("data-open")); return; }
       if (e.target.closest("[data-close]")) { closePanels(); return; }
