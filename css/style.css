@@ -1229,3 +1229,5 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 /* 24. A section with the same background as the one before it starts with a shorter top spacing */
 .section.sec-tight, section.sec-tight { padding-top: 0 !important; }
 .section.sec-half, section.sec-half { padding-top: calc(var(--section-y) * .5) !important; }
+/* 25. Bigger icons in the gold squares of the promises band, so they read clearly */
+.usp .chip svg { width: 30px; height: 30px; }
