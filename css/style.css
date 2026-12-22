@@ -1208,3 +1208,20 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 .mega-promo .btn { max-width: 100%; white-space: normal; text-align: left; }
 .mega-promo .btn span { display: inline-flex; align-items: center; gap: 8px; }
 .mega-promo .btn svg { width: 18px; height: 18px; flex: none; }
+
+/* 23. Knitted Fair Isle borders where two colours meet with a hard edge (brand book: borders divide sections) */
+.is-knit .reveal-band + *::before, .is-knit .social::before, .is-knit .statement-band::before, .is-knit .statement-band::after {
+  content: ""; position: absolute; left: 0; right: 0; height: var(--fair-h); z-index: 3; pointer-events: none;
+  background-color: var(--k-borderBg, var(--plum-deep)); background-image: url("../images/knit/border-diamond-cream.webp"), var(--knit);
+  background-repeat: repeat-x, repeat; background-size: auto var(--fair-h), var(--knit-size); background-position: center, 0 0; background-blend-mode: normal, overlay; }
+/* the blue box band: the same border below it as above it, like a sweater's hems. It sits at the top of the next
+   section (not inside the band), so it can never cover the box; the box keeps a little air above it. */
+.is-knit .reveal-band + *::before { top: 0; background-color: var(--k-borderBg, var(--forest)); }
+.is-knit .reveal-band + * { padding-top: calc(var(--section-y) + var(--fair-h)) !important; }
+.is-knit .pour { bottom: 6vh; }
+/* the Instagram band opens with a row of knitted hearts */
+.is-knit .social::before { top: 0; background-image: url("../images/knit/border-hearts-cream.webp"), var(--knit); }
+.is-knit .social { padding-top: calc(var(--section-y) + var(--fair-h)); }
+/* the dark band on the box pages: gold key border above and below */
+.is-knit .statement-band::before, .is-knit .statement-band::after { background-image: url("../images/knit/border-key-gold.webp"), var(--knit); }
+.is-knit .statement-band::before { top: 0; } .is-knit .statement-band::after { bottom: 0; }

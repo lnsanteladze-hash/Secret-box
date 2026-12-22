@@ -147,6 +147,12 @@
       var r = e.getBoundingClientRect(), sh = e.closest(".reveal:not(.in)") ? 36 : 0;
       return { l: r.left - sr.left - mx, r: r.right - sr.left + mx, t: r.top - sr.top - sh - my, b: r.bottom - sr.top + my };
     }).filter(function (r) { return r.r - r.l > 2 * mx + 1 && r.b - r.t > 2 * my + 1; });
+    // knitted borders drawn at the top or bottom edge of the section are off limits too
+    ["::before", "::after"].forEach(function (ps) {
+      var c = getComputedStyle(sec, ps); if (!c.content || c.content === "none" || c.content === "normal" || c.position !== "absolute") return;
+      var h = parseFloat(c.height) || 0, t = c.top !== "auto" ? parseFloat(c.top) : H - parseFloat(c.bottom) - h;
+      rects.push({ l: -9999, r: 9999, t: t - my, b: t + h + my });
+    });
     var placed = [], shown = 0, max = narrow ? 2 : 4;
     var free = function (bx) {
       for (var k = 0; k < rects.length; k++) { var r = rects[k]; if (!(bx.r <= r.l || bx.l >= r.r || bx.b <= r.t || bx.t >= r.b)) return false; }

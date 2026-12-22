@@ -764,7 +764,12 @@
       var update = function () {
         ticking = false; var vh = window.innerHeight;
         bands.forEach(function (bd) { var r = bd.band.getBoundingClientRect(), prog = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))), lit = Math.round(prog * 1.6 * bd.words.length); bd.words.forEach(function (w, i) { w.classList.toggle("lit", i < lit); }); });
-        pars.forEach(function (el) { var rr = el.parentNode.getBoundingClientRect(), mid = rr.top + rr.height / 2 - vh / 2; el.style.transform = "translateY(" + (mid * parseFloat(el.getAttribute("data-par"))).toFixed(1) + "px) rotate(var(--r, 0deg))"; });
+        pars.forEach(function (el) { var rr = el.parentNode.getBoundingClientRect(), mid = rr.top + rr.height / 2 - vh / 2, ty = mid * parseFloat(el.getAttribute("data-par"));
+          // inside a band with knitted borders, the picture never drifts onto a border
+          var lim = el.closest(".is-knit .statement-band");
+          if (lim) { var fh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--fair-h")) || 84) + 14, top = el.offsetTop, H = lim.clientHeight;
+            ty = Math.max(fh - top, Math.min(H - fh - top - el.offsetHeight, ty)); }
+          el.style.transform = "translateY(" + ty.toFixed(1) + "px) rotate(var(--r, 0deg))"; });
       };
       var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
       on(window, "scroll", req, { passive: true }); on(window, "resize", req); update();
