@@ -361,7 +361,8 @@
   B.marquee = function (b) {
     var own = arr(b.items).filter(function (x) { return t(x); });
     var items = own.length ? own.map(function (x, i) { return "<span>" + tx(x) + "</span>" + sp(["heart", "star", "bow", "candle"][i % 4]); }).join("")
-      : D.occasions.map(function (o) { return "<span>" + tx(o.name) + "</span>" + sp(arr(o.art)[0]); }).join("");
+      : arr(D.occasions).filter(function (o) { return t(o.name); }).map(function (o) { return "<span>" + tx(o.name) + "</span>" + sp(arr(o.art)[0]); }).join("");
+    if (!items) return ""; // nothing to show: no empty strip
     return '<section class="bg-white occ-band" aria-hidden="true"><div class="marquee" style="--dur:36s"><div class="marquee-track">' + items + items + "</div></div></section>";
   };
 
@@ -702,7 +703,31 @@
     if (r.view.init) r.view.init(main);
     renderCart();
     interactions(main);
+    tightenSections(main);
     if (window.MOTION) cleanups.push(window.MOTION.mount(main, r.name));
+  }
+  // Two sections in a row with the same background would each add their full spacing, which leaves a big empty
+  // gap between them. The second one then starts with a shorter top spacing.
+  function tightenSections(main) {
+    var secs = $$(":scope > section, :scope > div", main).filter(function (e) { return e.offsetHeight > 0; });
+    var look = function (e) { var c = getComputedStyle(e); return c.backgroundColor + "|" + c.backgroundImage; };
+    for (var i = 1; i < secs.length; i++) {
+      secs[i].classList.remove("sec-tight", "sec-half");
+      var pad = parseFloat(getComputedStyle(secs[i]).paddingTop) || 0;
+      if (look(secs[i]) === look(secs[i - 1]) && !secs[i - 1].classList.contains("reveal-band") && !secs[i - 1].classList.contains("who") && pad > 60) {
+        secs[i].classList.add("sec-tight");
+        // never closer than a comfortable gap: if it got too tight, use half the spacing instead
+        var min = window.innerWidth < 768 ? 90 : 120, g = gapBetween(secs[i - 1], secs[i]);
+        if (g !== null && g < min) { secs[i].classList.remove("sec-tight"); secs[i].classList.add("sec-half"); }
+      }
+    }
+  }
+  function gapBetween(a, b) {
+    var sel = "h1,h2,h3,p,a,button,img,li,.card,.quote-card,.btn,.kicker";
+    var vis = function (e) { return e.offsetParent && !e.closest(".fly-layer"); };
+    var last = $$(sel, a).filter(vis).map(function (e) { return e.getBoundingClientRect().bottom; });
+    var first = $$(sel, b).filter(vis).map(function (e) { return e.getBoundingClientRect().top; });
+    return last.length && first.length ? Math.min.apply(0, first) - Math.max.apply(0, last) : null;
   }
 
   /* 9. Interactions ----------------------------------------------------------------------------- */

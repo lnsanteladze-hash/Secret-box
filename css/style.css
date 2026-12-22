@@ -1225,3 +1225,7 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 /* the dark band on the box pages: gold key border above and below */
 .is-knit .statement-band::before, .is-knit .statement-band::after { background-image: url("../images/knit/border-key-gold.webp"), var(--knit); }
 .is-knit .statement-band::before { top: 0; } .is-knit .statement-band::after { bottom: 0; }
+
+/* 24. A section with the same background as the one before it starts with a shorter top spacing */
+.section.sec-tight, section.sec-tight { padding-top: 0 !important; }
+.section.sec-half, section.sec-half { padding-top: calc(var(--section-y) * .5) !important; }
