@@ -1,0 +1,7 @@
+# Edits saved in the admin panel do not rebuild the live site on their own, so they cost no Netlify credits.
+# The site is rebuilt (one production deploy, 15 credits) when:
+#   - "🚀 Preview & publish → Make my changes live" is published in the admin panel, or
+#   - a code change is pushed (any commit that was not made by the admin panel).
+# Netlify skips the build when this command exits with 0.
+[build]
+  ignore = "msg=$(git log -1 --pretty=%B); echo \"$msg\" | grep -q 'from the admin panel' && ! echo \"$msg\" | grep -q '^Update publish from the admin panel'"

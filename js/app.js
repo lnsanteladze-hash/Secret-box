@@ -25,13 +25,16 @@
   };
   // links typed in the admin panel: a page of the site (#...), a web address, mail or phone
   var link = function (x) { x = String(x || "").trim(); return /^(#|\/|https?:\/\/|mailto:|tel:)/i.test(x) ? esc(x) : "#"; };
-  var imgSrc = function (x) { x = String(x || "").trim(); return x && /^(\/|https?:\/\/|images\/|data:image\/)/i.test(x) ? esc(x) : ""; };
+  // Preview mode (?preview=1): content comes straight from the GitHub repo, so admin-panel changes can be seen before they are published
+  var REPO = "lnsanteladze-hash/Secret-box", PREVIEW = /[?&]preview(=|&|$)/.test(location.search), BASE = "";
+  var upl = function (x) { return BASE && /^\/?images\/uploads\//.test(x) ? BASE + x.replace(/^\//, "") : x; };
+  var imgSrc = function (x) { x = String(x || "").trim(); return x && /^(\/|https?:\/\/|images\/|data:image\/)/i.test(x) ? esc(upl(x)) : ""; };
 
   /* 2. Content + language ------------------------------------------------------------------- */
   var D = {}, lang = "ka";
   var t = function (x) { if (x == null) return ""; if (typeof x !== "object") return String(x); return x.ka != null ? String(x.ka) : ""; }; // Georgian only
   var price = function (n) { n = Number(n) || 0; var s = n % 1 ? n.toFixed(2) : String(n); return s + " " + D.site.settings.currency; };
-  var fill = function (s) { return String(s).replace(/\{price\}/g, price(D.site.settings.deliveryPrice)); };
+  var fill = function (s) { return String(s).replace(/\{price\}/g, price(D.site.settings.deliveryPrice)).replace(/\{time\}/g, t(D.site.settings.deliveryTime)); };
   var tx = function (x) { return esc(fill(t(x))); };
   var br = function (x) { return tx(x).replace(/\n/g, "<br>"); };
   var U = function (k) { return D.site.ui[k]; };
@@ -39,10 +42,17 @@
 
   var FILES = ["settings", "design", "labels", "products", "faq", "reviews", "occasions",
     "pages/home", "pages/shop", "pages/box", "pages/faq", "pages/contact", "pages/order", "pages/legal", "pages/custom"];
+  function previewBase() {
+    if (!PREVIEW) return Promise.resolve("");
+    var raw = "https://raw.githubusercontent.com/" + REPO + "/";
+    return fetch("https://api.github.com/repos/" + REPO + "/commits/main", { cache: "no-store", headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { return raw + j.sha + "/"; }, function () { return raw + "main/"; });
+  }
   function load() {
-    return Promise.all(FILES.map(function (f) {
-      return fetch("content/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f + ".json: " + r.status); return r.json(); });
-    })).then(function (all) {
+    return previewBase().then(function (base) { BASE = base; return Promise.all(FILES.map(function (f) {
+      return fetch(BASE + "content/" + f + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(f + ".json: " + r.status); return r.json(); });
+    })); }).then(function (all) {
       var got = {}; FILES.forEach(function (f, i) { got[f] = all[i]; });
       D.site = {}; [got.settings, got.labels].forEach(function (part) { Object.keys(part).forEach(function (k) { D.site[k] = part[k]; }); });
       D.design = got.design || {};
@@ -65,7 +75,7 @@
     var im = G.images || {};
     var bgImg = imgSrc(im.pageBackground);
     if (bgImg) { root.setProperty("--k-pageImage", cssUrl(im.pageBackground)); root.setProperty("--k-pageImageSize", im.pageBackgroundSize === "cover" ? "cover" : "auto"); }
-    var fav = imgSrc(im.favicon); if (fav) { var l = $('link[rel="icon"]'); if (l) l.setAttribute("href", im.favicon); }
+    var fav = imgSrc(im.favicon); if (fav) { var l = $('link[rel="icon"]'); if (l) l.setAttribute("href", upl(im.favicon)); }
     var logo = imgSrc(im.logo); if (logo) ART.logo = '<img class="logo-img" src="' + logo + '" alt="">';
     var pics = function (o) { var out = {}; Object.keys(o || {}).forEach(function (k) { var v = imgSrc(o[k]); if (v) out[k] = v; }); return out; };
     var icons = pics(im.icons); Object.keys(icons).forEach(function (k) { if (I[k] != null) I[k] = '<img class="ico-img" src="' + icons[k] + '" alt="">'; });
@@ -163,11 +173,13 @@
     cart = cart.filter(function (l) { return l && byId(l.id) && l.qty > 0; });
   }
   function saveCart() { store.set("sgb-cart", JSON.stringify(cart)); renderCart(); }
-  function addToCart(id, qty) {
+  var isPhone = function () { return window.matchMedia("(max-width: 767px)").matches; };
+  function addToCart(id, qty, quiet) {
     var p = byId(id); if (!p || p.soldOut) return;
     var l = cart.find(function (x) { return x.id === id; });
     if (l) l.qty += qty || 1; else cart.push({ id: id, qty: qty || 1 });
-    saveCart(); toast(fill(t(U("added"))).replace("{name}", t(p.name)));
+    saveCart(); if (!quiet) toast(fill(t(U("added"))).replace("{name}", t(p.name)));
+    var row = $('.cart-lines .line-item[data-id="' + id + '"]'); if (row) { row.classList.remove("just-added"); void row.offsetWidth; row.classList.add("just-added"); }
     var chip = $('.header-actions [data-open="cart"]'); if (chip) { chip.classList.remove("cart-wiggle"); void chip.offsetWidth; chip.classList.add("cart-wiggle"); }
   }
   function setQty(id, q) { cart = cart.map(function (l) { return l.id === id ? { id: id, qty: q } : l; }).filter(function (l) { return l.qty > 0; }); saveCart(); }
@@ -205,7 +217,11 @@
       '<div class="card-body"><h3 class="card-title"><a href="#box-' + esc(p.id) + '">' + tx(p.name) + '</a></h3><div class="card-sub">' + tx(p.short) + "</div>" + priceHTML(p) + "</div></article>";
   }
   var placeholderNote = function (k, cls) { return D.site.settings.showPlaceholderNotes ? '<p class="note ' + (cls || "") + '">' + tx(U(k)) + "</p>" : ""; };
-  var crumbs = function (items) { return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">' + tx(PN("home")) + "</a>" + items.map(function (i) { return " / " + (i[1] ? '<a href="' + i[1] + '">' + tx(i[0]) + "</a>" : "<span>" + tx(i[0]) + "</span>"); }).join("") + "</nav>"; };
+  var crumbs = function (items) {
+    var back = null; items.forEach(function (i) { if (i[1]) back = i; });
+    return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">' + tx(PN("home")) + "</a>" + items.map(function (i) { return " / " + (i[1] ? '<a href="' + i[1] + '">' + tx(i[0]) + "</a>" : "<span>" + tx(i[0]) + "</span>"); }).join("") + "</nav>" +
+      '<a class="crumb-back" href="' + (back ? back[1] : "#home") + '">' + I.left + "<span>" + tx(back ? back[0] : PN("home")) + "</span></a>";
+  };
   function occArt(o) { var src = imgSrc(o.image); return src ? '<img class="cover" src="' + src + '" alt="' + tx(o.name) + '" loading="lazy">' : '<div class="art-trio">' + arr(o.art).slice(0, 3).map(function (a) { return sp(a); }).join("") + "</div>"; }
   function galleryHTML(p) {
     var slides = "", dots = "";
@@ -218,7 +234,7 @@
     return '<ul class="hints">' + arr(p.hints).map(function (h) { return "<li><b>?</b>" + tx(h) + "</li>"; }).join("") + "</ul>" +
       '<span class="field-label">' + tx(U("quantity")) + "</span>" +
       '<div class="buy-row"><div class="qty"><button type="button" data-q="-1" aria-label="−">−</button><input value="1" inputmode="numeric" aria-label="' + tx(U("quantity")) + '"><button type="button" data-q="1" aria-label="+">+</button></div>' +
-      '<div class="btn-group"><span class="chip">' + I.bag + "</span>" + add + "</div></div>" +
+      add + "</div>" +
       (p.soldOut ? "" : btn(t(U("orderNow")), null, "btn--gold btn--block", ' data-buy-now="' + esc(p.id) + '"'));
   }
   function askCard(b) {
@@ -239,11 +255,13 @@
     var giftHTML = gifts.map(function (g) {
       return '<span class="gift" data-depth="' + g[5] + '" style="--x:' + g[1] + "%;--y:" + g[2] + "%;--s:" + g[3] + ";--r:" + g[4] + 'deg;--t:' + (3 + (g[1] % 3) * .6) + 's"><span class="gift-pop">' + sp(g[0], "", g[6]) + "</span></span>";
     }).join("");
-    var ring = t(b.ring); ring = ring + ring;
+    var ring = t(b.ring);
     var rid = uid("ring"), bid = uid("rib"), photo = imgSrc(b.image);
     return '<section class="hero" data-hero><div class="wrap hero-inner">' +
       '<div class="hero-copy"><h1 class="display reveal">' + br(b.title) + '</h1><p class="lead reveal reveal-d1">' + tx(b.lead) + '</p><div class="reveal reveal-d2">' + dataBtn(b.button, "chip--gold", "btn--cream") + "</div></div>" +
-      '<div class="hero-stage">' + (ring ? '<div class="hero-sticker" aria-hidden="true"><svg class="ring" viewBox="0 0 120 120"><defs><path id="' + rid + '" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#' + rid + '" textLength="292" lengthAdjust="spacingAndGlyphs">' + esc(ring) + "</textPath></text></svg>" +
+      '<div class="hero-stage">' + (ring ? '<div class="hero-sticker" aria-hidden="true"><svg class="ring" viewBox="0 0 120 120"><defs><path id="' + rid + '" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>' +
+        '<path class="seal" d="' + scallop(60, 60, 54, 4.5, 20) + '"/><circle class="seal-line" cx="60" cy="60" r="48.5"/><circle class="seal-in" cx="60" cy="60" r="31"/>' +
+        '<text><textPath href="#' + rid + '" textLength="249" lengthAdjust="spacing">' + esc(ring) + "</textPath></text></svg>" +
         '<span class="mini">' + sp("heart") + "</span></div>" : "") +
         (photo ? '<div class="hero-photo"><img src="' + photo + '" alt="" fetchpriority="high"></div>' : '<div class="hero-box"><svg viewBox="0 0 300 240" aria-hidden="true">' + ART.closedBox(tone(b.boxColour)) + "</svg></div>") +
         '<div class="gifts" aria-hidden="true">' + giftHTML + "</div></div></div>" +
@@ -253,6 +271,13 @@
         '<text dy="16"><textPath href="#' + bid + '" startOffset="0%">' + esc(Array(12).join(t(b.ribbon))) + "</textPath></text></svg>" : "") + "</section>";
   };
 
+  // a wavy-edged circle, like a wax seal or a stamped sticker
+  function scallop(cx, cy, r, d, n) {
+    var pt = function (a, rr) { return (cx + rr * Math.cos(a)).toFixed(2) + "," + (cy + rr * Math.sin(a)).toFixed(2); };
+    var path = "M" + pt(0, r - d);
+    for (var i = 0; i < n; i++) { var a0 = i / n * 2 * Math.PI, a1 = (i + 1) / n * 2 * Math.PI; path += " Q" + pt((a0 + a1) / 2, r + d) + " " + pt(a1, r - d); }
+    return path + "Z";
+  }
   B.who = function (b) {
     var items = arr(b.items);
     return '<section class="section paper who"><div class="wrap"><p class="kicker reveal">' + tx(b.kicker) + '</p><div class="who-stage"><ul>' +
@@ -294,7 +319,7 @@
     var band = ""; for (var i = 0; i < 6; i++) band += "<span>" + tx(b.band) + '</span><i>✦</i><span class="ghosted">' + tx(b.band2) + "</span><i>✦</i>";
     return '<section class="bg-cream featured"><div class="featured-box"><h2 class="sr-only">' + tx(b.band) + '</h2><div class="pick-band marquee" aria-hidden="true" style="--dur:26s"><div class="marquee-track">' + band + "</div></div>" +
       '<div class="feature-product">' + galleryHTML(fp) + '<div class="p-info" data-buy' + toneStyle(fp.tone) + '><span class="tag">' + tx((D.pages.shop.filters || {})[fp.for] || "") + '</span><h3 class="h2">' + tx(fp.name) + "</h3>" + priceHTML(fp) +
-        '<p class="note">' + tx(U("deliveryNote")) + '</p><p class="desc">' + tx(fp.desc) + "</p>" + buyBlock(fp) +
+        '<p class="ship-note">' + I.truck + "<span>" + tx(U("deliveryNote")) + '</span></p><p class="desc">' + tx(fp.desc) + "</p>" + buyBlock(fp) +
         '<p style="margin-top:18px"><a class="text-link" href="#box-' + esc(fp.id) + '">' + tx(U("details")) + "</a></p></div></div></div></section>";
   };
 
@@ -330,7 +355,7 @@
   B.reviews = function (b) {
     var cards = D.reviews.map(function (r) {
       var p = byId(r.product), ph = imgSrc(r.photo);
-      return '<figure class="quote-card tone-' + tone(r.tone) + (r.placeholder ? " is-placeholder" : "") + '">' + (ph ? '<img class="quote-photo" src="' + ph + '" alt="" loading="lazy">' : "") + '<div class="stars" aria-hidden="true">★★★★★</div><blockquote>' + tx(r.quote) + '</blockquote><figcaption class="who-name">' + tx(r.name) + "</figcaption>" +
+      return '<figure class="quote-card tone-' + tone(r.tone) + (r.placeholder ? " is-placeholder" : "") + '">' + (ph ? '<img class="quote-photo" src="' + ph + '" alt="" loading="lazy">' : "") + (r.placeholder ? '<span class="sample-tag">' + tx(U("sampleTag")) + "</span>" : "") + '<div class="stars" aria-hidden="true">★★★★★</div><blockquote>'  + tx(r.quote) + '</blockquote><figcaption class="who-name">' + tx(r.name) + "</figcaption>" +
         (p ? '<a class="mini" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><span class="th">' + media(p, 0) + "</span>" + tx(p.name) + "</a>" : "") + "</figure>";
     }).join("");
     if (!cards) return "";
@@ -370,20 +395,10 @@
     var S = D.pages.shop, F = S.filters || {}, filter = ctx.filter || "all";
     var tabs = ["all", "grandma", "grandpa", "pair"].map(function (k) { return '<a href="#' + (k === "all" ? "shop" : "shop-" + k) + '"' + (k === filter ? ' class="on" aria-current="page"' : "") + ">" + tx(F[k]) + "</a>"; }).join("");
     ctx.inits.push(function (root) {
-      var sort = "featured", grid = $("[data-shop-grid]", root), count = $("[data-shop-count]", root);
-      var draw = function () {
-        var list = D.products.filter(function (p) { return filter === "all" || p.for === filter; });
-        if (sort === "low") list.sort(function (a, c) { return a.price - c.price; });
-        if (sort === "high") list.sort(function (a, c) { return c.price - a.price; });
-        grid.innerHTML = list.map(cardHTML).join("");
-        count.textContent = fill(t(S.count)).replace("{n}", list.length);
-      };
-      on($("[data-shop-sort]", root), "change", function (e) { sort = e.target.value; draw(); });
-      draw();
+      var grid = $("[data-shop-grid]", root);
+      grid.innerHTML = D.products.filter(function (p) { return filter === "all" || p.for === filter; }).map(cardHTML).join("");
     });
-    return '<section class="paper" style="padding-bottom:var(--section-y)"><div class="wrap"><div class="toolbar"><div class="filters-row">' + tabs + "</div>" +
-      '<span class="count" data-shop-count></span><label class="sr-only" for="sort">Sort</label><select class="select" id="sort" data-shop-sort>' +
-      ["featured", "low", "high"].map(function (k) { return '<option value="' + k + '">' + tx((S.sort || {})[k]) + "</option>"; }).join("") + "</select></div>" +
+    return '<section class="paper" style="padding-bottom:var(--section-y)"><div class="wrap"><div class="toolbar"><div class="filters-row">' + tabs + "</div></div>" +
       '<div class="grid3" data-shop-grid></div>' + (b.showNote === false ? "" : placeholderNote("placeholderPrices", "center")) + "</div></section>";
   };
 
@@ -440,10 +455,10 @@
 
   B.contactForm = function (b, ctx) {
     ctx.inits.push(function (root) {
-      var f = $("[data-contact-form]", root); if (!f) return;
+      var f = $("[data-contact-form]", root); if (!f) return; liveCheck(f);
       on(f, "submit", function (e) {
         e.preventDefault(); var msg = $("[data-contact-msg]", f);
-        if (!f.checkValidity()) { f.reportValidity(); return; }
+        if (!checkForm(f)) return;
         var data = { "form-name": "contact", name: f.name.value, reply: f.reply.value, message: f.message.value };
         netlifyPost(data).then(function (ok) {
           msg.innerHTML = ok ? tx(b.sent) : tx(b.failed) + ' <a class="text-link" href="' + esc(wa(f.message.value)) + '" rel="noopener">WhatsApp</a>';
@@ -545,12 +560,19 @@
     var html = '<section class="bg-white" style="padding-top:24px"><div class="wrap">' + crumbs([[PN("boxes"), "#shop"], [p.name]]) +
       '<div class="pdp"><div class="pdp-gallery"' + toneStyle(p.tone) + '><div class="thumbs">' + thumbs + "</div>" + galleryHTML(p) + "</div>" +
       '<div class="p-info" data-buy' + toneStyle(p.tone) + '><span class="tag">' + tx((D.pages.shop.filters || {})[p.for] || "") + '</span><h1 class="h0" style="font-size:clamp(2.3rem,4.6vw,4.2rem);margin:14px 0 12px">' + tx(p.name) + "</h1>" + priceHTML(p) +
-        '<p class="note">' + tx(U("deliveryNote")) + '</p><p class="desc">' + tx(p.desc) + '</p><span class="field-label">' + tx(Bx.hintsTitle) + "</span>" + buyBlock(p) +
-        '<p class="note">' + tx(Bx.cardNote) + '</p><div class="accordion">' + acc + "</div></div></div></div></section>" + sections(Bx.sections, ctx);
+        '<p class="ship-note">' + I.truck + "<span>" + tx(U("deliveryNote")) + '</span></p><p class="desc">' + tx(p.desc) + '</p><span class="field-label">' + tx(Bx.hintsTitle) + "</span>" + buyBlock(p) +
+        '<p class="note">' + tx(Bx.cardNote) + '</p><div class="accordion">' + acc + "</div></div></div></div></section>" + sections(Bx.sections, ctx) +
+      (p.soldOut ? "" : '<div class="buy-bar" aria-hidden="true"><div><b>' + tx(p.name) + "</b>" + priceHTML(p) + "</div>" + btn(t(U("addToCart")), null, "", ' data-add="' + esc(p.id) + '" tabindex="-1"') + "</div>");
     return { title: t(p.name) + " | " + D.site.brand.name, html: html, init: function (root) {
       var g = $(".pdp-gallery [data-gallery]", root);
       $$(".thumbs button", root).forEach(function (b) { on(b, "click", function () { galleryGo(g, +b.getAttribute("data-to")); }); });
       if (g) on(g, "gallery", function (e) { $$(".thumbs button", root).forEach(function (b, i) { b.classList.toggle("on", i === e.detail); }); });
+      var bar = $(".buy-bar", root), row = $(".buy-row", root);
+      if (bar && row) {
+        var tick = false, check = function () { tick = false; var show = row.getBoundingClientRect().bottom < 0; bar.classList.toggle("on", show); document.body.classList.toggle("has-buy-bar", show); };
+        on(window, "scroll", function () { if (!tick) { tick = true; requestAnimationFrame(check); } }, { passive: true }); check();
+        cleanups.push(function () { document.body.classList.remove("has-buy-bar"); });
+      }
       ctx.inits.forEach(function (f) { f(root); });
     } };
   };
@@ -576,17 +598,24 @@
 
   V.order = function () {
     var O = D.pages.order.order;
+    var opt = '<em class="opt">' + tx(U("optional")) + "</em>";
     var field = function (name, label, type, req, full, extra) {
-      return '<label class="field' + (full ? " full" : "") + '"><span>' + tx(label) + '</span><input class="input" name="' + name + '" type="' + (type || "text") + '"' + (req ? " required" : "") + (extra || "") + "></label>";
+      return '<label class="field' + (full ? " full" : "") + '"><span>' + tx(label) + (req ? "" : opt) + '</span><input class="input" name="' + name + '" type="' + (type || "text") + '"' + (req ? " required" : "") + (extra || "") + "></label>";
     };
-    var today = new Date(), iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var days = Math.max(0, parseInt(D.site.settings.deliveryDays, 10) || 0), first = new Date(Date.now() + days * 864e5);
+    var iso = new Date(first.getTime() - first.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    var callWho = '<fieldset class="field full choice"><legend>' + tx(O.callTitle) + "</legend>" +
+      '<label class="radio"><input type="radio" name="callWho" value="' + tx(O.callMe) + '" checked><span>' + tx(O.callMe) + "</span></label>" +
+      '<label class="radio"><input type="radio" name="callWho" value="' + tx(O.callRecipient) + '"><span>' + tx(O.callRecipient) + "</span></label></fieldset>";
     var html = '<section class="paper" style="padding:28px 0 var(--section-y)"><div class="wrap">' + crumbs([[PN("cart"), "#cart"], [O.title]]) +
       '<h1 class="h0" style="margin:32px 0 12px">' + tx(O.title) + '</h1><p class="lead" style="max-width:52ch">' + tx(O.lead) + "</p>" +
       '<form class="cart-layout" id="order-form" novalidate>' +
         '<div style="display:grid;gap:20px">' +
-          '<div class="form-card"><h2 class="h3">' + tx(O.recipient) + '</h2><div class="form-grid">' + field("recipient", O.recipientName, "text", true, true) + field("address", O.address, "text", true, true) + field("date", O.date, "date", false, false, ' min="' + iso + '"') + "</div></div>" +
+          '<div class="form-card"><h2 class="h3">' + tx(O.recipient) + '</h2><div class="form-grid">' + field("recipient", O.recipientName, "text", true, true) + field("address", O.address, "text", true, true) +
+            field("recipientPhone", O.recipientPhone, "tel", false) + field("date", O.date, "date", false, false, ' min="' + iso + '" value="' + iso + '"') +
+            '<p class="field-hint full">' + I.truck + "<span>" + tx(U("deliveryNote")) + "</span></p>" + callWho + "</div></div>" +
           '<div class="form-card"><h2 class="h3">' + tx(O.you) + '</h2><div class="form-grid">' + field("name", O.name, "text", true) + field("phone", O.phone, "tel", true, false, ' autocomplete="tel"') + field("email", O.email, "email", false, true, ' autocomplete="email"') + "</div></div>" +
-          '<div class="form-card"><h2 class="h3">' + tx(O.card) + '</h2><textarea class="input" name="card" placeholder="' + tx(O.cardPlaceholder) + '" aria-label="' + tx(O.card) + '"></textarea></div>' +
+          '<div class="form-card"><h2 class="h3">' + tx(O.card) + opt + '</h2><textarea class="input" name="card" maxlength="300" placeholder="' + tx(O.cardPlaceholder) + '" aria-label="' + tx(O.card) + '"></textarea></div>' +
           '<div class="form-card"><h2 class="h3">' + tx(O.payment) + '</h2><div class="pay-option">' + I.cash + tx(O.cash) + "</div></div>" +
         "</div>" +
         '<aside class="summary"><h2 class="h3" style="font-size:1.6rem">' + tx(O.summary) + '</h2><div id="co-lines" style="display:grid;gap:8px"></div>' +
@@ -603,6 +632,7 @@
         $("#co-total", root).textContent = price(st + deliveryFee(st));
       };
       onCart();
+      liveCheck($("#order-form", root));
       on($("#order-form", root), "submit", function (e) { e.preventDefault(); submitOrder(e.target, root); });
     } };
   };
@@ -738,7 +768,7 @@
       if (e.target.closest("[data-close]")) { closePanels(); return; }
       var sk = e.target.closest("[data-skip]"); if (sk) { e.preventDefault(); var m = $("#main"); m.setAttribute("tabindex", "-1"); m.focus(); return; }
       var a = e.target.closest("[data-add]");
-      if (a) { e.preventDefault(); var qi = a.closest("[data-buy]"); addToCart(a.getAttribute("data-add"), qi ? Math.max(1, parseInt($(".qty input", qi).value, 10) || 1) : 1); openPanel("cart"); return; }
+      if (a) { e.preventDefault(); var qi = a.closest("[data-buy]"); addToCart(a.getAttribute("data-add"), qi ? Math.max(1, parseInt($(".qty input", qi).value, 10) || 1) : 1, isPhone()); openPanel("cart"); return; }
       var bn = e.target.closest("[data-buy-now]");
       if (bn) { e.preventDefault(); var qb = bn.closest("[data-buy]"); addToCart(bn.getAttribute("data-buy-now"), qb ? Math.max(1, parseInt($(".qty input", qb).value, 10) || 1) : 1); location.hash = "order"; return; }
       var sl = e.target.closest("[data-slide]"); if (sl) { slide($(".slider-track", sl.closest(".slider")), parseInt(sl.getAttribute("data-slide"), 10)); return; }
@@ -768,22 +798,49 @@
       .then(function (r) { return r.ok; }).catch(function () { return false; });
   }
   function short(label) { return t(label).split(" (")[0]; }
+  // Form errors in Georgian, under each field: shown on send or when a touched field is left wrong, gone as soon as it is fixed
+  function fieldError(el) {
+    var v = el.value.trim();
+    if (el.required && !v) return t(U("errRequired"));
+    if (v && el.type === "tel" && v.replace(/\D/g, "").length < 9) return t(U("errPhone"));
+    if (v && el.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return t(U("errEmail"));
+    return "";
+  }
+  function showError(el) {
+    var m = fieldError(el), holder = el.closest(".field") || el.parentNode, box = holder.querySelector('.field-error[data-for="' + el.name + '"]');
+    if (!box) { box = document.createElement("small"); box.className = "field-error"; box.setAttribute("data-for", el.name); box.id = uid("err"); el.insertAdjacentElement("afterend", box); }
+    box.textContent = m; box.hidden = !m; el.toggleAttribute("aria-invalid", !!m);
+    if (m) el.setAttribute("aria-describedby", box.id); else el.removeAttribute("aria-describedby");
+    return !m;
+  }
+  function checkForm(f) {
+    var bad = $$("input,textarea", f).filter(function (el) { return el.name && el.type !== "hidden" && el.type !== "radio" && !showError(el); });
+    if (bad.length) { bad[0].focus(); bad[0].scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); }
+    return !bad.length;
+  }
+  function liveCheck(f) {
+    if (!f) return;
+    on(f, "focusout", function (e) { var el = e.target; if (el.matches && el.matches("input,textarea") && el.type !== "radio" && el.value.trim()) showError(el); });
+    on(f, "input", function (e) { var el = e.target; if (el.hasAttribute && el.hasAttribute("aria-invalid")) showError(el); });
+  }
   function submitOrder(f, root) {
     var O = D.pages.order.order, msg = $("#order-msg", root), out = $("#order-result", root);
     msg.textContent = "";
     if (!cart.length) { msg.textContent = t(O.emptyNote); return; }
-    if (!f.checkValidity()) { f.reportValidity(); return; }
+    if (!checkForm(f)) return;
     var st = subtotal(), fee = deliveryFee(st);
     var items = cart.map(function (l) { var p = byId(l.id); return "• " + t(p.name) + " × " + l.qty + " = " + price(p.price * l.qty); }).join("\n");
     var v = function (n) { return (f[n] && f[n].value || "").trim(); };
+    var callVal = function () { var c = $('input[name="callWho"]:checked', f); return c ? c.value : ""; };
     var text = t(O.waIntro) + "\n\n" + items + "\n" + t(U("delivery")) + ": " + (fee ? price(fee) : t(U("free"))) + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
-      short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") +
+      short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("recipientPhone") ? short(O.recipientPhone) + ": " + v("recipientPhone") + "\n" : "") +
+      (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") + short(O.callTitle) + ": " + callVal() + "\n" +
       (v("card") ? short(O.card) + ": " + v("card") + "\n" : "") + "\n" + short(O.name) + ": " + v("name") + "\n" + short(O.phone) + ": " + v("phone") + (v("email") ? "\n" + short(O.email) + ": " + v("email") : "") +
       "\n" + t(O.payment) + ": " + t(O.cash);
     var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
-    netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
+    netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
       .then(function (ok) {
-        sub.hidden = true;
+        sub.hidden = true; sub.style.display = "none";
         out.innerHTML = '<div class="result ' + (ok ? "ok" : "fail") + '">' + sp(ok ? "heart" : "parcel", "", "rose") + '<h3 class="h2">' + br(ok ? O.successTitle : O.failTitle) + "</h3><p>" + tx(ok ? O.successText : O.failText) + "</p>" +
           btn(t(O.whatsapp), wa(text), "btn--wa", ' rel="noopener"') + "</div>";
         if (ok) { cart = []; saveCart(); }
@@ -796,6 +853,8 @@
     applySettings(); pickLang(); loadCart();
     $("#loading").remove();
     chrome(); globalEvents(); route(); headerSolid();
+    if (PREVIEW) document.body.insertAdjacentHTML("beforeend", '<div class="preview-bar" role="status"><span><b>წინასწარი ნახვა.</b><i> აქ ჩანს ადმინ პანელის ყველა ცვლილება, ჯერ არ გამოქვეყნებულიც.</i></span>' +
+      '<a href="/admin/#/collections/publish/entries/publish">გამოქვეყნება</a><a href="' + location.pathname + location.hash + '">გასვლა</a></div>');
   }).catch(function (err) {
     var l = $("#loading"); if (l) l.outerHTML = '<p class="load-error">The site content could not be loaded (' + esc(err.message) + "). Open the site through Netlify or a local web server, not as a file.</p>";
   });

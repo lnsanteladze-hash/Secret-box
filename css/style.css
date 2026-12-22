@@ -846,3 +846,115 @@ p, li { line-height: 1.65; }
   .giant-links a { font-size: 1.6rem; }
   .announce { display: none; } /* on phones the bar would be empty: the social links are in the footer */
 }
+
+/* 13. Easier shopping ----------------------------------------------------------------------------
+   Delivery promise, Georgian form errors, bigger touch targets, a buy bar on phones,
+   a still seal instead of the spinning sticker, and a few phone-only simplifications. */
+
+/* the delivery promise next to the price and in the order form */
+.ship-note, .field-hint { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: .95rem; font-weight: 700; color: var(--k-bodyText, var(--ink)); }
+.ship-note svg, .field-hint svg { width: 22px; height: 22px; flex: none; color: var(--k-accentText, var(--plum)); }
+.ship-note { padding: 10px 16px; border-radius: var(--pill); background: var(--k-chipBg, var(--cream)); width: fit-content; max-width: 100%; }
+.field-hint { margin: 0; font-weight: 600; color: var(--muted); }
+
+/* the smallest texts are at least 14px */
+.note { font-size: .9rem; }
+.crumbs { font-size: .9rem; }
+.line-item .remove { font-size: .9rem; padding: 12px 0; margin-top: 0; min-height: 44px; }
+.cart-count { min-width: 22px; height: 22px; font-size: .8rem; }
+
+/* fingers: every tap target at least 44 px */
+.qty { height: 48px; }
+.qty button { width: 44px; }
+.qty--sm { height: 44px; } .qty--sm button { width: 44px; } .qty--sm input { width: 32px; }
+
+/* order form: optional tags, the "who do we call" choice, errors in Georgian */
+.opt { font-style: normal; font-weight: 600; font-size: .8em; color: var(--muted); margin-left: 8px; }
+.h3 .opt { font-family: var(--font-body); font-size: .55em; vertical-align: middle; }
+.choice { border: 0; padding: 0; margin: 4px 0 0; display: grid; gap: 10px; }
+.choice legend { font-weight: 800; font-size: .9rem; margin-bottom: 10px; padding: 0; }
+.radio { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--k-inputBorder, rgba(61, 18, 48, .25)); background: var(--k-inputBg, var(--white)); cursor: pointer; font-weight: 700; }
+.radio input { width: 20px; height: 20px; accent-color: var(--k-buttonBg, var(--plum)); flex: none; }
+.radio:has(input:checked) { border-color: var(--k-buttonBg, var(--plum)); }
+.field-error { display: block; margin-top: 6px; font-size: .9rem; font-weight: 700; color: #b3261e; }
+.field-error[hidden] { display: none; }
+.field-error::before { content: "! "; }
+.field-dark + .field-error { color: #ffb4ab; }
+.input[aria-invalid] { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179, 38, 30, .15); }
+
+/* sample reviews say so */
+.sample-tag { position: absolute; top: 14px; right: 14px; padding: 4px 10px; border-radius: var(--pill); background: rgba(255, 255, 255, .75); color: var(--plum); font-size: .8rem; font-weight: 800; }
+.quote-card { position: relative; }
+
+/* the cart line that was just added glows once */
+.line-item.just-added { animation: added 1.2s var(--ease); }
+@keyframes added { 0% { background: rgba(255, 214, 120, .55); } 100% { background: transparent; } }
+
+/* the hero sticker: a still, stamped seal with a little tilt */
+.hero-sticker { background: none; box-shadow: none; transform: rotate(-10deg); filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .28)); transition: transform .5s var(--ease); }
+.hero-sticker:hover { transform: rotate(-4deg) scale(1.03); }
+.hero-sticker .ring { inset: 0; width: 100%; height: 100%; animation: none; }
+.hero-sticker .seal { fill: var(--k-ringSticker, var(--gold)); }
+.hero-sticker .seal-line { fill: none; stroke: var(--k-ringText, var(--plum-deep)); stroke-width: .8; stroke-dasharray: 2.2 2.6; opacity: .55; }
+.hero-sticker .seal-in { fill: var(--k-cream, var(--cream)); opacity: .9; }
+.hero-sticker .ring text { font-size: 8.6px; letter-spacing: .2px; }
+.hero-sticker .mini { width: 40%; position: relative; z-index: 1; }
+
+/* the gifts-into-the-box animation needs about half the scrolling it used to */
+.reveal-band { height: 185vh; }
+
+/* breadcrumbs: the full path on bigger screens, one "back" link on phones */
+.crumb-back { display: none; }
+.crumb-back svg { width: 16px; height: 16px; }
+
+/* buy bar: phones only, appears once the main button has scrolled away */
+.buy-bar { display: none; }
+
+/* Boxes page: only the filter buttons in the toolbar */
+.toolbar { justify-content: flex-start; }
+
+/* preview mode banner (only with ?preview=1) */
+.preview-bar { position: fixed; z-index: 200; left: 12px; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; border-radius: 16px; background: #1d1b20; color: #fff; font-size: .9rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.preview-bar span { flex: 1 1 260px; }
+.preview-bar i { font-style: normal; }
+.preview-bar a { padding: 8px 14px; border-radius: var(--pill); background: #ffd978; color: #1d1b20; font-weight: 800; min-height: 40px; display: inline-flex; align-items: center; }
+.preview-bar a + a { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .4); }
+
+@media (max-width: 767px) {
+  .reveal-band { height: 160vh; }
+
+  /* the three words under the ribbon all look tappable on phones */
+  .who li a { color: var(--k-whoActive, var(--plum)); }
+  .who li a::after { opacity: 1; transform: none; }
+  .who li:not(.on) a { opacity: .78; }
+
+  /* breadcrumbs become one short back link */
+  .crumbs { display: none; }
+  .crumb-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--pill); background: var(--k-crumbsBg, var(--cream)); color: var(--k-crumbsText, var(--plum)); font-weight: 800; font-size: .95rem; }
+
+  /* product cards: name and price first, then the button */
+  .card { display: flex; flex-direction: column; }
+  .card .media-wrap { display: contents; }
+  .card .media { order: 0; }
+  .card .card-body { order: 1; padding-bottom: 4px; }
+  .card .card-actions { order: 2; margin-top: 14px; }
+
+  /* box page: price and button stay at the bottom of the screen */
+  .buy-bar { display: flex; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--k-headerBg, var(--white)); box-shadow: 0 -8px 24px rgba(61, 18, 48, .14);
+    transform: translateY(110%); transition: transform .3s var(--ease); }
+  .buy-bar.on { transform: none; }
+  .buy-bar b { display: block; font-size: .9rem; line-height: 1.25; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .buy-bar .price { font-size: 1.05rem; }
+  .buy-bar .btn { min-height: 48px; padding: 0 22px; }
+  body.has-buy-bar .site-footer { padding-bottom: 80px; }
+  body.has-buy-bar .toast { bottom: 88px; }
+
+  /* the preview banner: small on phones, above the buy bar */
+  .preview-bar { left: 8px; right: 8px; bottom: 8px; padding: 8px 10px; gap: 8px; font-size: .85rem; flex-wrap: nowrap; }
+  .preview-bar i { display: none; }
+  .preview-bar span { flex: 1 1 auto; }
+  .preview-bar a { padding: 6px 12px; min-height: 36px; font-size: .85rem; }
+  body.has-buy-bar .preview-bar { bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .buy-bar, .hero-sticker { transition: none; } .line-item.just-added { animation: none; } }

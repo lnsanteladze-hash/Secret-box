@@ -3,18 +3,44 @@ backend:
   name: git-gateway
   branch: main
   commit_messages:
+    create: Create {{slug}} from the admin panel
     update: Update {{slug}} from the admin panel
-    uploadMedia: Upload {{path}}
+    delete: Delete {{slug}} from the admin panel
+    uploadMedia: Upload {{path}} from the admin panel
+    deleteMedia: Delete {{path}} from the admin panel
 local_backend: true
 site_url: /
-display_url: /
+display_url: https://secret-box-7sz3.netlify.app/?preview=1
 logo_url: /admin/logo.svg
 media_folder: images/uploads
 public_folder: /images/uploads
 publish_mode: simple
 collections:
+- name: publish
+  label: 🚀 Preview & publish
+  editor:
+    preview: false
+  description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at secret-box-7sz3.netlify.app/?preview=1
+    (or the link at the top right), refresh to see the newest edits. 3) Happy? Open 'Make my changes live', click Now, then Publish. All changes go live together, for one deploy (15 Netlify credits).
+  files:
+  - name: publish
+    label: 🚀 Make my changes live
+    file: content/publish.json
+    description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at secret-box-7sz3.netlify.app/?preview=1
+      (or the link at the top right), refresh to see the newest edits. 3) Happy? Open 'Make my changes live', click Now, then Publish. All changes go live together, for one deploy (15 Netlify credits).
+    fields:
+    - name: publishedAt
+      label: Publish time
+      widget: datetime
+      required: true
+      hint: Click 'Now', then the blue Publish button at the top. The live site updates in about a minute.
+    - name: note
+      label: 'Note for yourself: what changed?'
+      widget: string
+      required: false
 - name: pages
-  label: Pages
+  label: 📄 Pages
+  description: 'Every page is a list of sections: add, remove, drag to reorder, or hide them. Saving here does not change the live site yet. See 🚀 Preview & publish.'
   editor:
     preview: false
   files:
@@ -1304,48 +1330,6 @@ collections:
           label: Pair
           widget: string
           required: false
-    - name: count
-      label: Count text
-      widget: object
-      collapsed: false
-      fields:
-      - name: ka
-        label: Count text
-        widget: string
-        required: false
-      hint: '{n} = number of boxes.'
-    - name: sort
-      label: Sort menu
-      widget: object
-      collapsed: true
-      fields:
-      - name: featured
-        label: Featured
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Featured
-          widget: string
-          required: false
-      - name: low
-        label: Low
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Low
-          widget: string
-          required: false
-      - name: high
-        label: High
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: High
-          widget: string
-          required: false
     - *id006
   - name: box
     label: Single box page
@@ -1533,6 +1517,15 @@ collections:
           label: Address
           widget: string
           required: false
+      - name: recipientPhone
+        label: Recipient phone
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Recipient phone
+          widget: string
+          required: false
       - name: date
         label: Date
         widget: object
@@ -1540,6 +1533,33 @@ collections:
         fields:
         - name: ka
           label: Date
+          widget: string
+          required: false
+      - name: callTitle
+        label: Call title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Call title
+          widget: string
+          required: false
+      - name: callMe
+        label: Call me
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Call me
+          widget: string
+          required: false
+      - name: callRecipient
+        label: Call recipient
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Call recipient
           widget: string
           required: false
       - name: you
@@ -1801,7 +1821,8 @@ collections:
           hint: '{price} = delivery price. A new line in the box = a new line on the site.'
         summary: '{{fields.h.ka}}'
 - name: shop
-  label: Shop
+  label: 🎁 Boxes, reviews & questions
+  description: Boxes and prices, customer reviews and the questions page.
   editor:
     preview: false
   files:
@@ -1924,7 +1945,7 @@ collections:
       summary: '{{fields.name.ka}} — {{fields.price}} ₾'
       hint: Add a new box, remove one, or drag to change the order.
   - name: occasions
-    label: Occasions
+    label: Occasions (only used by an Occasions section)
     file: content/occasions.json
     fields:
     - name: occasions
@@ -2078,10 +2099,356 @@ collections:
         summary: '{{fields.q.ka}}'
       summary: '{{fields.group.ka}}'
 - name: settings
-  label: Settings
+  label: ⚙️ Settings
+  description: Contacts, delivery, menu, colours, pictures and small texts.
   editor:
     preview: false
   files:
+  - name: settings
+    label: Menu, contacts & delivery
+    file: content/settings.json
+    fields:
+    - name: brand
+      label: Brand
+      widget: object
+      collapsed: true
+      fields:
+      - name: name
+        label: Shop name
+        widget: string
+        required: false
+      - name: handle
+        label: Social handle
+        widget: string
+        required: false
+      - name: tagline
+        label: Tagline (browser tab)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Tagline (browser tab)
+          widget: string
+          required: false
+    - name: seo
+      label: Google description
+      widget: object
+      collapsed: true
+      fields:
+      - name: description
+        label: Short description for search results
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Short description for search results
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+    - name: settings
+      label: Shop settings
+      widget: object
+      collapsed: true
+      fields:
+      - name: currency
+        label: Currency sign
+        widget: string
+        required: false
+      - name: deliveryPrice
+        label: Delivery price (₾)
+        widget: number
+        value_type: float
+        min: 0
+      - name: freeDeliveryFrom
+        label: Free delivery from (₾)
+        widget: number
+        value_type: float
+        min: 0
+        hint: 0 = never free.
+      - name: deliveryTime
+        label: Delivery time (as shown)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Delivery time (as shown)
+          widget: string
+          required: false
+        hint: Shown next to the price and in the order form wherever a text uses {time}, e.g. 'დაახლოებით 2 დღეში'.
+      - name: deliveryDays
+        label: 'Earliest delivery: days after ordering'
+        widget: number
+        value_type: float
+        min: 0
+        hint: The order form calendar starts this many days after today. 0 = same day.
+      - name: showPlaceholderNotes
+        label: Show 'placeholder' notes
+        widget: boolean
+        required: false
+        default: false
+        hint: Switch off once real prices, photos and reviews are in.
+    - name: contact
+      label: Contacts & social links
+      widget: object
+      collapsed: true
+      fields:
+      - name: whatsapp
+        label: WhatsApp number
+        widget: string
+        required: false
+        hint: Digits only, with country code, e.g. 9955XXXXXXXX.
+      - name: phone
+        label: Phone (as shown)
+        widget: string
+        required: false
+      - name: email
+        label: Email (as shown)
+        widget: string
+        required: false
+      - name: orderEmail
+        label: Order email (note)
+        widget: string
+        required: false
+        hint: 'Orders are emailed by Netlify: set this address in Netlify → Forms → Form notifications.'
+      - name: instagram
+        label: Instagram link
+        widget: string
+        required: false
+      - name: tiktok
+        label: TikTok link
+        widget: string
+        required: false
+      - name: facebook
+        label: Facebook link
+        widget: string
+        required: false
+      - name: city
+        label: City
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: City
+          widget: string
+          required: false
+      - name: hours
+        label: Opening hours
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Opening hours
+          widget: string
+          required: false
+    - name: menu
+      label: Main menu
+      widget: list
+      collapsed: true
+      fields:
+      - name: label
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Text
+          widget: string
+          required: false
+      - name: link
+        label: Link
+        widget: string
+        required: false
+        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+      - name: dropdown
+        label: Drop-down panel
+        widget: select
+        options:
+        - none
+        - boxes
+        - occasions
+        default: none
+      summary: '{{fields.label.ka}}'
+      hint: Add, remove or drag menu items.
+    - name: menuExtras
+      label: Menu drop-down texts
+      widget: object
+      collapsed: true
+      fields:
+      - name: boxesMenuTitle
+        label: Boxes panel title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Boxes panel title
+          widget: string
+          required: false
+      - name: occasionsMenuTitle
+        label: Occasions panel title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Occasions panel title
+          widget: string
+          required: false
+      - name: promo
+        label: Promo card text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Promo card text
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: promoButton
+        label: Promo card button
+        widget: object
+        collapsed: false
+        fields:
+        - name: label
+          label: Button text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: Button text
+            widget: string
+            required: false
+          hint: Leave empty to hide the button.
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+    - name: usp
+      label: Three promises (dark band)
+      widget: list
+      collapsed: true
+      fields:
+      - name: icon
+        label: Icon
+        widget: select
+        options: *id005
+        default: heart
+      - name: title
+        label: Title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Title
+          widget: string
+          required: false
+      - name: text
+        label: Text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Text
+          widget: text
+          required: false
+        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+      summary: '{{fields.title.ka}}'
+    - name: footer
+      label: Footer
+      widget: object
+      collapsed: true
+      fields:
+      - name: text
+        label: Text under the logo
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Text under the logo
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: orderTitle
+        label: WhatsApp column title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: WhatsApp column title
+          widget: string
+          required: false
+      - name: orderText
+        label: WhatsApp column text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: WhatsApp column text
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: sayHi
+        label: WhatsApp button
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: WhatsApp button
+          widget: string
+          required: false
+      - name: links
+        label: Big links
+        widget: list
+        collapsed: true
+        fields:
+        - name: label
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: Text
+            widget: string
+            required: false
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        summary: '{{fields.label.ka}}'
+      - name: smallLinks
+        label: Small links (bottom)
+        widget: list
+        collapsed: true
+        fields:
+        - name: label
+          label: Text
+          widget: object
+          collapsed: false
+          fields:
+          - name: ka
+            label: Text
+            widget: string
+            required: false
+        - name: link
+          label: Link
+          widget: string
+          required: false
+          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
+        summary: '{{fields.label.ka}}'
+      - name: rights
+        label: Copyright line
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Copyright line
+          widget: string
+          required: false
+      - name: showBigName
+        label: Show the giant shop name
+        widget: boolean
+        required: false
+        default: true
   - name: design
     label: 'Design: colours, fonts & pictures'
     file: content/design.json
@@ -2974,335 +3341,6 @@ collections:
           required: false
           choose_url: true
           hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
-  - name: settings
-    label: Menu, contacts & delivery
-    file: content/settings.json
-    fields:
-    - name: brand
-      label: Brand
-      widget: object
-      collapsed: true
-      fields:
-      - name: name
-        label: Shop name
-        widget: string
-        required: false
-      - name: handle
-        label: Social handle
-        widget: string
-        required: false
-      - name: tagline
-        label: Tagline (browser tab)
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Tagline (browser tab)
-          widget: string
-          required: false
-    - name: seo
-      label: Google description
-      widget: object
-      collapsed: true
-      fields:
-      - name: description
-        label: Short description for search results
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Short description for search results
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
-    - name: settings
-      label: Shop settings
-      widget: object
-      collapsed: true
-      fields:
-      - name: currency
-        label: Currency sign
-        widget: string
-        required: false
-      - name: deliveryPrice
-        label: Delivery price (₾)
-        widget: number
-        value_type: float
-        min: 0
-      - name: freeDeliveryFrom
-        label: Free delivery from (₾)
-        widget: number
-        value_type: float
-        min: 0
-        hint: 0 = never free.
-      - name: showPlaceholderNotes
-        label: Show 'placeholder' notes
-        widget: boolean
-        required: false
-        default: false
-        hint: Switch off once real prices, photos and reviews are in.
-    - name: contact
-      label: Contacts & social links
-      widget: object
-      collapsed: true
-      fields:
-      - name: whatsapp
-        label: WhatsApp number
-        widget: string
-        required: false
-        hint: Digits only, with country code, e.g. 9955XXXXXXXX.
-      - name: phone
-        label: Phone (as shown)
-        widget: string
-        required: false
-      - name: email
-        label: Email (as shown)
-        widget: string
-        required: false
-      - name: orderEmail
-        label: Order email (note)
-        widget: string
-        required: false
-        hint: 'Orders are emailed by Netlify: set this address in Netlify → Forms → Form notifications.'
-      - name: instagram
-        label: Instagram link
-        widget: string
-        required: false
-      - name: tiktok
-        label: TikTok link
-        widget: string
-        required: false
-      - name: facebook
-        label: Facebook link
-        widget: string
-        required: false
-      - name: city
-        label: City
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: City
-          widget: string
-          required: false
-      - name: hours
-        label: Opening hours
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Opening hours
-          widget: string
-          required: false
-    - name: menu
-      label: Main menu
-      widget: list
-      collapsed: true
-      fields:
-      - name: label
-        label: Text
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Text
-          widget: string
-          required: false
-      - name: link
-        label: Link
-        widget: string
-        required: false
-        hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
-      - name: dropdown
-        label: Drop-down panel
-        widget: select
-        options:
-        - none
-        - boxes
-        - occasions
-        default: none
-      summary: '{{fields.label.ka}}'
-      hint: Add, remove or drag menu items.
-    - name: menuExtras
-      label: Menu drop-down texts
-      widget: object
-      collapsed: true
-      fields:
-      - name: boxesMenuTitle
-        label: Boxes panel title
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Boxes panel title
-          widget: string
-          required: false
-      - name: occasionsMenuTitle
-        label: Occasions panel title
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Occasions panel title
-          widget: string
-          required: false
-      - name: promo
-        label: Promo card text
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Promo card text
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
-      - name: promoButton
-        label: Promo card button
-        widget: object
-        collapsed: false
-        fields:
-        - name: label
-          label: Button text
-          widget: object
-          collapsed: false
-          fields:
-          - name: ka
-            label: Button text
-            widget: string
-            required: false
-          hint: Leave empty to hide the button.
-        - name: link
-          label: Link
-          widget: string
-          required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
-    - name: usp
-      label: Three promises (dark band)
-      widget: list
-      collapsed: true
-      fields:
-      - name: icon
-        label: Icon
-        widget: select
-        options: *id005
-        default: heart
-      - name: title
-        label: Title
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Title
-          widget: string
-          required: false
-      - name: text
-        label: Text
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Text
-          widget: text
-          required: false
-        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
-      summary: '{{fields.title.ka}}'
-    - name: footer
-      label: Footer
-      widget: object
-      collapsed: true
-      fields:
-      - name: text
-        label: Text under the logo
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Text under the logo
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
-      - name: orderTitle
-        label: WhatsApp column title
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: WhatsApp column title
-          widget: string
-          required: false
-      - name: orderText
-        label: WhatsApp column text
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: WhatsApp column text
-          widget: text
-          required: false
-        hint: A new line in the box = a new line on the site.
-      - name: sayHi
-        label: WhatsApp button
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: WhatsApp button
-          widget: string
-          required: false
-      - name: links
-        label: Big links
-        widget: list
-        collapsed: true
-        fields:
-        - name: label
-          label: Text
-          widget: object
-          collapsed: false
-          fields:
-          - name: ka
-            label: Text
-            widget: string
-            required: false
-        - name: link
-          label: Link
-          widget: string
-          required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
-        summary: '{{fields.label.ka}}'
-      - name: smallLinks
-        label: Small links (bottom)
-        widget: list
-        collapsed: true
-        fields:
-        - name: label
-          label: Text
-          widget: object
-          collapsed: false
-          fields:
-          - name: ka
-            label: Text
-            widget: string
-            required: false
-        - name: link
-          label: Link
-          widget: string
-          required: false
-          hint: 'Where it goes: a page of the site (#home, #shop, #shop-grandma, #shop-grandpa, #shop-pair, #box-grandma, #faq, #contact, #cart, #order, #page-yourpage) or a full web address (https://…).'
-        summary: '{{fields.label.ka}}'
-      - name: rights
-        label: Copyright line
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Copyright line
-          widget: string
-          required: false
-      - name: showBigName
-        label: Show the giant shop name
-        widget: boolean
-        required: false
-        default: true
   - name: labels
     label: Buttons, page names & small texts
     file: content/labels.json
@@ -3596,6 +3634,51 @@ collections:
         fields:
         - name: ka
           label: Placeholder reviews
+          widget: string
+          required: false
+      - name: optional
+        label: Optional
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Optional
+          widget: string
+          required: false
+      - name: errRequired
+        label: Err required
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Err required
+          widget: string
+          required: false
+      - name: errPhone
+        label: Err phone
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Err phone
+          widget: string
+          required: false
+      - name: errEmail
+        label: Err email
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Err email
+          widget: string
+          required: false
+      - name: sampleTag
+        label: Sample tag
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Sample tag
           widget: string
           required: false
     - name: notFound

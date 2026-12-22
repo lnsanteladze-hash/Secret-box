@@ -15,6 +15,10 @@
     "currency": "₾",
     "deliveryPrice": 10,
     "freeDeliveryFrom": 0,
+    "deliveryTime": {
+      "ka": "დაახლოებით 2 დღეში"
+    },
+    "deliveryDays": 2,
     "showPlaceholderNotes": true
   },
   "contact": {
