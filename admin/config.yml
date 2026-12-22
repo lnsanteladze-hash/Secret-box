@@ -2618,7 +2618,7 @@ collections:
           required: false
           allowInput: true
         - name: navBg
-          label: Menu background
+          label: Menu bar (gold ribbon)
           widget: color
           required: false
           allowInput: true
@@ -2628,7 +2628,12 @@ collections:
           required: false
           allowInput: true
         - name: navHover
-          label: Menu item when pointed at
+          label: Patch behind the word under the mouse
+          widget: color
+          required: false
+          allowInput: true
+        - name: navHoverText
+          label: Word under the mouse
           widget: color
           required: false
           allowInput: true
@@ -2643,12 +2648,12 @@ collections:
           required: false
           allowInput: true
         - name: iconBg
-          label: Round icon buttons
+          label: Cart and menu buttons
           widget: color
           required: false
           allowInput: true
         - name: iconText
-          label: Round icon button icons
+          label: Cart and menu button icons
           widget: color
           required: false
           allowInput: true
