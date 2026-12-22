@@ -2533,7 +2533,7 @@ collections:
           required: false
           allowInput: true
         - name: pageDots
-          label: Dots on the page background
+          label: Dots on the page background (drawn look)
           widget: color
           required: false
           allowInput: true
@@ -2743,22 +2743,22 @@ collections:
           required: false
           allowInput: true
         - name: heroGlow
-          label: Soft glow 1
+          label: Soft glow 1 (drawn style)
           widget: color
           required: false
           allowInput: true
         - name: heroGlow2
-          label: Soft glow 2
+          label: Soft glow 2 (drawn style)
           widget: color
           required: false
           allowInput: true
         - name: ringSticker
-          label: Round spinning sticker
+          label: Round seal
           widget: color
           required: false
           allowInput: true
         - name: ringText
-          label: Sticker text
+          label: Seal text
           widget: color
           required: false
           allowInput: true
@@ -2843,7 +2843,7 @@ collections:
         collapsed: true
         fields:
         - name: cardBg
-          label: Cards and boxes
+          label: Cards (the paper under each box)
           widget: color
           required: false
           allowInput: true
@@ -3047,6 +3047,26 @@ collections:
           widget: color
           required: false
           allowInput: true
+      - name: knit
+        label: Knitted look
+        widget: object
+        collapsed: true
+        fields:
+        - name: paper
+          label: Paper notes (cards held on with red stitches)
+          widget: color
+          required: false
+          allowInput: true
+        - name: borderBg
+          label: Knitted border bands
+          widget: color
+          required: false
+          allowInput: true
+        - name: bandBg
+          label: Gifts-into-the-box band
+          widget: color
+          required: false
+          allowInput: true
       - name: footer
         label: Footer & loading
         widget: object
@@ -3097,11 +3117,25 @@ collections:
         label: Title style
         widget: select
         options:
-        - label: Soft serif (Fraunces)
-          value: serif
-        - label: Rounded sans (same as text)
+        - label: Pixel (knitted)
+          value: pixel
+        - label: Rounded (Google Sans)
+          value: round
+        - label: Plain (same as text)
           value: sans
-        default: serif
+        - label: Serif (Noto Serif Georgian)
+          value: serif
+        default: pixel
+    - name: artStyle
+      label: Pictures
+      widget: select
+      options:
+      - label: Knitted (stitch by stitch)
+        value: knit
+      - label: Drawn (smooth, the first look)
+        value: drawn
+      hint: Knitted also changes backgrounds, borders and cards. Pictures you upload below always replace the knitted or drawn ones.
+      default: knit
     - name: images
       label: Logo, icons & drawings (optional pictures)
       widget: object

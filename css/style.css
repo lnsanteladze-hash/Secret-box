@@ -795,7 +795,7 @@ img.sprite { display: block; width: 100%; height: auto; object-fit: contain; }
 
 /* the area under the curved ribbon shows the next section's background (pattern included), cut to the curve */
 .hero-foot { position: absolute; left: 0; right: 0; bottom: -2px; aspect-ratio: 1440 / 400; z-index: 2; pointer-events: none; background-position: left bottom;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M-80,340 C200,130 560,40 900,112 C1150,166 1330,300 1520,430 L-80,430 Z'/%3E%3C/svg%3E") center bottom / cover no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M-80,340 C200,130 560,40 900,112 C1150,166 1330,300 1520,430 L-80,430 Z'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326 L1520,430 L-80,430 Z'/%3E%3C/svg%3E") center bottom / cover no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 400' preserveAspectRatio='xMidYMax slice'%3E%3Cpath d='M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326 L1520,430 L-80,430 Z'/%3E%3C/svg%3E") center bottom / cover no-repeat; }
 .hero-foot.paper { background-position: left bottom; }
 @media (max-width: 767px) { .hero-foot { aspect-ratio: auto; height: 150px; } }
 .hero + .section { padding-top: clamp(20px, 3vw, 44px); }
@@ -958,3 +958,208 @@ p, li { line-height: 1.65; }
   body.has-buy-bar .preview-bar { bottom: 84px; }
 }
 @media (prefers-reduced-motion: reduce) { .buy-bar, .hero-sticker { transition: none; } .line-item.just-added { animation: none; } }
+
+/* 14. Knitted --------------------------------------------------------------------------------------
+   VOICE  a hand-knitted present from the grandchildren. Everything looks made, not generated:
+          knit-stitch backgrounds, Fair Isle borders, pictures knitted stitch by stitch (images/knit),
+          and cream paper notes held on with four red stitches.
+   COLOUR wool: aubergine and mustard (the Secret Box), cherry, denim, lilac, pink, cream.
+   TYPE   Google Sans for titles, Noto Sans Georgian for text (self-hosted in /fonts). */
+:root.is-knit {
+  --plum: #5C1F49; --plum-deep: #3A142F; --ink: #2B1A26; --cream: #F6EEE2; --white: #FBF5EC;
+  --gold: #E3AE3A; --rose: #EDA5B0; --sage: #8FB2C8; --lilac: #C9B5DE; --butter: #EED78E; --badge: #C8403A;
+  --cherry: #B8393A; --forest: #2D5A42; --denim: #8FB0C6; --teal: #7FB0A8; --navy: #27345C;
+  --font-display: "SB Round", "SB Sans", system-ui, sans-serif;
+  --font-body: "SB Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --knit: url("../images/knit/tex-mid.webp"); --knit-light: url("../images/knit/tex-light.webp"); --knit-size: 160px 140px;
+  --fair-h: 84px; --radius: 10px; --pill: 12px;
+  --bounce: cubic-bezier(.22, .8, .24, 1);
+}
+.is-knit .h0, .is-knit .h2, .is-knit .h3, .is-knit .display, .is-knit .card-title, .is-knit .logo-word, .is-knit .who li a, .is-knit .line-item .name, .is-knit .sum-total, .is-knit .mobile-nav .drawer-body a, .is-knit .mega-tile span { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; font-variation-settings: normal; }
+
+/* wool everywhere: cream knit for light areas, coloured knit for bands */
+.is-knit body, .is-knit .paper, .is-knit .bg-cream, .is-knit .bg-white, .is-knit .who, .is-knit .site-header, .is-knit .site-header.is-solid, .is-knit .drawer, .is-knit .mega {
+  background-color: var(--k-pageBg, var(--cream)); background-image: var(--knit-light); background-size: var(--knit-size); background-blend-mode: multiply; }
+.is-knit .site-header.is-solid { box-shadow: 0 2px 0 color-mix(in srgb, var(--plum) 14%, transparent); }
+.is-knit .hero, .is-knit .bg-plum, .is-knit .bg-deep, .is-knit .site-footer, .is-knit .announce, .is-knit .reveal-band, .is-knit .usp, .is-knit .tone-rose, .is-knit .tone-sage, .is-knit .tone-lilac, .is-knit .tone-butter, .is-knit .tone-gold, .is-knit .card .media, .is-knit .gallery, .is-knit .thumbs button, .is-knit .page-banner, .is-knit .statement-band, .is-knit .ask-card {
+  background-image: var(--knit) !important; background-size: var(--knit-size) !important; background-blend-mode: overlay !important; }
+.is-knit .hero { background-color: var(--k-heroBg, var(--lilac)) !important; color: var(--plum-deep); }
+.is-knit .hero::before { display: none; }
+.is-knit .hero h1, .is-knit .hero .lead { color: var(--k-heroText, var(--plum-deep)); }
+.is-knit .reveal-band { background-color: var(--k-bandBg, var(--denim)); }
+.is-knit .page-banner { background-color: var(--k-bannerBg, var(--plum)) !important; }
+
+/* Fair Isle borders, like the hem of a sweater */
+.is-knit .fair, .is-knit .site-footer::before, .is-knit .usp::before, .is-knit .usp::after, .is-knit .reveal-band::before {
+  content: ""; display: block; height: var(--fair-h); background-color: var(--k-borderBg, var(--plum));
+  background-image: url("../images/knit/border-diamond-cream.webp"), var(--knit); background-repeat: repeat-x, repeat;
+  background-size: auto var(--fair-h), var(--knit-size); background-position: center, 0 0; background-blend-mode: normal, overlay; }
+.is-knit .site-footer { padding-top: 0; }
+.is-knit .site-footer::before { margin-bottom: 64px; background-color: var(--plum-deep); background-image: url("../images/knit/border-key-gold.webp"), var(--knit); }
+.is-knit .usp { padding: 0; } .is-knit .usp > .wrap { padding-top: 56px; padding-bottom: 56px; }
+.is-knit .usp::before, .is-knit .usp::after { background-color: var(--k-borderBg, var(--plum-deep)); }
+.is-knit .reveal-band::before { position: relative; z-index: 2; background-color: var(--forest); }
+.is-knit .usp-border { border: 0 !important; }
+
+/* the curved ribbon: knitted, with a sewn seam along each edge */
+.is-knit .ribbon .rib-knit { mix-blend-mode: overlay; opacity: .9; }
+.is-knit .ribbon .rib-seam { stroke: color-mix(in srgb, var(--plum-deep) 55%, transparent); }
+.is-knit .ribbon .rib-cover { stroke: var(--k-ribbon, var(--gold)); }
+.is-knit .ribbon text { fill: var(--k-ribbonText, var(--plum-deep)); font-family: var(--font-display); font-weight: 700; }
+
+/* knitted pictures: no gloss, no blur, a crisp little shadow like wool on wool */
+.is-knit .sprite.is-knit, .is-knit .hero-stage image, .is-knit .who-set .sprite { filter: drop-shadow(0 6px 0 rgba(43, 26, 38, .16)) !important; }
+.is-knit .c-shadow, .is-knit .c-hi { display: none; }
+
+/* paper notes, pinned with four red stitches (text panels) */
+.is-knit .checker-cell:not(.art), .is-knit .quote-card, .is-knit .form-card, .is-knit .summary, .is-knit .acc, .is-knit .step-card, .is-knit .contact-card, .is-knit .stack-card, .is-knit .occ-card, .is-knit .result, .is-knit .p-info .hints li, .is-knit .line-item, .is-knit .ship-note {
+  --stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14' stroke='%23000' stroke-opacity='.18' stroke-width='5' stroke-linecap='round' transform='translate(1 1.5)'/%3E%3Cpath d='M5 5l14 14' stroke='%23C8403A' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5L5 19' stroke='%23000' stroke-opacity='.18' stroke-width='5' stroke-linecap='round' transform='translate(1 1.5)'/%3E%3Cpath d='M19 5L5 19' stroke='%23C8403A' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-color: var(--k-paper, #FBF4E8) !important; color: var(--ink) !important;
+  background-image: var(--stitch), var(--stitch2), var(--stitch2), var(--stitch),
+    repeating-linear-gradient(0deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat !important;
+  background-size: 22px 22px, 22px 22px, 22px 22px, 22px 22px, auto, auto !important;
+  background-position: 10px 10px, calc(100% - 10px) 10px, 10px calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), 0 0, 0 0 !important;
+  background-blend-mode: normal !important;
+  border-radius: 4px !important; box-shadow: 0 2px 0 rgba(43, 26, 38, .08), 0 10px 24px -14px rgba(43, 26, 38, .45) !important; }
+.is-knit .line-item, .is-knit .ship-note, .is-knit .p-info .hints li { background-image: repeating-linear-gradient(0deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px) !important; background-size: auto !important; background-repeat: repeat !important; }
+.is-knit .checker-cell:not(.art) { padding: 40px 36px !important; }
+.is-knit .checker-cell:not(.art) h3, .is-knit .quote-card blockquote, .is-knit .quote-card .who-name { color: var(--plum-deep) !important; }
+.is-knit .checker-cell.art { border-radius: 4px !important; }
+
+/* cards: the box on a knitted swatch in the box's colour */
+.is-knit .card { background: transparent !important; padding: 0 !important; border-radius: 0 !important; }
+.is-knit .card .media { border-radius: 4px !important; }
+.is-knit .card .media .box-art { width: 80%; }
+.is-knit .card:hover .media .box-art { transform: rotate(-2deg) translateY(-4px); }
+.is-knit .card-body { padding: 18px 6px 0; }
+.is-knit .price { color: var(--cherry) !important; font-family: var(--font-display); font-size: 1.25rem; }
+.is-knit .badge { border-radius: 4px !important; }
+
+/* buttons: knitted labels with a sewn seam */
+.is-knit .btn { border-radius: 10px !important; font-family: var(--font-display); font-weight: 700; outline: 2px dashed color-mix(in srgb, var(--b-fg) 45%, transparent); outline-offset: -7px; }
+.is-knit .btn--light { outline-color: color-mix(in srgb, var(--plum) 40%, transparent); }
+.is-knit .chip { border-radius: 10px !important; }
+.is-knit .chip--gold, .is-knit .hero .chip { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--plum-deep) !important; }
+.is-knit .hero .btn { --b-bg: var(--plum); --b-fg: var(--cream); --b-bd: var(--plum); }
+.is-knit .tag, .is-knit .crumbs, .is-knit .crumb-back, .is-knit .filters-row a, .is-knit .nav-pill, .is-knit .icon-chip, .is-knit .qty, .is-knit .input, .is-knit .select, .is-knit .radio { border-radius: 10px !important; }
+.is-knit .nav-pills, .is-knit .main-nav { border-radius: 12px !important; }
+
+/* the seal on the hero: a knitted badge colour */
+.is-knit .hero-sticker .seal { fill: var(--k-ringSticker, var(--gold)); }
+.is-knit .hero-sticker .seal-in { fill: var(--cream); }
+
+/* who is it for: active word in aubergine, the others in soft wool grey */
+.is-knit .who li a { color: color-mix(in srgb, var(--plum) 28%, var(--cream)); }
+.is-knit .who li.on a { color: var(--plum-deep); }
+
+@media (max-width: 767px) {
+  :root.is-knit { --knit-size: 120px 105px; --fair-h: 63px; }
+  .is-knit .checker-cell:not(.art) { padding: 34px 26px !important; }
+  .is-knit .site-footer::before { margin-bottom: 44px; }
+}
+
+/* knitted: fixes after the first look */
+.is-knit .overlay .site-header:not(.is-solid) .logo { color: var(--k-logoOnDark, var(--plum-deep)); }
+.is-knit .hero-foot { background-color: var(--k-pageBg, var(--cream)) !important; background-image: var(--knit-light) !important; background-size: var(--knit-size) !important; background-blend-mode: multiply !important; }
+.is-knit .usp::after { display: none; }
+/* product cards like the knitted cards: a swatch in the box's colour, then a pinned paper note */
+.is-knit .card .media { background-color: var(--tone) !important; }
+.is-knit .card-body { position: relative; z-index: 1; margin: -26px 14px 0; padding: 24px 18px 22px !important;
+  background-color: var(--k-paper, #FBF4E8);
+  background-image: var(--stitch-a), var(--stitch-b), var(--stitch-b), var(--stitch-a),
+    repeating-linear-gradient(0deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-size: 20px 20px, 20px 20px, 20px 20px, 20px 20px, auto, auto;
+  background-position: 8px 8px, calc(100% - 8px) 8px, 8px calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), 0 0, 0 0;
+  border-radius: 4px; box-shadow: 0 2px 0 rgba(43, 26, 38, .08), 0 10px 24px -14px rgba(43, 26, 38, .45); }
+:root.is-knit {
+  --stitch-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5l14 14' stroke='%23000' stroke-opacity='.18' stroke-width='5' stroke-linecap='round' transform='translate(1 1.5)'/%3E%3Cpath d='M5 5l14 14' stroke='%23C8403A' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --stitch-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5L5 19' stroke='%23000' stroke-opacity='.18' stroke-width='5' stroke-linecap='round' transform='translate(1 1.5)'/%3E%3Cpath d='M19 5L5 19' stroke='%23C8403A' stroke-width='4.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.is-knit .card-sub { color: color-mix(in srgb, var(--ink) 72%, transparent); }
+@media (max-width: 767px) { .is-knit .card .card-actions { margin: 14px 14px 0; } }
+.is-knit .ribbon path.rib-knit, .is-knit .ribbon path.rib-seam, .is-knit .ribbon path.rib-cover { fill: none !important; }
+/* page banners: lilac knit like the home page, so the header reads the same everywhere */
+.is-knit .page-banner { background-color: var(--k-bannerBg, var(--lilac)) !important; color: var(--plum-deep) !important; }
+.is-knit .page-banner .h0, .is-knit .page-banner .lead { color: var(--plum-deep) !important; }
+.is-knit .gallery, .is-knit .thumbs button { background-color: var(--tone) !important; }
+/* short paper strips (questions, cart lines) get the paper but not the corner stitches */
+.is-knit .acc { background-image: repeating-linear-gradient(0deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px) !important;
+  background-size: auto !important; background-repeat: repeat !important; }
+.is-knit .acc[open] { box-shadow: inset 4px 0 0 var(--cherry), 0 2px 0 rgba(43, 26, 38, .08), 0 10px 24px -14px rgba(43, 26, 38, .45) !important; }
+
+/* 15. Calmer knit (second look): near-white page with a whisper of knit, softer bands, pixel titles */
+:root.is-knit {
+  --cream: #FCF9F4; --k-paper: #FBF3E6;
+  --knit: url("../images/knit/tex-mid-18.webp"); --knit-light: url("../images/knit/tex-light-6.webp");
+  --font-display: "SB Pixel", "SB Round", "SB Sans", system-ui, sans-serif;
+}
+.is-knit .h0, .is-knit .h2, .is-knit .h3, .is-knit .display, .is-knit .card-title, .is-knit .logo-word, .is-knit .who li a, .is-knit .line-item .name, .is-knit .sum-total, .is-knit .mobile-nav .drawer-body a, .is-knit .mega-tile span, .is-knit .ribbon text, .is-knit .footer-giant { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; }
+.is-knit .card .media, .is-knit .gallery, .is-knit .thumbs button, .is-knit .tone-rose, .is-knit .tone-sage, .is-knit .tone-lilac, .is-knit .tone-butter, .is-knit .tone-gold { background-image: url("../images/knit/tex-mid-12.webp") !important; }
+/* the heavier pixel titles are wider: a touch smaller so lines break as before */
+:root.is-knit { --h0: clamp(2rem, 3.8vw, 3.6rem); --h2: clamp(1.6rem, 2.5vw, 2.3rem); }
+.is-knit .hero h1 { font-size: clamp(2.1rem, 3.9vw, 3.8rem); }
+.is-knit .display { font-size: clamp(2.1rem, 4.2vw, 4rem); }
+.is-knit .who li a { font-size: clamp(1.9rem, 4.4vw, 4rem); }
+@media (max-width: 767px) { .is-knit .hero h1 { font-size: clamp(1.8rem, 7.8vw, 2.5rem); } .is-knit .who li a { font-size: clamp(1.6rem, 7.4vw, 2.2rem); } }
+.is-knit .checker-cell:not(.art) h3 { padding-right: 56px; }
+
+/* 16. Both looks: fonts are self-hosted for both; the knitted ribbon layers only show in the knitted look */
+:root { --font-display: "SB Round", "SB Sans", system-ui, sans-serif; --font-body: "SB Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ribbon .rib-knit, .ribbon .rib-seam, .ribbon .rib-cover { fill: none !important; }
+html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html:not(.is-knit) .ribbon .rib-cover { display: none; }
+
+/* 17. Knitted look + admin colours: every colour in Settings → Design still drives its part of the page */
+.is-knit body, .is-knit .paper, .is-knit .bg-cream, .is-knit .who, .is-knit .hero-foot {
+  background-color: var(--k-pageBg, var(--cream)) !important; background-image: var(--k-pageImage, var(--knit-light)) !important;
+  background-size: var(--k-pageImageSize, var(--knit-size)) !important; background-blend-mode: multiply !important; }
+.is-knit .bg-white { background-color: var(--k-whiteBg, var(--k-pageBg, var(--cream))) !important; background-image: var(--k-pageImage, var(--knit-light)); background-size: var(--k-pageImageSize, var(--knit-size)); }
+.is-knit .site-header, .is-knit .site-header.is-solid { background-color: var(--k-headerBg, var(--k-pageBg, var(--cream))); }
+.is-knit .overlay .site-header:not(.is-solid) { background-color: transparent; background-image: none; }
+.is-knit .drawer { background-color: var(--k-drawerBg, var(--k-pageBg, var(--cream))); }
+.is-knit .mega { background-color: var(--k-menuPanelBg, var(--k-pageBg, var(--cream))); color: var(--k-menuPanelText, var(--ink)); }
+.is-knit .reveal-band { background-color: var(--k-bandBg, var(--k-whiteBg, var(--denim))); }
+.is-knit .occ-band { background-color: var(--k-wordsBandBg, var(--k-whiteBg, var(--k-pageBg, var(--cream)))) !important; }
+.is-knit .acc { background-color: var(--k-accordionBg, var(--k-paper, #FBF4E8)) !important; color: var(--k-accordionText, var(--ink)) !important; }
+.is-knit .paper .acc, .is-knit .bg-cream .acc { background-color: var(--k-accordionOnCreamBg, var(--k-accordionBg, var(--k-paper, #FBF4E8))) !important; }
+.is-knit .page-banner, .is-knit .page-banner .h0, .is-knit .page-banner .lead { color: var(--k-bannerText, var(--plum-deep)) !important; }
+.is-knit .ship-note { background-color: var(--k-tagBg, var(--k-paper, #FBF4E8)) !important; color: var(--k-tagText, var(--ink)) !important; }
+.is-knit .ship-note svg, .is-knit .field-hint svg { color: var(--k-accent, var(--plum)); }
+.is-knit .field-hint { color: var(--k-muted, var(--muted)); }
+.is-knit .chip--gold, .is-knit .hero .chip { background: var(--k-buttonGoldBg, var(--gold)) !important; border-color: var(--k-buttonGoldBg, var(--gold)) !important; color: var(--k-buttonGoldText, var(--plum-deep)) !important; }
+.is-knit .hero .btn { --b-bg: var(--k-buttonBg, var(--plum)); --b-fg: var(--k-buttonText, var(--cream)); --b-bd: var(--k-buttonBg, var(--plum)); }
+.is-knit .card-body { background-color: var(--k-cardBg, var(--k-paper, #FBF4E8)); }
+.is-knit .bg-white .card .card-body { background-color: var(--k-cardOnWhiteBg, var(--k-cardBg, var(--k-paper, #FBF4E8))); }
+.is-knit .price { color: var(--k-price, var(--cherry)) !important; }
+.is-knit .quote-card blockquote { color: var(--k-reviewText, var(--plum-deep)) !important; }
+.is-knit .who li a { color: var(--k-whoInactive, color-mix(in srgb, var(--plum) 28%, var(--cream))); }
+.is-knit .who li.on a { color: var(--k-whoActive, var(--plum-deep)); }
+.is-knit .hero-sticker .seal-in { fill: var(--cream); }
+.is-knit .site-footer::before { background-color: var(--k-borderBg, var(--k-footerBg, var(--plum-deep))); }
+.is-knit .reveal-band::before { background-color: var(--k-borderBg, var(--forest)); }
+@media (max-width: 767px) { .is-knit .who li a { color: var(--k-whoActive, var(--plum)); } }
+
+/* 18. Fixes from the full look-through (laptop + phone) */
+/* review cards: keep the paper and the four red stitches (the colour-swatch rule must not replace them) */
+.is-knit .quote-card { background-color: var(--k-paper, #FBF4E8) !important;
+  background-image: var(--stitch-a), var(--stitch-b), var(--stitch-b), var(--stitch-a),
+    repeating-linear-gradient(0deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px), repeating-linear-gradient(90deg, rgba(160, 120, 90, .07) 0 1px, transparent 1px 6px) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat !important;
+  background-size: 22px 22px, 22px 22px, 22px 22px, 22px 22px, auto, auto !important;
+  background-position: 10px 10px, calc(100% - 10px) 10px, 10px calc(100% - 10px), calc(100% - 10px) calc(100% - 10px), 0 0, 0 0 !important;
+  background-blend-mode: normal !important; }
+.is-knit .quote-card .sample-tag { top: 12px; right: 40px; }
+/* box page title: two lines, not three */
+.is-knit .p-info .h0 { font-size: clamp(1.9rem, 3.3vw, 3rem) !important; }
+/* contact cards: the email address fits and never breaks in the middle of a word part */
+.is-knit .contact-card .h3 { font-size: clamp(1.25rem, 1.9vw, 1.7rem); overflow-wrap: anywhere; }
+/* order form: fields in one row line up at the bottom even when one label is two lines */
+.is-knit .form-grid { align-items: end; }
+.is-knit .form-grid .field-hint, .is-knit .form-grid .choice { align-self: start; }
+/* prices never break between the number and ₾ */
+.sum-row span:last-child, .price, .line-item .line-total { white-space: nowrap; }
+/* footer name fits the screen */
+.is-knit .footer-giant { font-size: clamp(1.9rem, 7.6vw, 7.4rem); letter-spacing: 0; }
+@media (max-width: 767px) { .is-knit .footer-giant { font-size: 8vw; } .is-knit .footer-giant .logo-mark { width: .8em; height: .8em; } }

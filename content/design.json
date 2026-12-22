@@ -1,16 +1,16 @@
 {
   "palette": {
-    "gold": "#ffebb5",
-    "plumDeep": "#3D1230",
-    "butter": "#FFE2A0",
-    "cream": "#ffffff",
-    "badge": "#D8473F",
-    "ink": "#2B1624",
-    "white": "#faedf8",
-    "sage": "#b5e0f5",
-    "rose": "#F5B5B8",
-    "lilac": "#DCCBF0",
-    "plum": "#5B1F47"
+    "plum": "#5C1F49",
+    "plumDeep": "#3A142F",
+    "ink": "#2B1A26",
+    "cream": "#FCF9F4",
+    "white": "#FBF5EC",
+    "gold": "#E3AE3A",
+    "rose": "#EDA5B0",
+    "sage": "#8FB2C8",
+    "lilac": "#C9B5DE",
+    "butter": "#EED78E",
+    "badge": "#C8403A"
   },
   "details": {
     "buttons": {
@@ -80,8 +80,8 @@
       "whiteBg": "",
       "headings": "",
       "kicker": "",
-      "pageBg": "#ffffff",
-      "pageDots": "#cdc7c7"
+      "pageBg": "",
+      "pageDots": ""
     },
     "motion": {
       "counterBg": "",
@@ -106,6 +106,11 @@
       "ringText": "",
       "ribbon": "",
       "ribbonText": ""
+    },
+    "knit": {
+      "paper": "",
+      "borderBg": "",
+      "bandBg": ""
     },
     "footer": {
       "footerBg": "",
@@ -140,8 +145,9 @@
     }
   },
   "typography": {
-    "headings": "serif"
+    "headings": "pixel"
   },
+  "artStyle": "knit",
   "images": {
     "logo": "",
     "favicon": "",

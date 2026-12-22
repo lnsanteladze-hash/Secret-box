@@ -71,15 +71,19 @@
       var g = det[group] || {};
       Object.keys(g).forEach(function (k) { if (hex.test(g[k] || "")) root.setProperty(k === "muted" ? "--muted" : "--k-" + k, g[k]); });
     });
-    if ((G.typography || {}).headings === "sans") root.setProperty("--font-display", "var(--font-body)");
+    var FONTS = { pixel: '"SB Pixel", "SB Round", "SB Sans", sans-serif', round: '"SB Round", "SB Sans", sans-serif', sans: "var(--font-body)", serif: '"SB Serif", serif' };
+    var hd = (G.typography || {}).headings; hd = FONTS[hd] ? hd : (G.artStyle === "drawn" ? "round" : "pixel");
+    root.setProperty("--font-display", FONTS[hd]);
     var im = G.images || {};
     var bgImg = imgSrc(im.pageBackground);
-    if (bgImg) { root.setProperty("--k-pageImage", cssUrl(im.pageBackground)); root.setProperty("--k-pageImageSize", im.pageBackgroundSize === "cover" ? "cover" : "auto"); }
+    if (bgImg) { root.setProperty("--k-pageImage", cssUrl(upl(im.pageBackground))); root.setProperty("--k-pageImageSize", im.pageBackgroundSize === "cover" ? "cover" : "auto"); }
     var fav = imgSrc(im.favicon); if (fav) { var l = $('link[rel="icon"]'); if (l) l.setAttribute("href", upl(im.favicon)); }
     var logo = imgSrc(im.logo); if (logo) ART.logo = '<img class="logo-img" src="' + logo + '" alt="">';
     var pics = function (o) { var out = {}; Object.keys(o || {}).forEach(function (k) { var v = imgSrc(o[k]); if (v) out[k] = v; }); return out; };
     var icons = pics(im.icons); Object.keys(icons).forEach(function (k) { if (I[k] != null) I[k] = '<img class="ico-img" src="' + icons[k] + '" alt="">'; });
     ART.setCustom({ box: pics(im.box), drawings: pics(im.drawings) });
+    ART.setKnit(G.artStyle === "drawn" ? "" : "images/knit/"); // knitted pictures, unless switched off in Settings → Design
+    document.documentElement.classList.toggle("is-knit", G.artStyle !== "drawn");
   }
   function pickLang() {
     lang = "ka"; // the site is Georgian only
@@ -267,7 +271,13 @@
         '<div class="gifts" aria-hidden="true">' + giftHTML + "</div></div></div>" +
       // under the curved ribbon, the next section's own background (dots and all) continues up to the curve
       (t(b.ribbon) ? '<div class="hero-foot ' + (ctx && ctx.nextBg || "paper") + '" aria-hidden="true"></div><svg class="ribbon" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' +
-        '<path id="' + bid + '" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,300 1520,430" fill="none" style="stroke:var(--gold)" stroke-width="92"/>' +
+        '<defs><pattern id="' + bid + 'k" patternUnits="userSpaceOnUse" width="160" height="140"><image href="images/knit/tex-mid-18.webp" width="160" height="140"/></pattern></defs>' +
+        '<path id="' + bid + '" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326" fill="none" style="stroke:var(--gold)" stroke-width="92"/>' +
+        // knitted texture and two sewn seams along the ribbon's edges
+        '<path class="rib-knit" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326" fill="none" stroke="url(#' + bid + 'k)" stroke-width="92"/>' +
+        '<path class="rib-seam" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326" fill="none" stroke-width="80" stroke-dasharray="14 10"/>' +
+        '<path class="rib-cover" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326" fill="none" stroke-width="73"/>' +
+        '<path class="rib-knit" d="M-80,340 C200,130 560,40 900,112 C1150,166 1330,262 1520,326" fill="none" stroke="url(#' + bid + 'k)" stroke-width="73"/>' +
         '<text dy="16"><textPath href="#' + bid + '" startOffset="0%">' + esc(Array(12).join(t(b.ribbon))) + "</textPath></text></svg>" : "") + "</section>";
   };
 
