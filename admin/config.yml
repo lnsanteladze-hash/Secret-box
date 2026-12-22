@@ -595,6 +595,7 @@ collections:
             widget: select
             options: &id005
             - truck
+            - bankcard
             - cash
             - card
             - box
@@ -1414,7 +1415,7 @@ collections:
           label: Text (when not using the box's text)
           widget: text
           required: false
-        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+        hint: A new line in the box = a new line on the site.
       summary: '{{fields.title.ka}}'
     - *id006
     description: The top of each box page comes from Shop → Boxes & prices. Below it are these sections.
@@ -1658,13 +1659,13 @@ collections:
           label: Payment
           widget: string
           required: false
-      - name: cash
-        label: Cash
+      - name: online
+        label: Online
         widget: object
         collapsed: false
         fields:
         - name: ka
-          label: Cash
+          label: Online
           widget: string
           required: false
       - name: summary
@@ -1851,7 +1852,7 @@ collections:
             label: Text
             widget: text
             required: false
-          hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+          hint: A new line in the box = a new line on the site.
         summary: '{{fields.h.ka}}'
 - name: shop
   label: 🎁 Boxes, reviews & questions
@@ -2157,7 +2158,7 @@ collections:
             label: Answer
             widget: text
             required: false
-          hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+          hint: A new line in the box = a new line on the site.
         summary: '{{fields.q.ka}}'
       summary: '{{fields.group.ka}}'
 - name: settings
@@ -2216,17 +2217,6 @@ collections:
         label: Currency sign
         widget: string
         required: false
-      - name: deliveryPrice
-        label: Delivery price (₾)
-        widget: number
-        value_type: float
-        min: 0
-      - name: freeDeliveryFrom
-        label: Free delivery from (₾)
-        widget: number
-        value_type: float
-        min: 0
-        hint: 0 = never free.
       - name: deliveryTime
         label: Delivery time (as shown)
         widget: object
@@ -2419,7 +2409,7 @@ collections:
           label: Text
           widget: text
           required: false
-        hint: '{price} = delivery price. A new line in the box = a new line on the site.'
+        hint: A new line in the box = a new line on the site.
       summary: '{{fields.title.ka}}'
     - name: footer
       label: Footer
@@ -3367,6 +3357,12 @@ collections:
           required: false
           choose_url: true
           hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
+        - name: bankcard
+          label: Bank card (online payment)
+          widget: image
+          required: false
+          choose_url: true
+          hint: Transparent PNG or SVG, about 96 × 96 px. Leave empty to keep the built-in icon.
         - name: cash
           label: Cash
           widget: image
@@ -3702,7 +3698,7 @@ collections:
           label: Added
           widget: string
           required: false
-        hint: '{price} = delivery price, {name} = box name, {n} = number.'
+        hint: '{name} = box name, {n} = number.'
       - name: menu
         label: Menu
         widget: object
@@ -3757,7 +3753,7 @@ collections:
           label: Delivery note
           widget: string
           required: false
-        hint: '{price} = delivery price, {name} = box name, {n} = number.'
+        hint: '{name} = box name, {n} = number.'
       - name: placeholderPrices
         label: Placeholder prices
         widget: object

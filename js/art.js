@@ -212,6 +212,7 @@
     cash: '<svg viewBox="0 0 24 24"' + st + '><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
     // greeting card: a card with a folded corner and a heart on it
     card: '<svg viewBox="0 0 24 24"' + st + '><path d="M5 4.5h11l3 3V20H5z"/><path d="M16 4.5v3h3"/><path d="M12 16.5s-3.2-1.9-3.2-3.9c0-1.2 1-2 1.9-2 .6 0 1.1.4 1.3.9.2-.5.7-.9 1.3-.9.9 0 1.9.8 1.9 2 0 2-3.2 3.9-3.2 3.9z"/></svg>',
+    bankcard: '<svg viewBox="0 0 24 24"' + st + '><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 15h4"/></svg>',
     box: '<svg viewBox="0 0 24 24"' + st + '><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7C10 3 7 3 7 5s3 2 5 2zM12 7c2-4 5-4 5-2s-3 2-5 2z"/></svg>',
     heart: '<svg viewBox="0 0 24 24"' + st + '><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
     mail: '<svg viewBox="0 0 24 24"' + st + ' stroke-width="1.8"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg>',
