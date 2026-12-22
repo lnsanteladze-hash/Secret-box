@@ -163,12 +163,12 @@
       var out = '<g transform="translate(' + x + " " + y + ") scale(" + k + ')">' + closedBox(knit ? tone : BOX_COLOURS[c] === "plum" ? tone : BOX_COLOURS[c]) + "</g>";
       boxColour = "plum"; return out;
     };
-    if (kind === "grandma") // her gold-rimmed glasses resting on the lid, a ball of yarn with knitting needles at the side
-      return box(0, 46, 1, colour || "red") + place("glasses-gold", 96, 98, 78, -9) + place("needles", 50, 222, 84, -4) + place("yarn-butter", 56, 246, 104, -6) + place("heart", 264, 72, 50, 14);
+    if (kind === "grandma") // her mug on the lid, a ball of yarn with knitting needles at the side
+      return box(0, 46, 1, colour || "red") + place("mug", 94, 88, 76, -6) + place("needles", 50, 222, 84, -4) + place("yarn-butter", 56, 246, 104, -6) + place("heart", 264, 72, 50, 14);
     if (kind === "grandpa") // his winter hat on the lid, a thermos at the side
       return box(0, 46, 1, colour || "forest") + place("hat", 92, 86, 82, -10) + place("thermos", 258, 236, 92, 8) + place("star", 42, 74, 42, -14);
-    if (kind === "both") // two boxes, one for each: her glasses on the big one, his hat on the small one
-      return box(0, 58, .7, colour || "red") + box(118, 118, .6, colour || "forest") + place("glasses-gold", 66, 120, 56, -9) + place("hat", 182, 148, 58, 10) + place("heart", 128, 60, 46, -8) + place("star", 272, 104, 34, 14);
+    if (kind === "both") // two boxes, one for each: her mug on the big one, his hat on the small one
+      return box(0, 58, .7, colour || "red") + box(118, 118, .6, colour || "forest") + place("mug", 66, 96, 54, -6) + place("hat", 182, 148, 58, 10) + place("heart", 128, 60, 46, -8) + place("star", 272, 104, 34, 14);
     return '<g transform="translate(0 46)">' + closedBox(tone) + "</g>" + place("heart", 46, 64, 56, -16) + place("star", 262, 92, 44, 14);
   }
   function boxArt(tone, art, variant, kind, colour) {
