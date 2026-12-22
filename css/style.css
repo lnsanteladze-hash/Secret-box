@@ -1175,14 +1175,14 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 .logo:hover .logo-art { transform: rotate(-2deg) scale(1.03); }
 .logo-art { transition: transform .4s var(--bounce); }
 .site-footer .footer-col .logo-art img { height: 52px; }
-.footer-giant { font-size: 0 !important; margin-top: 44px; }
-.footer-giant img { width: min(100%, 850px); height: auto; display: block; margin: 0 auto; }
+.footer-giant { font-size: 0 !important; margin-top: 28px; padding-bottom: 8px; }
+.footer-giant img { width: min(100%, 300px); height: auto; display: block; margin: 0 auto; }
 .loading img { width: 66px; height: auto; animation: wobble 1.2s ease-in-out infinite; }
 .hero-sticker .mini--padlock { width: 34%; display: grid; place-items: center; }
 .hero-sticker .mini--padlock img { width: 100%; height: auto; display: block; }
 /* the pixel font has no ₾ sign: prices are set in Noto Sans Georgian (brand book) */
 .price, .is-knit .price, .sum-row span:last-child, .line-item .line-total { font-family: var(--font-body) !important; font-weight: 800; font-variation-settings: "wght" 800; }
-@media (max-width: 767px) { .logo-art img { height: 44px; } .site-footer .footer-col .logo-art img { height: 46px; } .footer-giant img { width: 92%; } }
+@media (max-width: 767px) { .logo-art img { height: 44px; } .site-footer .footer-col .logo-art img { height: 46px; } .footer-giant img { width: min(64%, 240px); } }
 
 /* 20. The boxes drop-down closes as soon as something in it (or the menu button) is clicked,
    and opens again only when the pointer comes back to the menu. Keyboard users still open it with Tab. */

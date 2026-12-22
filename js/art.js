@@ -210,7 +210,8 @@
     close: '<svg viewBox="0 0 24 24"' + st + ' stroke-width="2.6"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     truck: '<svg viewBox="0 0 24 24"' + st + '><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
     cash: '<svg viewBox="0 0 24 24"' + st + '><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
-    card: '<svg viewBox="0 0 24 24"' + st + '><path d="M4 7h16v12H4z"/><path d="M4 7l8 6 8-6"/><path d="M15 3.5c1.5-1.5 4-.5 3 1.6L16.5 7"/></svg>',
+    // greeting card: an envelope sealed with a heart
+    card: '<svg viewBox="0 0 24 24"' + st + '><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3.6 7.2l8.4 6.3 8.4-6.3"/><path d="M12 17.2s-2.6-1.5-2.6-3.1c0-1 .8-1.6 1.5-1.6.5 0 .9.3 1.1.7.2-.4.6-.7 1.1-.7.7 0 1.5.6 1.5 1.6 0 1.6-2.6 3.1-2.6 3.1z" fill="currentColor"/></svg>',
     box: '<svg viewBox="0 0 24 24"' + st + '><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13"/><path d="M12 7C10 3 7 3 7 5s3 2 5 2zM12 7c2-4 5-4 5-2s-3 2-5 2z"/></svg>',
     heart: '<svg viewBox="0 0 24 24"' + st + '><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
     mail: '<svg viewBox="0 0 24 24"' + st + ' stroke-width="1.8"><path d="M3 6h18v12H3z"/><path d="m3 7 9 7 9-7"/></svg>',
