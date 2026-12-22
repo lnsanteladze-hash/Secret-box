@@ -2607,26 +2607,6 @@ collections:
           widget: color
           required: false
           allowInput: true
-      - name: announce
-        label: Top announcement bar
-        widget: object
-        collapsed: true
-        fields:
-        - name: announceBg
-          label: Background
-          widget: color
-          required: false
-          allowInput: true
-        - name: announceText
-          label: Text
-          widget: color
-          required: false
-          allowInput: true
-        - name: announceStar
-          label: Stars between messages
-          widget: color
-          required: false
-          allowInput: true
       - name: header
         label: Header & menu
         widget: object

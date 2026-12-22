@@ -1,5 +1,5 @@
 /* ბებო ბაბუ (Bebo Babu) — site script.
-   1. Helpers  2. Content + language  3. Chrome (announcement, header, menus, footer, drawers)
+   1. Helpers  2. Content + language  3. Chrome (header, menus, footer, drawers)
    4. Cart  5. Shared pieces  6. Sections (every page is a list of these, edited in the admin panel)
    7. Pages  8. Router  9. Interactions  10. Orders (email + WhatsApp)
    Every text, price, colour, button and section comes from /content — the files the admin panel edits. */
@@ -135,7 +135,6 @@
 
     $("#top").innerHTML =
       '<a class="sr-only" href="#" data-skip>' + tx(U("skip")) + "</a>" +
-      '<div class="announce"><div class="wrap"><div class="socials">' + socials + "</div></div></div>" +
       '<header class="site-header"><div class="wrap">' +
         '<a class="logo" href="#home" aria-label="' + esc(S.brand.name) + '">' + logoArt() + "</a>" +
         '<nav class="main-nav" aria-label="Main">' + menu + "</nav>" +

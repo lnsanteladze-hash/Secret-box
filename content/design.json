@@ -42,11 +42,6 @@
       "toastBg": "",
       "toastText": ""
     },
-    "announce": {
-      "announceBg": "",
-      "announceText": "",
-      "announceStar": ""
-    },
     "header": {
       "iconHover": "",
       "iconText": "",

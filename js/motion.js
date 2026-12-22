@@ -136,23 +136,67 @@
     c: [["l", 2, 5, .8, "sock", 10], ["l", 88, 7, 1.3, "parcel", -16], ["r", 94, 6, 1.1, "heart", 18], ["r", 18, 4.4, .7, "star", -30]],
     d: [["l", 44, 6.4, 1.2, "bow", 14], ["r", 26, 4.4, .7, "heart", -20], ["l", 84, 4, .6, "star", 30], ["r", 80, 6.8, 1.3, "yarn", -10]]
   };
+  // Each gift sits fully inside the page, near its edge, in a spot where it covers no text, card or button.
+  // It tries its usual height first, then a little higher or lower, then a little smaller; with no free spot it stays hidden.
+  var CONTENT = "h1,h2,h3,h4,p,a,button,img,svg,input,textarea,select,label,li,.card,.quote-card,.social-dot,.chip,.btn,.badge,.checker-cell,.stack-card";
+  function placeFly(b, narrow) {
+    var sec = b.sec, sr = sec.getBoundingClientRect(), W = sr.width, H = sr.height, vw = window.innerWidth / 100;
+    var mx = narrow ? 10 : 18, my = narrow ? 14 : 26, edge = narrow ? 10 : 16;
+    var rects = $$(CONTENT, sec).filter(function (e) { return !e.closest(".fly-layer") && e.getClientRects().length; }).map(function (e) {
+      // text that has not slid in yet sits 36px lower than where it will end up
+      var r = e.getBoundingClientRect(), sh = e.closest(".reveal:not(.in)") ? 36 : 0;
+      return { l: r.left - sr.left - mx, r: r.right - sr.left + mx, t: r.top - sr.top - sh - my, b: r.bottom - sr.top + my };
+    }).filter(function (r) { return r.r - r.l > 2 * mx + 1 && r.b - r.t > 2 * my + 1; });
+    var placed = [], shown = 0, max = narrow ? 2 : 4;
+    var free = function (bx) {
+      for (var k = 0; k < rects.length; k++) { var r = rects[k]; if (!(bx.r <= r.l || bx.l >= r.r || bx.b <= r.t || bx.t >= r.b)) return false; }
+      for (k = 0; k < placed.length; k++) { r = placed[k]; if (!(bx.r <= r.l || bx.l >= r.r || bx.b <= r.t || bx.t >= r.b)) return false; }
+      return true;
+    };
+    b.items.forEach(function (it) {
+      var p = it.p, el = it.el, st = el.style, want = Math.min(p[2] * vw * (narrow ? 2.2 : 1.5), narrow ? 78 : 150);
+      st.left = st.right = st.top = st.bottom = ""; el.hidden = true;
+      if (shown >= max) return;
+      var sizes = [want, want * .82, want * .66], shifts = [0, -.05, .05, -.1, .1, -.16, .16, -.24, .24];
+      for (var a = 0; a < sizes.length; a++) {
+        var size = sizes[a]; if (size < (narrow ? 38 : 48)) break;
+        var pad = size * .2; // room for the gentle wobble and tilt
+        for (var c = 0; c < shifts.length; c++) {
+          var top = Math.max(10 + pad, Math.min(H - size - 10 - pad, (p[1] / 100 + shifts[c]) * H));
+          var left = p[0] === "l" ? edge + pad : W - edge - pad - size;
+          var bx = { l: left - pad, r: left + size + pad, t: top - pad, b: top + size + pad };
+          if (free(bx)) {
+            st.width = size + "px"; st.top = top + "px"; st[p[0] === "l" ? "left" : "right"] = (edge + pad) + "px";
+            el.hidden = false; placed.push(bx); shown++; return;
+          }
+        }
+      }
+    });
+  }
   function buildFly(root, animate) {
     var narrow = window.matchMedia("(max-width: 767px)").matches;
     var built = $$("[data-fly]", root).map(function (sec) {
       var preset = FLY[sec.getAttribute("data-fly")] || FLY.a, layer = document.createElement("div");
       layer.className = "fly-layer"; layer.setAttribute("aria-hidden", "true");
       var items = preset.map(function (p, i) {
-        var el = document.createElement("span"), size = p[2] * (narrow ? 2.4 : 1.5);
+        var el = document.createElement("span");
         el.className = "fly-item";
-        el.style.cssText = "top:" + p[1] + "%;width:" + size + "vw;--r:" + p[5] + "deg;" + (p[0] === "l" ? "left:" : "right:") + (-size * .36) + "vw";
+        el.style.cssText = "--r:" + p[5] + "deg";
         el.innerHTML = '<span class="fly-bob">' + window.ART.sprite(p[4], "", p[4] === "parcel" ? "gold" : "") + "</span>";
-        if (narrow && i % 2) el.hidden = true;
         layer.appendChild(el);
-        return { el: el, bob: el.firstChild, img: el.firstChild.firstChild, side: p[0], depth: p[3] };
+        return { el: el, bob: el.firstChild, img: el.firstChild.firstChild, side: p[0], depth: narrow ? p[3] * .35 : p[3], p: p, i: i };
       });
       sec.classList.add("has-fly"); sec.insertBefore(layer, sec.firstChild);
-      return { sec: sec, items: items };
+      var b = { sec: sec, items: items };
+      placeFly(b, narrow);
+      return b;
     });
+    // keep them in the free space beside the content when the window changes size
+    var replace = function () { var n = window.matchMedia("(max-width: 767px)").matches; built.forEach(function (b) { if (b.sec.isConnected) placeFly(b, n); }); };
+    var again; window.addEventListener("resize", function () { clearTimeout(again); again = setTimeout(replace, 150); });
+    // pictures and fonts can still change the layout after the page appears
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(replace);
+    setTimeout(replace, 900); setTimeout(replace, 2500);
     if (!animate) return;
     var gsap = window.gsap, ST = window.ScrollTrigger, all = [];
     built.forEach(function (b) {
@@ -167,9 +211,9 @@
       if (b.sec.getBoundingClientRect().top < window.innerHeight * .85) enter.progress(1);
       b.items.forEach(function (p) {
         var dir = p.side === "l" ? -1 : 1;
-        gsap.to(p.bob, { y: gsap.utils.random(-14, 14) * p.depth, duration: gsap.utils.random(1.6, 2.6), ease: "sine.inOut", yoyo: true, repeat: -1, delay: gsap.utils.random(0, 1) });
+        gsap.to(p.bob, { y: gsap.utils.random(-6, 6) * p.depth, duration: gsap.utils.random(1.6, 2.6), ease: "sine.inOut", yoyo: true, repeat: -1, delay: gsap.utils.random(0, 1) });
         gsap.to(p.bob, { rotation: gsap.utils.random(8, 16) * dir, duration: gsap.utils.random(1.2, 2), ease: "sine.inOut", yoyo: true, repeat: -1 });
-        gsap.fromTo(p.img, { y: 34 * p.depth }, { y: -34 * p.depth, ease: "none", scrollTrigger: { trigger: b.sec, start: "top bottom", end: "bottom top", scrub: true } });
+        gsap.fromTo(p.img, { y: 12 * p.depth }, { y: -12 * p.depth, ease: "none", scrollTrigger: { trigger: b.sec, start: "top bottom", end: "bottom top", scrub: true } });
         p.img.addEventListener("pointerenter", function () {
           gsap.timeline().to(p.img, { scale: 1.3, rotation: "+=" + dir * 200, duration: .45, ease: "back.out(3)", overwrite: "auto" }).to(p.img, { scale: 1, duration: .8, ease: "elastic.out(1, .35)" });
         });
