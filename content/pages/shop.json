@@ -32,7 +32,6 @@
     },
     {
       "type": "productGrid",
-      "showNote": true,
       "hidden": false
     },
     {

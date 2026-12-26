@@ -1142,11 +1142,6 @@ collections:
         summary: Boxes list with filters
         fields:
         - *id001
-        - name: showNote
-          label: Show the 'placeholder prices' note
-          widget: boolean
-          required: false
-          default: true
       - name: occasionCards
         label: Occasion cards (Occasions page)
         widget: object
@@ -2111,11 +2106,11 @@ collections:
         choose_url: true
         hint: Square, about 200 × 200 px (shown in a circle).
       - name: placeholder
-        label: This is a placeholder
+        label: Sample review (not shown on the site)
         widget: boolean
         required: false
         default: false
-        hint: Switch off once it is a real review.
+        hint: Sample reviews never appear on the website. Switch this off for a real review and it will show.
       summary: '{{fields.name.ka}}'
   - name: faq
     label: Questions & answers
@@ -2233,12 +2228,6 @@ collections:
         value_type: float
         min: 0
         hint: The order form calendar starts this many days after today. 0 = same day.
-      - name: showPlaceholderNotes
-        label: Show 'placeholder' notes
-        widget: boolean
-        required: false
-        default: false
-        hint: Switch off once real prices, photos and reviews are in.
     - name: contact
       label: Contacts & social links
       widget: object
@@ -3754,24 +3743,6 @@ collections:
           widget: string
           required: false
         hint: '{name} = box name, {n} = number.'
-      - name: placeholderPrices
-        label: Placeholder prices
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Placeholder prices
-          widget: string
-          required: false
-      - name: placeholderReviews
-        label: Placeholder reviews
-        widget: object
-        collapsed: false
-        fields:
-        - name: ka
-          label: Placeholder reviews
-          widget: string
-          required: false
       - name: optional
         label: Optional
         widget: object

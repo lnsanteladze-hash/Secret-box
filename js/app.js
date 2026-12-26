@@ -232,7 +232,6 @@
       '<div class="card-actions">' + add + '<a class="chip chip--white" href="#box-' + esc(p.id) + '" aria-label="' + tx(U("details")) + '">' + I.arrow + "</a></div></div>" +
       '<div class="card-body"><h3 class="card-title"><a href="#box-' + esc(p.id) + '">' + tx(p.name) + '</a></h3><div class="card-sub">' + tx(p.short) + "</div>" + priceHTML(p) + "</div></article>";
   }
-  var placeholderNote = function (k, cls) { return D.site.settings.showPlaceholderNotes ? '<p class="note ' + (cls || "") + '">' + tx(U(k)) + "</p>" : ""; };
   var crumbs = function (items) {
     var back = null; items.forEach(function (i) { if (i[1]) back = i; });
     return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#home">' + tx(PN("home")) + "</a>" + items.map(function (i) { return " / " + (i[1] ? '<a href="' + i[1] + '">' + tx(i[0]) + "</a>" : "<span>" + tx(i[0]) + "</span>"); }).join("") + "</nav>" +
@@ -333,7 +332,7 @@
   B.boxes = function (b) {
     var list = D.products.filter(function (p) { return !b.show || b.show === "all" || p.for === b.show; });
     return '<section class="section paper" data-fly="c"><div class="wrap"><div class="intro" style="margin-bottom:44px"><div><p class="kicker reveal">' + tx(b.kicker) + '</p><h2 class="h0 reveal reveal-d1">' + br(b.title) + "</h2></div>" +
-      '<div class="reveal" style="justify-self:end">' + dataBtn(b.button) + '</div></div><div class="grid3">' + list.map(cardHTML).join("") + "</div>" + placeholderNote("placeholderPrices", "center") + "</div></section>";
+      '<div class="reveal" style="justify-self:end">' + dataBtn(b.button) + '</div></div><div class="grid3">' + list.map(cardHTML).join("") + "</div></div></section>";
   };
 
   B.featured = function (b) {
@@ -376,15 +375,15 @@
   };
 
   B.reviews = function (b) {
-    var cards = D.reviews.map(function (r) {
+    // only real reviews are shown: sample reviews (ticked "placeholder" in the admin panel) never appear,
+    // and the whole section stays hidden until there is at least one real review
+    var cards = D.reviews.filter(function (r) { return !r.placeholder; }).map(function (r) {
       var p = byId(r.product), ph = imgSrc(r.photo);
       return '<figure class="quote-card tone-' + tone(r.tone) + (r.placeholder ? " is-placeholder" : "") + '">' + (ph ? '<img class="quote-photo" src="' + ph + '" alt="" loading="lazy">' : "") + (r.placeholder ? '<span class="sample-tag">' + tx(U("sampleTag")) + "</span>" : "") + '<div class="stars" aria-hidden="true">★★★★★</div><blockquote>'  + tx(r.quote) + '</blockquote><figcaption class="who-name">' + tx(r.name) + "</figcaption>" +
         (p ? '<a class="mini" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><span class="th">' + media(p, 0) + "</span>" + tx(p.name) + "</a>" : "") + "</figure>";
     }).join("");
     if (!cards) return "";
-    var hasPh = D.reviews.some(function (r) { return r.placeholder; });
     return '<section class="section bg-cream" data-fly="c"><div class="wrap"><h2 class="h0 center reveal">' + br(b.title) + "</h2>" +
-      (hasPh ? placeholderNote("placeholderReviews", "center") : "") +
       '<div class="slider" style="margin-top:48px"><div class="slider-track" tabindex="0">' + cards + "</div>" +
       '<div class="slider-nav"><button class="chip chip--cream" type="button" data-slide="-1" aria-label="' + tx(U("previous")) + '">' + I.left + '</button><button class="chip" type="button" data-slide="1" aria-label="' + tx(U("next")) + '">' + I.right + "</button></div></div></div></section>";
   };
@@ -422,7 +421,7 @@
       grid.innerHTML = D.products.filter(function (p) { return filter === "all" || p.for === filter; }).map(cardHTML).join("");
     });
     return '<section class="paper" style="padding-bottom:var(--section-y)"><div class="wrap"><div class="toolbar"><div class="filters-row">' + tabs + "</div></div>" +
-      '<div class="grid3" data-shop-grid></div>' + (b.showNote === false ? "" : placeholderNote("placeholderPrices", "center")) + "</div></section>";
+      '<div class="grid3" data-shop-grid></div>' + "</div></section>";
   };
 
   B.how = function (b) {

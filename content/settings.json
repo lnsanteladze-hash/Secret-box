@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "ბებო ბაბუ",
-    "handle": "@secretgiftbox",
+    "handle": "@secretbebobabu",
     "tagline": {
       "ka": "საიდუმლო ყუთები ბებიასა და ბაბუასთვის"
     }
@@ -16,17 +16,16 @@
     "deliveryTime": {
       "ka": "დაახლოებით 2 დღეში"
     },
-    "deliveryDays": 2,
-    "showPlaceholderNotes": true
+    "deliveryDays": 2
   },
   "contact": {
-    "whatsapp": "995000000000",
-    "phone": "+995 000 00 00 00",
-    "email": "your-email@example.com",
-    "orderEmail": "your-email@example.com",
-    "instagram": "https://www.instagram.com/",
-    "tiktok": "https://www.tiktok.com/",
-    "facebook": "https://www.facebook.com/",
+    "whatsapp": "995544401819",
+    "phone": "+995 544 40 18 19",
+    "email": "hello.bebobabu@gmail.com",
+    "orderEmail": "hello.bebobabu@gmail.com",
+    "instagram": "https://www.instagram.com/secretbebobabu/",
+    "tiktok": "https://www.tiktok.com/@secretbebobabu",
+    "facebook": "https://www.facebook.com/1518174448047789",
     "city": {
       "ka": "თბილისი"
     },
