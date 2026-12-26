@@ -10,7 +10,7 @@ backend:
     deleteMedia: Delete {{path}} from the admin panel
 local_backend: true
 site_url: /
-display_url: https://secret-box-7sz3.netlify.app/?preview=1
+display_url: https://bebobabu.ge/?preview=1
 logo_url: /images/brand/padlock.webp
 media_folder: images/uploads
 public_folder: /images/uploads
@@ -20,13 +20,13 @@ collections:
   label: 🚀 Preview & publish
   editor:
     preview: false
-  description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at secret-box-7sz3.netlify.app/?preview=1
+  description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at bebobabu.ge/?preview=1
     (or the link at the top right), refresh to see the newest edits. 3) Happy? Open 'Make my changes live', click Now, then Publish. All changes go live together, for one deploy (15 Netlify credits).
   files:
   - name: publish
     label: 🚀 Make my changes live
     file: content/publish.json
-    description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at secret-box-7sz3.netlify.app/?preview=1
+    description: Your edits are saved as you publish them in the admin panel, but the live site only changes when you come here. 1) Edit and Publish as usual, as many times as you like (free). 2) Check everything at bebobabu.ge/?preview=1
       (or the link at the top right), refresh to see the newest edits. 3) Happy? Open 'Make my changes live', click Now, then Publish. All changes go live together, for one deploy (15 Netlify credits).
     fields:
     - name: publishedAt
