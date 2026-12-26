@@ -584,6 +584,7 @@
         '<p class="ship-note">' + I.truck + "<span>" + tx(U("deliveryNote")) + '</span></p><p class="desc">' + tx(p.desc) + '</p><span class="field-label">' + tx(Bx.hintsTitle) + "</span>" + buyBlock(p) +
         '<p class="note">' + tx(Bx.cardNote) + '</p><div class="accordion">' + acc + "</div></div></div></div></section>" + sections(Bx.sections, ctx) +
       (p.soldOut ? "" : '<div class="buy-bar" aria-hidden="true"><div><b>' + tx(p.name) + "</b>" + priceHTML(p) + "</div>" + btn(t(U("addToCart")), null, "", ' data-add="' + esc(p.id) + '" tabindex="-1"') + "</div>");
+    html = html.split("{who}").join({ grandma: "ბებოს", grandpa: "ბაბუს", pair: "ბებოსა და ბაბუს" }[p.for] || "ბებოს"); // {who} in box-page texts = this box's grandma/grandpa
     return { title: t(p.name) + " | " + D.site.brand.name, html: html, init: function (root) {
       var g = $(".pdp-gallery [data-gallery]", root);
       $$(".thumbs button", root).forEach(function (b) { on(b, "click", function () { galleryGo(g, +b.getAttribute("data-to")); }); });
