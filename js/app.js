@@ -375,9 +375,8 @@
   };
 
   B.reviews = function (b) {
-    // only real reviews are shown: sample reviews (ticked "placeholder" in the admin panel) never appear,
-    // and the whole section stays hidden until there is at least one real review
-    var cards = D.reviews.filter(function (r) { return !r.placeholder; }).map(function (r) {
+    // sample reviews (ticked "placeholder" in the admin panel) carry a small "ნიმუში" tag on the card
+    var cards = D.reviews.map(function (r) {
       var p = byId(r.product), ph = imgSrc(r.photo);
       return '<figure class="quote-card tone-' + tone(r.tone) + (r.placeholder ? " is-placeholder" : "") + '">' + (ph ? '<img class="quote-photo" src="' + ph + '" alt="" loading="lazy">' : "") + (r.placeholder ? '<span class="sample-tag">' + tx(U("sampleTag")) + "</span>" : "") + '<div class="stars" aria-hidden="true">★★★★★</div><blockquote>'  + tx(r.quote) + '</blockquote><figcaption class="who-name">' + tx(r.name) + "</figcaption>" +
         (p ? '<a class="mini" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><span class="th">' + media(p, 0) + "</span>" + tx(p.name) + "</a>" : "") + "</figure>";
@@ -704,10 +703,17 @@
     renderCart();
     interactions(main);
     tightenSections(main);
+    externalLinks(document);
     if (window.MOTION) cleanups.push(window.MOTION.mount(main, r.name));
   }
   // Two sections in a row with the same background would each add their full spacing, which leaves a big empty
   // gap between them. The second one then starts with a shorter top spacing.
+  // links to other websites (Instagram, TikTok, Facebook, WhatsApp...) open in a new tab, so the shop stays open
+  function externalLinks(root) {
+    $$('a[href^="http"]', root).forEach(function (a) {
+      if (a.hostname && a.hostname !== location.hostname) { a.target = "_blank"; a.rel = "noopener"; }
+    });
+  }
   function tightenSections(main) {
     var secs = $$(":scope > section, :scope > div", main).filter(function (e) { return e.offsetHeight > 0; });
     var look = function (e) { var c = getComputedStyle(e); return c.backgroundColor + "|" + c.backgroundImage; };

@@ -2106,11 +2106,11 @@ collections:
         choose_url: true
         hint: Square, about 200 × 200 px (shown in a circle).
       - name: placeholder
-        label: Sample review (not shown on the site)
+        label: Sample review
         widget: boolean
         required: false
         default: false
-        hint: Sample reviews never appear on the website. Switch this off for a real review and it will show.
+        hint: Shows a small "ნიმუში" tag on the card. Switch it off for a real review.
       summary: '{{fields.name.ka}}'
   - name: faq
     label: Questions & answers
