@@ -5,3 +5,16 @@
 # Netlify skips the build when this command exits with 0.
 [build]
   ignore = "msg=$(git log -1 --pretty=%B); echo \"$msg\" | grep -q 'from the admin panel' && ! echo \"$msg\" | grep -q '^Update publish from the admin panel'"
+
+# The old Netlify address forwards to the real one, keeping the page you asked for.
+[[redirects]]
+  from = "https://secret-box-7sz3.netlify.app/*"
+  to = "https://bebobabu.ge/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://secret-box-7sz3.netlify.app/*"
+  to = "https://bebobabu.ge/:splat"
+  status = 301
+  force = true
