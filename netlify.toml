@@ -4,6 +4,8 @@
 #   - a code change is pushed (any commit that was not made by the admin panel).
 # Netlify skips the build when this command exits with 0.
 [build]
+  # Writes a plain-text copy of the shop into index.html for Google and AI search (scripts/prerender.py).
+  command = "python3 scripts/prerender.py"
   ignore = "msg=$(git log -1 --pretty=%B); echo \"$msg\" | grep -q 'from the admin panel' && ! echo \"$msg\" | grep -q '^Update publish from the admin panel'"
 
 # The old Netlify address forwards to the real one, keeping the page you asked for.
