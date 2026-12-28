@@ -1,5 +1,5 @@
 // Starts a card payment: prices are taken from the shop's own product list, never from the browser.
-import { token, site, json } from "./_bog.mjs";
+import { token, site, json } from "../lib/bog.mjs";
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
   try {

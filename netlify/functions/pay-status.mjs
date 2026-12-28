@@ -1,5 +1,5 @@
 // Tells the thank-you page whether a payment went through (asks the bank, does not trust the browser).
-import { details, json } from "./_bog.mjs";
+import { details, json } from "../lib/bog.mjs";
 export default async (req) => {
   const id = new URL(req.url).searchParams.get("id") || "";
   if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) return json({ error: "bad id" }, 400);
