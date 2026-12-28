@@ -376,7 +376,8 @@
 
   B.reviews = function (b) {
     // sample reviews (ticked "placeholder" in the admin panel) carry a small "ნიმუში" tag on the card
-    var cards = D.reviews.map(function (r) {
+    // sample reviews (ticked "placeholder" in the admin panel) are not shown; real ones are
+    var cards = D.reviews.filter(function (r) { return !r.placeholder; }).map(function (r) {
       var p = byId(r.product), ph = imgSrc(r.photo);
       return '<figure class="quote-card tone-' + tone(r.tone) + (r.placeholder ? " is-placeholder" : "") + '">' + (ph ? '<img class="quote-photo" src="' + ph + '" alt="" loading="lazy">' : "") + (r.placeholder ? '<span class="sample-tag">' + tx(U("sampleTag")) + "</span>" : "") + '<div class="stars" aria-hidden="true">★★★★★</div><blockquote>'  + tx(r.quote) + '</blockquote><figcaption class="who-name">' + tx(r.name) + "</figcaption>" +
         (p ? '<a class="mini" href="#box-' + esc(p.id) + '"' + toneStyle(p.tone) + '><span class="th">' + media(p, 0) + "</span>" + tx(p.name) + "</a>" : "") + "</figure>";
@@ -907,6 +908,8 @@
       (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") + short(O.callTitle) + ": " + callVal() + "\n" +
       (v("card") ? short(O.card) + ": " + v("card") + "\n" : "") + "\n" + short(O.name) + ": " + v("name") + "\n" + short(O.phone) + ": " + v("phone") + (v("email") ? "\n" + short(O.email) + ": " + v("email") : "") +
       "\n" + t(O.payment) + ": " + t(O.online || O.cash);
+    // open WhatsApp with the order ready to send to our number (opened right on the tap, so phones allow it)
+    try { window.open(wa(text), "_blank", "noopener"); } catch (e) {}
     var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
     netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
       .then(function (ok) {

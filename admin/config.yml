@@ -2110,7 +2110,7 @@ collections:
         widget: boolean
         required: false
         default: false
-        hint: Shows a small "ნიმუში" tag on the card. Switch it off for a real review.
+        hint: Sample reviews are hidden on the site. Switch it off for a real review to show it.
       summary: '{{fields.name.ka}}'
   - name: faq
     label: Questions & answers
