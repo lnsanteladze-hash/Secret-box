@@ -1762,6 +1762,84 @@ collections:
           label: Wa intro
           widget: string
           required: false
+      - name: payRedirecting
+        label: Pay redirecting
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay redirecting
+          widget: string
+          required: false
+      - name: payCheckingTitle
+        label: Pay checking title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay checking title
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: paidTitle
+        label: Paid title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Paid title
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: paidText
+        label: Paid text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Paid text
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: payPendingText
+        label: Pay pending text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay pending text
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: payFailTitle
+        label: Pay fail title
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay fail title
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: payFailText
+        label: Pay fail text
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay fail text
+          widget: text
+          required: false
+        hint: A new line in the box = a new line on the site.
+      - name: payAgain
+        label: Pay again
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pay again
+          widget: string
+          required: false
   - name: legal
     label: Privacy & terms
     file: content/pages/legal.json
@@ -2233,6 +2311,14 @@ collections:
         value_type: float
         min: 0
         hint: The order form calendar starts this many days after today. 0 = same day.
+      - name: paymentMode
+        label: How customers pay
+        widget: select
+        options:
+        - whatsapp
+        - card
+        hint: whatsapp = the order opens WhatsApp and you agree payment there. card = after the order form the customer pays by card on the Bank of Georgia page.
+        default: whatsapp
     - name: contact
       label: Contacts & social links
       widget: object

@@ -670,6 +670,32 @@
   }
   V.privacy = function () { return legal("privacy"); };
   V.terms = function () { return legal("terms"); };
+  // the customer comes back here from the bank's payment page; we ask the bank (through our function) whether it was paid
+  V.paid = function () {
+    var O = D.pages.order.order;
+    return { title: t(O.payCheckingTitle).replace(/\n/g, " ") + " | " + D.site.brand.name,
+      html: '<section class="section paper"><div class="wrap" style="max-width:640px"><div id="paid-box" class="result">' + sp("parcel", "", "gold") + '<h1 class="h2">' + br(O.payCheckingTitle) + "</h1></div></div></section>",
+      init: function (root) {
+        var box = $("#paid-box", root), saved = {};
+        try { saved = JSON.parse(store.get("bb-pay") || "{}") || {}; } catch (e) {}
+        var show = function (ok, pending) {
+          box.className = "result " + (ok ? "ok" : "fail");
+          box.innerHTML = sp(ok ? "heart" : "parcel", "", "rose") + '<h1 class="h2">' + br(ok ? O.paidTitle : pending ? O.payCheckingTitle : O.payFailTitle) + "</h1><p>" + tx(ok ? O.paidText : pending ? O.payPendingText : O.payFailText) + "</p>" +
+            (saved.ref ? '<p class="small">' + esc(saved.ref) + "</p>" : "") +
+            (ok ? btnGroup(t(U("startShopping")), "#shop", "chip--gold") : (pending ? "" : btn(t(O.payAgain), "#order", "")) + btn(t(O.whatsapp), wa(saved.ref ? "შეკვეთა " + saved.ref : ""), "btn--wa", ' rel="noopener"'));
+        };
+        if (!saved.id) { show(false, false); return; }
+        var tries = 0;
+        (function ask() {
+          fetch("/.netlify/functions/pay-status?id=" + encodeURIComponent(saved.id)).then(function (r) { return r.json(); }).then(function (j) {
+            if (j.status === "completed") { show(true); cart = []; saveCart(); store.set("bb-pay", ""); }
+            else if (["created", "processing", "unknown", "auth_requested"].indexOf(j.status) > -1 && tries++ < 6) setTimeout(ask, 2500);
+            else show(false, ["created", "processing", "unknown", "auth_requested"].indexOf(j.status) > -1);
+          }).catch(function () { if (tries++ < 6) setTimeout(ask, 2500); else show(false, true); });
+        })();
+      } };
+  };
+
   V.notfound = function () {
     var N = D.site.notFound;
     return { title: t(N.title).replace(/\n/g, " ") + " | " + D.site.brand.name, html: '<section class="paper notfound"><div><div class="art">' + ART.boxArt("rose", ["heart", "star", "bow"], 1) + '</div><h1 class="h0">' + br(N.title) + "</h1><p>" + tx(N.text) + "</p>" + btnGroup(t(U("startShopping")), "#shop", "chip--gold") + "</div></section>" };
@@ -689,6 +715,7 @@
     if (h.indexOf("page-") === 0) return { name: h, view: V.custom(h.slice(5)) };
     if (h === "occasions") { history.replaceState(null, "", "#shop"); return { name: "shop", view: V.shop("all") }; } // the Occasions page was removed
     if (h === "about") { history.replaceState(null, "", "#home"); return { name: "home", view: V.home() }; } // the About page was removed
+    if (h.indexOf("paid") === 0) return { name: "order", view: V.paid() };
     if (["cart", "order", "faq", "contact", "privacy", "terms"].indexOf(h) > -1) return { name: h, view: V[h]() };
     return { name: "notfound", view: V.notfound() };
   }
@@ -865,6 +892,8 @@
   function headerSolid() { var h = $(".site-header"); if (h) h.classList.toggle("is-solid", window.scrollY > 40); }
 
   /* 10. Orders: Netlify Forms emails each order; WhatsApp carries the same text ---------------------- */
+  // card payment is on when Settings → Shop settings → "How customers pay" is "card", or for testing with ?paytest in the address
+  function payByCard() { return ((D.site.settings || {}).paymentMode === "card") || /[?&]paytest/.test(location.search); }
   function netlifyPost(data) {
     return fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })
       .then(function (r) { return r.ok; }).catch(function () { return false; });
@@ -909,9 +938,29 @@
       (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") + short(O.callTitle) + ": " + callVal() + "\n" +
       (v("card") ? short(O.card) + ": " + v("card") + "\n" : "") + "\n" + short(O.name) + ": " + v("name") + "\n" + short(O.phone) + ": " + v("phone") + (v("email") ? "\n" + short(O.email) + ": " + v("email") : "") +
       "\n" + t(O.payment) + ": " + t(O.online || O.cash);
+    var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
+    if (payByCard()) {
+      // card: record the order, then send the customer to the Bank of Georgia payment page
+      var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: "შეკვეთა " + ref + " (ბარათით)\n\n" + text })
+        .then(function () {
+          return fetch("/.netlify/functions/pay-create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: ref, items: cart.map(function (l) { return { id: l.id, qty: l.qty }; }) }) })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.redirect) throw new Error(j.error || "payment"); return j; }); });
+        })
+        .then(function (j) {
+          store.set("bb-pay", JSON.stringify({ id: j.id, ref: ref, at: Date.now() }));
+          $("span", sub).textContent = t(O.payRedirecting);
+          location.href = j.redirect;
+        })
+        .catch(function () {
+          sub.hidden = true; sub.style.display = "none";
+          out.innerHTML = '<div class="result fail">' + sp("parcel", "", "rose") + '<h3 class="h2">' + br(O.payFailTitle) + "</h3><p>" + tx(O.payFailText) + "</p>" + btn(t(O.whatsapp), wa("შეკვეთა " + ref + "\n\n" + text), "btn--wa", ' rel="noopener"') + "</div>";
+          out.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        });
+      return;
+    }
     // open WhatsApp with the order ready to send to our number (opened right on the tap, so phones allow it)
     try { window.open(wa(text), "_blank", "noopener"); } catch (e) {}
-    var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
     netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
       .then(function (ok) {
         sub.hidden = true; sub.style.display = "none";
