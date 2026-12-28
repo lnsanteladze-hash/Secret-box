@@ -17,7 +17,7 @@
       "ka": "თბილისში 2 დღეში, რეგიონებში 3–4 დღეში"
     },
     "deliveryDays": 2,
-    "paymentMode": "whatsapp"
+    "paymentMode": "card"
   },
   "contact": {
     "whatsapp": "995544401819",
