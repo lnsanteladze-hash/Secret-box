@@ -230,6 +230,11 @@ collections:
           - gold
           - cream
           default: rose
+        - name: product
+          label: Show a box drawing (when no photo)
+          widget: string
+          required: false
+          hint: 'Optional: grandma, grandpa or pair. Empty shows the heart, parcel and star.'
       - name: cta
         label: ✦ Big coloured panel with a button
         widget: object

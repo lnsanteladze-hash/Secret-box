@@ -27,9 +27,16 @@ out.append("<ul>" + "".join(f'<li><strong>{t(u["title"])}</strong> — {t(u["tex
 out.append("<h2>ხშირი კითხვები</h2>")
 for g in F["groups"]:
     for i in g["items"]: out.append(f'<h3>{t(i["q"])}</h3><p>{t(i["a"])}</p>')
+for pg in J("content/pages/custom.json").get("pages", []):
+    if pg.get("slug") == "about":
+        out.append(f'<h2>{t(pg["title"])}</h2>')
+        for b in pg.get("sections", []):
+            if b.get("hidden"): continue
+            for k in ("lead", "text"):
+                if t(b.get(k)): out.append(f"<p>{t(b.get(k))}</p>")
 c = S["contact"]
 out.append(f'<h2>კონტაქტი</h2><p>WhatsApp / ტელეფონი: {t(c.get("phone"))} · ელფოსტა: {t(c.get("email"))} · Instagram და TikTok: {t(S["brand"].get("handle"))}</p>')
-out.append('<p><a href="#shop">ყუთები</a> · <a href="#faq">კითხვები</a> · <a href="#contact">კონტაქტი</a></p>')
+out.append('<p><a href="#page-about">ჩვენ შესახებ</a> · <a href="#shop">ყუთები</a> · <a href="#faq">კითხვები</a> · <a href="#contact">კონტაქტი</a></p>')
 block = "<!--prerender-->\n<div class=\"prerender\">\n" + "\n".join(out) + "\n</div>\n<script type=\"application/ld+json\">" + json.dumps({"@context": "https://schema.org", "@graph": ld}, ensure_ascii=False) + "</script>\n<!--/prerender-->"
 f = R / "index.html"; s = f.read_text(encoding="utf-8")
 s = re.sub(r"<main id=\"main\">.*?</main>", lambda m: '<main id="main">' + block + "</main>", s, count=1, flags=re.S)

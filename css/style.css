@@ -1231,3 +1231,8 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 .section.sec-half, section.sec-half { padding-top: calc(var(--section-y) * .5) !important; }
 /* 25. Bigger icons in the gold squares of the promises band, so they read clearly */
 .usp .chip svg { width: 30px; height: 30px; }
+
+/* 26. Box drawing inside "photo + text" (About page) */
+.it-img .it-box { position: absolute; inset: 0; display: grid; place-items: center; padding: 10%; }
+.it-img .it-box > * { width: 100%; height: 100%; }
+.it-img .it-box svg, .it-img .it-box img { width: 100%; height: 100%; object-fit: contain; }

@@ -516,7 +516,7 @@
   };
   B.imageText = function (b) {
     var d = dark(b.background), photo = imgSrc(b.image);
-    var pic = '<div class="it-img tone-' + tone(b.tone) + ' reveal">' + (photo ? '<img class="cover" src="' + photo + '" alt="' + tx(b.title) + '" loading="lazy">' : '<div class="art-trio">' + ["heart", "parcel", "star"].map(function (a) { return sp(a, "", a === "parcel" ? "gold" : ""); }).join("") + "</div>") + "</div>";
+    var pic = '<div class="it-img tone-' + tone(b.tone) + ' reveal">' + (photo ? '<img class="cover" src="' + photo + '" alt="' + tx(b.title) + '" loading="lazy">' : (b.product && byId(b.product) ? '<div class="it-box">' + media(byId(b.product), 0) + "</div>" : '<div class="art-trio">' + ["heart", "parcel", "star"].map(function (a) { return sp(a, "", a === "parcel" ? "gold" : ""); }).join("") + "</div>")) + "</div>";
     var copy = '<div class="it-copy">' + (t(b.kicker) ? '<p class="kicker reveal">' + tx(b.kicker) + "</p>" : "") + '<h2 class="h0 reveal" style="font-size:clamp(2.2rem,4.6vw,4.2rem)">' + br(b.title) + '</h2><p class="lead reveal reveal-d1">' + br(b.text) + '</p><div class="reveal reveal-d2" style="margin-top:26px">' + dataBtn(b.button, d ? "chip--gold" : "", d ? "btn--cream" : "") + "</div></div>";
     return '<section class="section ' + bg(b.background, "white") + '"><div class="wrap it-grid' + (b.imageSide === "right" ? " flip" : "") + '">' + pic + copy + "</div></section>";
   };
