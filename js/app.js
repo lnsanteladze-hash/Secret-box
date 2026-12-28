@@ -933,7 +933,9 @@
     var items = cart.map(function (l) { var p = byId(l.id); return "• " + t(p.name) + " × " + l.qty + " = " + price(p.price * l.qty); }).join("\n");
     var v = function (n) { return (f[n] && f[n].value || "").trim(); };
     var callVal = function () { var c = $('input[name="callWho"]:checked', f); return c ? c.value : ""; };
-    var text = t(O.waIntro) + "\n\n" + items + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
+    var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    var boxes = cart.map(function (l) { return l.id + ":" + l.qty; }).join(",");
+    var text = t(O.waIntro) + "\n" + ref + "\n\n" + items + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
       short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("recipientPhone") ? short(O.recipientPhone) + ": " + v("recipientPhone") + "\n" : "") +
       (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") + short(O.callTitle) + ": " + callVal() + "\n" +
       (v("card") ? short(O.card) + ": " + v("card") + "\n" : "") + "\n" + short(O.name) + ": " + v("name") + "\n" + short(O.phone) + ": " + v("phone") + (v("email") ? "\n" + short(O.email) + ": " + v("email") : "") +
@@ -941,8 +943,7 @@
     var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
     if (payByCard()) {
       // card: record the order, then send the customer to the Bank of Georgia payment page
-      var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-      netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: "შეკვეთა " + ref + " (ბარათით)\n\n" + text })
+      netlifyPost({ "form-name": "order", ref: ref, boxes: boxes, payment: "ბარათით", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
         .then(function () {
           return fetch("/.netlify/functions/pay-create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: ref, items: cart.map(function (l) { return { id: l.id, qty: l.qty }; }) }) })
             .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.redirect) throw new Error(j.error || "payment"); return j; }); });
@@ -954,14 +955,14 @@
         })
         .catch(function () {
           sub.hidden = true; sub.style.display = "none";
-          out.innerHTML = '<div class="result fail">' + sp("parcel", "", "rose") + '<h3 class="h2">' + br(O.payFailTitle) + "</h3><p>" + tx(O.payFailText) + "</p>" + btn(t(O.whatsapp), wa("შეკვეთა " + ref + "\n\n" + text), "btn--wa", ' rel="noopener"') + "</div>";
+          out.innerHTML = '<div class="result fail">' + sp("parcel", "", "rose") + '<h3 class="h2">' + br(O.payFailTitle) + "</h3><p>" + tx(O.payFailText) + "</p>" + btn(t(O.whatsapp), wa(text), "btn--wa", ' rel="noopener"') + "</div>";
           out.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
         });
       return;
     }
     // open WhatsApp with the order ready to send to our number (opened right on the tap, so phones allow it)
     try { window.open(wa(text), "_blank", "noopener"); } catch (e) {}
-    netlifyPost({ "form-name": "order", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
+    netlifyPost({ "form-name": "order", ref: ref, boxes: boxes, payment: "WhatsApp", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
       .then(function (ok) {
         sub.hidden = true; sub.style.display = "none";
         out.innerHTML = '<div class="result ' + (ok ? "ok" : "fail") + '">' + sp(ok ? "heart" : "parcel", "", "rose") + '<h3 class="h2">' + br(ok ? O.successTitle : O.failTitle) + "</h3><p>" + tx(ok ? O.successText : O.failText) + "</p>" +
