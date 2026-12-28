@@ -472,7 +472,8 @@
     var C = D.site.contact;
     return '<section class="section paper" style="padding-bottom:40px"><div class="wrap"><div class="contact-cards" style="margin-top:0">' +
       '<a class="contact-card reveal" style="background:var(--k-plumBg, var(--plum))" href="' + esc(wa()) + '" rel="noopener">' + I.wa + '<div><h2 class="h3">' + tx(b.whatsappTitle) + "</h2><p>" + esc(C.phone) + "<br>" + tx(b.whatsappText) + "</p></div></a>" +
-      '<div class="contact-card reveal reveal-d1" style="background:var(--k-deepBg, var(--plum-deep))">' + I.mail + '<div><h2 class="h3">' + esc(C.email) + "</h2><p>" + tx(b.emailText) + "<br>" + tx(C.hours) + "</p></div></div></div></div></section>";
+      '<div class="contact-card reveal reveal-d1" style="background:var(--k-deepBg, var(--plum-deep))">' + I.mail + '<div><h2 class="h3">' + esc(C.email).replace("@", "@<wbr>") + "</h2><p>" + tx(b.emailText) + "<br>" + tx(C.hours) + "</p></div></div></div>" +
+      (t(C.address) ? '<p class="contact-address reveal">' + (t(C.seller) ? tx(C.seller) + " · " : "") + tx(C.address) + "</p>" : "") + "</div></section>";
   };
 
   B.contactForm = function (b, ctx) {

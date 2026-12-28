@@ -1236,3 +1236,6 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 .it-img .it-box { position: absolute; inset: 0; display: grid; place-items: center; padding: 10%; }
 .it-img .it-box > * { width: 100%; height: 100%; }
 .it-img .it-box svg, .it-img .it-box img { width: 100%; height: 100%; object-fit: contain; }
+
+/* 27. Seller and address under the contact cards */
+.contact-address { margin-top: 22px; text-align: center; color: var(--k-ink, var(--plum-deep)); opacity: .85; }

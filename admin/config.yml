@@ -2286,6 +2286,24 @@ collections:
           label: Opening hours
           widget: string
           required: false
+      - name: seller
+        label: Seller (registered business name)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Seller (registered business name)
+          widget: string
+          required: false
+      - name: address
+        label: Address (shown on the contact page)
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Address (shown on the contact page)
+          widget: string
+          required: false
     - name: menu
       label: Main menu
       widget: list
