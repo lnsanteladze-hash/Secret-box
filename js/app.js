@@ -214,6 +214,18 @@
     return { lines: out, total: total, full: full, discount: Math.max(0, full - total), pairPrice: pair ? Number(pair.price) : 0, singles: units.length };
   }
   var subtotal = function () { return priceCart(cart).total; };
+  // for the Google Sheet: one ბებო + one ბაბუ become one "ბებო + ბაბუ" line, so most orders are a single row
+  function sheetBoxes(lines) {
+    var pair = D.products.filter(function (p) { return p.for === "pair" && !p.hidden; })[0];
+    var n = { grandma: 0, grandpa: 0 }, other = [];
+    lines.forEach(function (l) { var p = byId(l.id); if (p && pair && (p.for === "grandma" || p.for === "grandpa")) n[p.for] += l.qty; else other.push({ id: l.id, qty: l.qty }); });
+    if (!pair) return lines.map(function (l) { return l.id + ":" + l.qty + ":" + priceCart([l]).total; }).join(",");
+    var m = Math.min(n.grandma, n.grandpa), out = [], pairQty = m;
+    other.forEach(function (o) { if (o.id === pair.id) pairQty += o.qty; else out.push(o); });
+    if (pairQty) out.unshift({ id: pair.id, qty: pairQty });
+    ["grandma", "grandpa"].forEach(function (f) { var left = n[f] - m, p = D.products.filter(function (x) { return x.for === f; })[0]; if (left && p) out.push({ id: p.id, qty: left }); });
+    return out.map(function (l) { return l.id + ":" + l.qty + ":" + priceCart([l]).total; }).join(",");
+  }
   // the discount line + "add one more" hint, shown in the bag, the cart page and the order summary
   function dealHTML() {
     var pc = priceCart(cart), h = "";
@@ -965,7 +977,7 @@
     var v = function (n) { return (f[n] && f[n].value || "").trim(); };
     var callVal = function () { var c = $('input[name="callWho"]:checked', f); return c ? c.value : ""; };
     var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    var boxes = cart.map(function (l) { return l.id + ":" + l.qty + ":" + pc.lines[l.id]; }).join(",");
+    var boxes = sheetBoxes(cart);
     var orderData = function (pay) { return { "form-name": "order", ref: ref, boxes: boxes, payment: pay, recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text }; };
     var text = t(O.waIntro) + "\n" + ref + "\n\n" + items + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
       short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("recipientPhone") ? short(O.recipientPhone) + ": " + v("recipientPhone") + "\n" : "") +
