@@ -1242,3 +1242,7 @@ html:not(.is-knit) .ribbon .rib-knit, html:not(.is-knit) .ribbon .rib-seam, html
 
 /* 28. Order number under the payment result */
 .result .small { font-size: .9rem; opacity: .7; margin-top: 6px; }
+
+/* 29. "Any two boxes" deal line and hint */
+.deal-row { color: var(--forest, #2f5a3d); font-weight: 700; }
+.deal-hint { margin: 4px 0 10px; font-size: .92rem; color: var(--plum, #5a2148); background: rgba(232, 178, 64, .18); border: 1.5px dashed rgba(90, 33, 72, .35); border-radius: 12px; padding: 8px 12px; }

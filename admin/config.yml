@@ -3897,6 +3897,26 @@ collections:
           label: Sample tag
           widget: string
           required: false
+      - name: pairDiscount
+        label: Pair discount
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pair discount
+          widget: string
+          required: false
+        hint: '{name} = box name, {n} = number.'
+      - name: pairHint
+        label: Pair hint
+        widget: object
+        collapsed: false
+        fields:
+        - name: ka
+          label: Pair hint
+          widget: string
+          required: false
+        hint: '{name} = box name, {n} = number.'
     - name: notFound
       label: Page not found
       widget: object

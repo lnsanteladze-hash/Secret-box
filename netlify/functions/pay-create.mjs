@@ -16,6 +16,16 @@ export default async (req) => {
       basket.push({ product_id: p.id, description: String(name).slice(0, 100), quantity: qty, unit_price: Number(p.price) });
     }
     if (!basket.length) return json({ error: "empty cart" }, 400);
+    // "any two boxes" deal, same rule as priceCart() in js/app.js: every two single boxes cost the pair box price
+    const pair = list.find((x) => x.for === "pair" && !x.hidden && Number(x.price) > 0);
+    if (pair) {
+      const units = [];
+      basket.forEach((b, bi) => { const p = list.find((x) => x.id === b.product_id); if (p.for !== "pair") for (let i = 0; i < b.quantity; i++) units.push({ bi, pr: b.unit_price }); });
+      units.sort((a, b) => b.pr - a.pr);
+      const lineTotal = basket.map((b) => (list.find((x) => x.id === b.product_id).for === "pair" ? b.unit_price * b.quantity : 0));
+      units.forEach((u, i) => { lineTotal[u.bi] += i % 2 === 1 ? Math.max(0, Number(pair.price) - units[i - 1].pr) : u.pr; });
+      basket.forEach((b, bi) => { b.unit_price = Math.round((lineTotal[bi] / b.quantity) * 100) / 100; });
+    }
     const total = Math.round(basket.reduce((s, b) => s + b.unit_price * b.quantity, 0) * 100) / 100;
     const r = await fetch("https://api.bog.ge/payments/v1/ecommerce/orders", {
       method: "POST",

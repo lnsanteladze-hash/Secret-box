@@ -162,7 +162,7 @@
       '<div class="scrim" data-close></div>' +
       '<aside class="drawer" id="cart-drawer" aria-label="' + tx(U("yourBag")) + '" aria-hidden="true"><div class="drawer-head"><span class="h3">' + tx(U("yourBag")) + '</span><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
         '<div class="drawer-body"><div class="cart-lines"></div></div>' +
-        '<div class="drawer-foot"><div class="sum-row sum-row--total"><span>' + tx(U("total")) + '</span><span class="cart-subtotal"></span></div>' +
+        '<div class="drawer-foot"><div class="cart-deal"></div><div class="sum-row sum-row--total"><span>' + tx(U("total")) + '</span><span class="cart-subtotal"></span></div>' +
           btn(t(U("checkout")), "#order", "btn--block") + btn(t(U("viewCart")), "#cart", "btn--light btn--block") + "</div></aside>" +
       '<aside class="drawer mobile-nav" id="menu-drawer" aria-label="' + tx(U("menu")) + '" aria-hidden="true"><div class="drawer-head"><a class="logo" href="#home">' + logoArt() + '</a><button class="chip chip--white" type="button" data-close aria-label="' + tx(U("close")) + '">' + I.close + "</button></div>" +
         '<div class="drawer-body"><a href="#home">' + tx(PN("home")) + "</a>" + arr(S.menu).map(function (m) { return '<a href="' + link(m.link) + '">' + tx(m.label) + "</a>"; }).join("") + '<a href="#cart">' + tx(PN("cart")) + "</a></div></aside>" +
@@ -198,7 +198,29 @@
     var chip = $('.header-actions [data-open="cart"]'); if (chip) { chip.classList.remove("cart-wiggle"); void chip.offsetWidth; chip.classList.add("cart-wiggle"); }
   }
   function setQty(id, q) { cart = cart.map(function (l) { return l.id === id ? { id: id, qty: q } : l; }).filter(function (l) { return l.qty > 0; }); saveCart(); }
-  var subtotal = function () { return cart.reduce(function (s, l) { return s + (Number(byId(l.id).price) || 0) * l.qty; }, 0); };
+  // "any two boxes" deal: every two single boxes (any mix) cost the same as the ready-made pair box.
+  // Same rule as netlify/functions/pay-create.mjs, so the bank charges exactly what the cart shows.
+  function priceCart(lines) {
+    var pair = D.products.filter(function (p) { return p.for === "pair" && !p.hidden && Number(p.price) > 0; })[0];
+    var units = [], out = {}, full = 0;
+    lines.forEach(function (l) { var p = byId(l.id); if (!p) return; var pr = Number(p.price) || 0; full += pr * l.qty; out[l.id] = 0;
+      for (var i = 0; i < l.qty; i++) { if (pair && p.for !== "pair") units.push({ id: l.id, pr: pr }); else out[l.id] += pr; } });
+    units.sort(function (a, b) { return b.pr - a.pr; });
+    units.forEach(function (u, i) {
+      var isSecond = i % 2 === 1;
+      out[u.id] += isSecond ? Math.max(0, Number(pair.price) - units[i - 1].pr) : u.pr;
+    });
+    var total = Object.keys(out).reduce(function (s, k) { return s + out[k]; }, 0);
+    return { lines: out, total: total, full: full, discount: Math.max(0, full - total), pairPrice: pair ? Number(pair.price) : 0, singles: units.length };
+  }
+  var subtotal = function () { return priceCart(cart).total; };
+  // the discount line + "add one more" hint, shown in the bag, the cart page and the order summary
+  function dealHTML() {
+    var pc = priceCart(cart), h = "";
+    if (pc.discount > 0) h += '<div class="sum-row deal-row"><span>' + tx(U("pairDiscount")).replace("{pair}", price(pc.pairPrice)) + "</span><span>−" + price(pc.discount) + "</span></div>";
+    if (pc.pairPrice && pc.singles % 2 === 1) h += '<p class="deal-hint">' + tx(U("pairHint")).replace("{pair}", price(pc.pairPrice)) + "</p>";
+    return h;
+  }
   // delivery is included in every box's price: there is no separate fee anywhere
   var deliveryFee = function () { return 0; };
   var onCart = null;
@@ -212,6 +234,7 @@
     var n = cart.reduce(function (s, l) { return s + l.qty; }, 0), st = subtotal(), fee = deliveryFee(st);
     $$(".cart-count").forEach(function (c) { c.textContent = n; c.setAttribute("data-n", n); });
     $$(".cart-subtotal").forEach(function (c) { c.textContent = price(st); });
+    $$(".cart-deal").forEach(function (c) { c.innerHTML = dealHTML(); });
     $$(".cart-delivery").forEach(function (c) { c.textContent = st ? (fee ? price(fee) : t(U("free"))) : "—"; });
     var lines = $(".cart-lines");
     if (lines) lines.innerHTML = cart.length ? cart.map(function (l) { return lineHTML(l); }).join("")
@@ -607,13 +630,14 @@
       '<div id="cart-empty" class="center" style="padding:60px 0" hidden><div style="width:150px;margin:0 auto 18px">' + sp("parcel", "", "rose") + '</div><h1 class="h0">' + br(C.emptyTitle) + '</h1><p class="lead" style="margin:18px 0 30px">' + tx(C.emptyText) + "</p>" + btnGroup(t(U("startShopping")), "#shop", "chip--gold") + "</div>" +
       '<div id="cart-full" hidden><h1 class="h0" style="margin-top:32px">' + tx(C.title) + '</h1><div class="cart-layout"><div class="cart-table" id="cart-table"></div>' +
         '<aside class="summary">' +
-        '<div class="sum-total"><span>' + tx(U("total")) + '</span><span id="s-total"></span></div>' + btn(t(U("checkout")), "#order", "btn--block") +
+        '<div id="s-deal"></div><div class="sum-total"><span>' + tx(U("total")) + '</span><span id="s-total"></span></div>' + btn(t(U("checkout")), "#order", "btn--block") +
         '<a class="text-link center" href="#shop">' + tx(C.keepShopping) + "</a></aside></div></div></div></section>";
     return { title: t(C.title) + " | " + D.site.brand.name, html: html, init: function (root) {
       onCart = function () {
         var st = subtotal();
         $("#cart-full", root).hidden = !cart.length; $("#cart-empty", root).hidden = !!cart.length;
         $("#cart-table", root).innerHTML = cart.map(function (l) { return lineHTML(l, true); }).join("");
+        $("#s-deal", root).innerHTML = dealHTML();
         $("#s-total", root).textContent = price(st + deliveryFee(st));
       };
       onCart();
@@ -644,7 +668,7 @@
         "</div>" +
         '<aside class="summary"><h2 class="h3" style="font-size:1.6rem">' + tx(O.summary) + '</h2><div id="co-lines" style="display:grid;gap:8px"></div>' +
           '' +
-          '<div class="sum-total"><span>' + tx(U("total")) + '</span><span id="co-total"></span></div>' +
+          '<div id="co-deal"></div><div class="sum-total"><span>' + tx(U("total")) + '</span><span id="co-total"></span></div>' +
           '<button class="btn btn--block" type="submit" data-label="' + tx(O.submit) + '"><span>' + tx(O.submit) + "</span></button>" +
           '<p class="form-msg" id="order-msg" role="alert"></p><div id="order-result"></div></aside>' +
       "</form></div></section>";
@@ -653,6 +677,7 @@
         var st = subtotal();
         $("#co-lines", root).innerHTML = cart.length ? cart.map(function (l) { var p = byId(l.id); return '<div class="sum-row" style="font-weight:600"><span>' + tx(p.name) + " × " + l.qty + "</span><span>" + price(p.price * l.qty) + "</span></div>"; }).join("")
           : '<p class="muted" style="margin:0">' + tx(O.emptyNote) + ' <a class="text-link" href="#shop">' + tx(U("startShopping")) + "</a></p>";
+        $("#co-deal", root).innerHTML = dealHTML();
         $("#co-total", root).textContent = price(st + deliveryFee(st));
       };
       onCart();
@@ -935,10 +960,12 @@
     if (!checkForm(f)) return;
     var st = subtotal(), fee = deliveryFee(st);
     var items = cart.map(function (l) { var p = byId(l.id); return "• " + t(p.name) + " × " + l.qty + " = " + price(p.price * l.qty); }).join("\n");
+    var pc = priceCart(cart);
+    if (pc.discount > 0) items += "\n• " + t(U("pairDiscount")).replace("{pair}", price(pc.pairPrice)) + ": −" + price(pc.discount);
     var v = function (n) { return (f[n] && f[n].value || "").trim(); };
     var callVal = function () { var c = $('input[name="callWho"]:checked', f); return c ? c.value : ""; };
     var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    var boxes = cart.map(function (l) { return l.id + ":" + l.qty; }).join(",");
+    var boxes = cart.map(function (l) { return l.id + ":" + l.qty + ":" + pc.lines[l.id]; }).join(",");
     var orderData = function (pay) { return { "form-name": "order", ref: ref, boxes: boxes, payment: pay, recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text }; };
     var text = t(O.waIntro) + "\n" + ref + "\n\n" + items + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
       short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("recipientPhone") ? short(O.recipientPhone) + ": " + v("recipientPhone") + "\n" : "") +
