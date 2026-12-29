@@ -893,6 +893,10 @@
 
   /* 10. Orders: Netlify Forms emails each order; WhatsApp carries the same text ---------------------- */
   // card payment is on when Settings → Shop settings → "How customers pay" is "card", or for testing with ?paytest in the address
+  // copy of the order for the Google Sheet (through our own function); never blocks the order
+  function logOrder(data) {
+    try { return fetch("/.netlify/functions/order-log", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(function () {}); } catch (e) { return Promise.resolve(); }
+  }
   function payByCard() { return ((D.site.settings || {}).paymentMode === "card") || /[?&]paytest/.test(location.search); }
   function netlifyPost(data) {
     return fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() })
@@ -935,6 +939,7 @@
     var callVal = function () { var c = $('input[name="callWho"]:checked', f); return c ? c.value : ""; };
     var ref = "BB-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
     var boxes = cart.map(function (l) { return l.id + ":" + l.qty; }).join(",");
+    var orderData = function (pay) { return { "form-name": "order", ref: ref, boxes: boxes, payment: pay, recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text }; };
     var text = t(O.waIntro) + "\n" + ref + "\n\n" + items + "\n" + t(U("total")) + ": " + price(st + fee) + "\n\n" +
       short(O.recipientName) + ": " + v("recipient") + "\n" + short(O.address) + ": " + v("address") + "\n" + (v("recipientPhone") ? short(O.recipientPhone) + ": " + v("recipientPhone") + "\n" : "") +
       (v("date") ? short(O.date) + ": " + v("date") + "\n" : "") + short(O.callTitle) + ": " + callVal() + "\n" +
@@ -943,7 +948,8 @@
     var sub = $('button[type="submit"]', f); sub.disabled = true; $("span", sub).textContent = t(O.sending);
     if (payByCard()) {
       // card: record the order, then send the customer to the Bank of Georgia payment page
-      netlifyPost({ "form-name": "order", ref: ref, boxes: boxes, payment: "ბარათით", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
+      netlifyPost(orderData("ბარათით"))
+        .then(function () { return logOrder(orderData("ბარათით")); })
         .then(function () {
           return fetch("/.netlify/functions/pay-create", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref: ref, items: cart.map(function (l) { return { id: l.id, qty: l.qty }; }) }) })
             .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.redirect) throw new Error(j.error || "payment"); return j; }); });
@@ -962,7 +968,8 @@
     }
     // open WhatsApp with the order ready to send to our number (opened right on the tap, so phones allow it)
     try { window.open(wa(text), "_blank", "noopener"); } catch (e) {}
-    netlifyPost({ "form-name": "order", ref: ref, boxes: boxes, payment: "WhatsApp", recipient: v("recipient"), address: v("address"), recipientPhone: v("recipientPhone"), callWho: callVal(), date: v("date"), card: v("card"), name: v("name"), phone: v("phone"), email: v("email"), items: items, total: price(st + fee), language: lang, message: text })
+    logOrder(orderData("WhatsApp"));
+    netlifyPost(orderData("WhatsApp"))
       .then(function (ok) {
         sub.hidden = true; sub.style.display = "none";
         out.innerHTML = '<div class="result ' + (ok ? "ok" : "fail") + '">' + sp(ok ? "heart" : "parcel", "", "rose") + '<h3 class="h2">' + br(ok ? O.successTitle : O.failTitle) + "</h3><p>" + tx(ok ? O.successText : O.failText) + "</p>" +

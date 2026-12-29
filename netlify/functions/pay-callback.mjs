@@ -1,6 +1,7 @@
 // The bank calls this when a payment finishes. We re-check the payment with the bank (so a fake call
 // cannot mark an order paid) and record it as a "payment" entry in Netlify Forms, which emails you.
 import { details, site, json } from "../lib/bog.mjs";
+import { toSheet } from "../lib/sheet.mjs";
 export default async (req) => {
   if (req.method !== "POST") return json({ ok: true });
   try {
@@ -18,6 +19,7 @@ export default async (req) => {
     });
     await fetch(site() + "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() }).catch(() => {});
     console.log("payment", d.external_order_id, status);
+    await toSheet("payment", { order: d.external_order_id || "", status, amount: String(pu.transfer_amount || pu.request_amount || "") + " " + (pu.currency_code || "GEL"), bankOrderId: id });
   } catch (e) { console.error(e); }
   return json({ ok: true });
 };
